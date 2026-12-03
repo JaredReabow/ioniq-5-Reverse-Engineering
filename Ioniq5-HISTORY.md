@@ -7148,3 +7148,16 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-03 — Australian navigation conversion published
+
+- Document the verified AU AppSetup and navigation conversion without
+  publishing device identifiers, private receipt locators, credentials or OEM
+  payload bytes. The live unit ran the official AU AppNavi with exactly one
+  `-cv:12`, opened the AUS map tree and displayed Australian map content.
+- Publish the source-only inactive-slot transaction, country-12 handover,
+  AppSetup candidate builder, persistence/recovery tooling and focused tests.
+- Add deterministic instructions to verify the official `.ver` manifest,
+  inspect and decrypt native TE2 envelopes, extract or inventory map/AppNavi
+  archives, recover EU stock AppSetup and reproduce every custom candidate by
+  exact SHA-256.

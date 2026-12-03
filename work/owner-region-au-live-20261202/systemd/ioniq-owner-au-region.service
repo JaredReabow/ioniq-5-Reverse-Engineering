@@ -1,0 +1,19 @@
+[Unit]
+Description=IONIQ owner AU AppSetup region persistence
+Requires=ioniq-owner-ethernet.service ioniq-owner-auth.service ioniq-owner-web.service
+After=ioniq-owner-auth.service ioniq-owner-web.service ioniq-owner-ethernet.service
+Before=ApplicationLauncher.service
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStartPre=/bin/sh -c 'printf "%%s  %%s\n" "af745c9843c49e4727a41165a556447cf20c1911501bd7ccfcf2a56e0ac7cd44" "/rw_data/owner-region-au/persist/v0.7.3/region_au_readiness.sh" | sha256sum -c -'
+ExecStartPre=/bin/sh /rw_data/owner-region-au/persist/v0.7.3/region_au_readiness.sh 60
+ExecStartPre=/bin/sh -c 'printf "%%s  %%s\n" "8f04cd04a8d515edba46e358d29ca7b0bf4a1ec94e59a1cb0695fed0acb1f216" "/rw_data/owner-region-au/persist/v0.7.1/region_au_loader_hook.sh" | sha256sum -c -'
+ExecStart=/bin/sh /rw_data/owner-region-au/persist/v0.7.1/region_au_loader_hook.sh
+RemainAfterExit=yes
+TimeoutStartSec=180s
+
+[Install]
+WantedBy=multi-user.target

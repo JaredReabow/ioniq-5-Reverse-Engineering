@@ -16948,3 +16948,15 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-03 — Australian region and map conversion
+
+- Add a detailed, redacted guide to the successful Australian presentation and
+  navigation conversion, with explicit implemented, installed, live-verified,
+  operator-observed and still-open evidence levels.
+- Add the source-only transaction, candidate builders, persistence helpers,
+  normalized inventories and tests needed to reproduce the conversion without
+  redistributing unmodified Hyundai archives.
+- Add copy-pasteable stock extraction instructions with manifest, TE2, archive,
+  size and SHA-256 verification steps for both AU navigation inputs and the
+  pinned EU AppSetup source.

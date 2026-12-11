@@ -7148,3 +7148,13 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-11 — Publish sanitized bench-unit stock delta
+
+- Added a public component inventory for the rooted EU Gen5W bench unit. It
+  records AU navigation, six SCOURGE stages, independent Wi-Fi station, wired
+  and Global SSH, and the Tweaks display gap with separate evidence levels.
+- Kept private credentials, network identifiers, unit-specific paths, OEM
+  packages and raw recovery archives out of the public tree.
+- Marked the full root-image byte comparison and several end-to-end feature
+  checks as open, so the inventory does not overstate stock equivalence.

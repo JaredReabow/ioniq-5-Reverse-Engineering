@@ -5,6 +5,11 @@ matter** unless you know what you are looking for.
 
 ## The four that matter
 
+For the later physical Gen5W bench-unit changes, see
+[`STOCK-DELTA.md`](STOCK-DELTA.md). It separates observed project components
+from unverified stock-to-current byte differences.
+The associated open checks are in [`../Ioniq5-TODO.md`](../Ioniq5-TODO.md).
+
 | Document | Answers |
 | --- | --- |
 | **`CURRENT-STATE.md`** | What works, what is blocked, what to do next. The entry point; everything else is detail behind it. |

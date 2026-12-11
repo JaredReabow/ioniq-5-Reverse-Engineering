@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.1 — sanitized physical-unit stock delta
+
+Add `docs/STOCK-DELTA.md`, a public component-level inventory of the later
+Gen5W bench-unit changes. It distinguishes observed boot results from
+unverified root-image differences and excludes private identities, secrets,
+raw backups and OEM payloads. Register the page in `docs/INDEX.md`.
+
 ## 5.67.0 - the register is re-derived, and the /tmp trigger family gets a migration specification
 
 ### V-077 is a duplicate of V-042 - confirmed by search, not assumed

@@ -18,6 +18,10 @@
   configuration was already modified and cannot establish stock bytes.
 - Done: host-test a streaming encrypted-rootfs member reader and distinguish
   a modified staged firmware image from the still missing stock input.
+- Done: host-test an isolated reversible network-config merge and owner-only
+  firewall rollback contract; leave the target installer fail-closed.
+- To do: integrate and qualify those components with a pinned stock source,
+  firewall apply receipt and independent recovery on a disposable unit.
 - Done: make the remote-client recovery planner expose separate unmeasured
   preimage, root payload and identity capacity gates.
 - Done: measure current free space without changing the running remote client;

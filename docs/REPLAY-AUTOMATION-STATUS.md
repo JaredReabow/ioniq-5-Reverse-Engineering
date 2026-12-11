@@ -58,7 +58,7 @@ no such migration has been performed.
 | SSH link classification | Host health checker | Host tested and usable |
 | Full-state input and phase planning | Host-only manifest planner | Pinned inputs and ordered phases have fixture tests; output is explicitly test-only and runs no install |
 | Backup SSH install, status and rollback | Stock-bootstrap subcommand and installed unit | Fake-root tested; installed unit live; clean-stock deployment not replayed |
-| Fresh primary SSH install | Verified offline owner-layer input package and inspection-only target audit | Nine package and fourteen audit host tests passed; installation and rollback deliberately withheld pending stock network configuration, firewall recovery and independent access proof |
+| Fresh primary SSH install | Verified offline input package, inspection-only audit and isolated host modules | Host-tested fake-root network-config merge/rollback and pinned firewall preflight/guarded rollback now exist. They are not wired into a live installer; target apply, stock provenance and independent access remain open |
 | SCOURGE bootstrap staging | Pinned target-side staging transaction with preimages and rollback | Twenty fake-root tests passed; live clean-stock replay not repeated |
 | Wired recovery receipt | Host receipt producer | Pinned and host tested; requires privately supplied package and key material |
 | Station install, status and rollback | Station package installer | Module tested; activation is manual; credentials remain private input |
@@ -127,6 +127,10 @@ adequate peak-space headroom remains open.
   owner authentication. A read-only check of the pre-flash image found that
   its network configuration was already modified, so exact stock bytes and
   reversible firewall handling remain unproven.
+- Isolated host tests now cover a reversible network-config merge and a
+  guarded owner-firewall rollback contract. Their target integration and
+  disposable-unit qualification remain open; the installer still refuses
+  mutation.
 - A read-only survey found a similarly named rootfs image on the firmware
   staging device. A pinned streaming member check identified it as a modified
   staged output, not the original stock input. The exact stock network file

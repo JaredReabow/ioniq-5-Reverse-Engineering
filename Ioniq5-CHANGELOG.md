@@ -3,6 +3,12 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.13 — bounded primary SSH components
+
+Record host-tested network configuration merge/rollback and a pinned
+firewall preflight/guarded rollback contract. The target primary SSH installer
+still refuses mutation, and the working head-unit routes were unchanged.
+
 ## 5.67.12 — streaming stock-source inspection
 
 Record a host-tested streaming single-member reader for encrypted rootfs

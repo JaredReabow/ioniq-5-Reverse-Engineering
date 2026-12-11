@@ -7311,3 +7311,9 @@ The following entries describe a parallel research branch and its own version nu
   read-only check of the available firmware staging image found already
   modified network configuration. Keep the stock source and reversible
   primary SSH install gates open; no head-unit state changed.
+
+## 2026-12-12 — primary SSH host components
+
+- Add a fake-root-only, reversible network configuration merge and a pinned
+  owner-firewall preflight/guarded rollback contract. The target installer
+  remains inspection-only; no live network or SSH route changed.

@@ -10,7 +10,12 @@ Gen5W bench-unit changes. It distinguishes observed boot results from
 unverified root-image differences and excludes private identities, secrets,
 raw backups and OEM payloads. Register the page in `docs/INDEX.md`.
 The scoped Tweaks/Reboot display repair later restored the missing payload
-and relaunched HomeScreen; physical interaction remains to be observed.
+and relaunched HomeScreen; the owner confirmed that the tile appears and opens.
+The separate Wi-Fi status/reconnect page was installed through a bounded
+station adapter. Live status and a connected-state no-op reconnect passed;
+physical page interaction remains to be observed. The private POSIX-shell
+bootstrap phases cover alternate SSH, station preparation and AU navigation,
+with fresh-stock primary SSH and Global SSH prerequisites still open.
 
 ## 5.67.0 - the register is re-derived, and the /tmp trigger family gets a migration specification
 

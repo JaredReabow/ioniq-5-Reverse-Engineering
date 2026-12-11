@@ -7161,4 +7161,12 @@ The following entries describe a parallel research branch and its own version nu
 - The scoped Tweaks/Reboot repair installed the missing HomeScreen display
   payload after a read-only plan and preserved its preimage. QML markers,
   HomeScreen process, Tweaks daemon, read-only root and recovery services
-  passed postchecks. Physical tile interaction remains to be observed.
+  passed postchecks. The owner confirmed the tile appears and opens on the
+  physical display.
+- A separate loopback Wi-Fi display adapter restored the status and safe
+  reconnect page without starting a second supplicant. Live health, station
+  status and a connected-state no-op reconnect passed; physical page
+  interaction remains to be observed.
+- Private stock-root tooling now has bounded alternate-SSH, station package
+  and AU navigation phases. Its primary owner-SSH and Global SSH prerequisites
+  remain open, so it is not a full fresh-stock bootstrap.

@@ -58,7 +58,7 @@ no such migration has been performed.
 | SSH link classification | Host health checker | Host tested and usable |
 | Full-state input and phase planning | Host-only manifest planner | Pinned inputs and ordered phases have fixture tests; output is explicitly test-only and runs no install |
 | Backup SSH install, status and rollback | Stock-bootstrap subcommand and installed unit | Fake-root tested; installed unit live; clean-stock deployment not replayed |
-| Fresh primary SSH install | Verified offline owner-layer input package | Eight host tests and repeatable builds passed; no target installer, rollback or live qualification |
+| Fresh primary SSH install | Verified offline owner-layer input package and inspection-only target audit | Nine package and fourteen audit host tests passed; installation and rollback deliberately withheld pending stock network configuration, firewall recovery and independent access proof |
 | SCOURGE bootstrap staging | Pinned target-side staging transaction with preimages and rollback | Twenty fake-root tests passed; live clean-stock replay not repeated |
 | Wired recovery receipt | Host receipt producer | Pinned and host tested; requires privately supplied package and key material |
 | Station install, status and rollback | Station package installer | Module tested; activation is manual; credentials remain private input |
@@ -68,7 +68,7 @@ no such migration has been performed.
 | Wi-Fi display controls | Plan and install script | Earlier version tested and used live; new manifest-backed status and rollback passed 26 host tests, but only work for new snapshots |
 | HomeScreen reload | Application launcher workflow | Manual coordinator step |
 | Remote client verification | Service, process, status reader and remote command | Read-only checks exist; remote command is live proven |
-| Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; no live restore or enrollment |
+| Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; three live capacity gates remain unmeasured; no live restore or enrollment |
 | Remote client enrollment and static restore | No qualified installer | Blocked on live restore and private identity qualification |
 | Aggregate postboot acceptance | Postboot acceptance launcher | Not installed or run for this profile; the older USB/MOF gate input is absent |
 | Current-state postboot check | Bounded read-only checker | Seven fixture tests passed and the current boot passed live through the existing remote command path; checks state without replacing the historical aggregate gate |
@@ -122,8 +122,10 @@ adequate peak-space headroom remains open.
   installation or live service change has been made. The private handoff record
   specifies the source, version and target details needed to resume.
 - No fresh-stock-to-current end-to-end replay.
-- A verified non-secret primary SSH input package exists, but no qualified
-  target installer or rollback exists for a unit without owner authentication.
+- A verified non-secret primary SSH input package and inspection-only target
+  audit exist, but no qualified installer or rollback exists for a unit without
+  owner authentication. Exact stock network configuration and reversible
+  firewall handling remain unproven.
 - Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live
   qualification.
 - The strict Australian guard needs a live replay with adequate peak-space
@@ -172,9 +174,10 @@ Two newer host-only planners cover the full-state input/phase order and the
 remote client's selected-runtime archive recovery. Their current focused
 suites passed 35 tests in total. The archive planner inspected the retained
 backup with a synthetic identity fixture and plans two exact relative runtime
-aliases; its output is marked rehearsal-only. A separate SCOURGE bootstrap
-staging transaction passed 20 fake-root tests. Neither planner
-planner executes an installation, supplies a real enrolled identity, or
+aliases; its output is marked rehearsal-only and reports three unmeasured
+capacity gates for preimages, root payload and identity. A separate SCOURGE
+bootstrap staging transaction passed 20 fake-root tests. Neither planner
+executes an installation, supplies a real enrolled identity, or
 qualifies a restored client on the unit.
 
 The public tree is also checked by its own documentation and privacy harness.

@@ -8,8 +8,14 @@
   those outcomes.
 - Done: verify a deterministic non-secret primary owner-SSH input package
   without touching the working head-unit route.
+- Done: correct the offline package to avoid mandatory log writes and
+  unrelated firewall allowances; add inspection-only target audit with
+  fourteen host tests. It refuses installation and rollback.
 - To do: build and qualify the target-side primary SSH installer and exact
-  rollback before a truly stock rooted unit can enter the replay pipeline.
+  rollback, using proven stock network configuration, firewall preimages and
+  independent recovery, before a truly stock rooted unit can enter replay.
+- Done: make the remote-client recovery planner expose separate unmeasured
+  preimage, root payload and identity capacity gates.
 
 - Done: distinguish the working live SCOURGE helper/archive from the clean
   fresh-replay archive without publishing private artifact hashes.

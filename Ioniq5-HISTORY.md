@@ -7283,3 +7283,14 @@ The following entries describe a parallel research branch and its own version nu
   passed. It is an input for a future transaction, not a live installer; the
   target install, rollback and cold-boot checks remain open. The working
   head-unit route was left unchanged.
+
+## 2026-12-12 — recovery planner and primary SSH audit
+
+- Correct the offline owner SSH package to remove mandatory log writes and
+  unrelated firewall allowances. Nine package tests passed. Add an
+  inspection-only target audit with fourteen host tests; install and rollback
+  refuse to mutate until stock network configuration, firewall reversal and
+  independent recovery are proven.
+- Remove the remote-client planner's fixed preimage-space assumption. It now
+  reports three unmeasured live capacity gates. The working head-unit SSH
+  routes and enrolled client were not changed.

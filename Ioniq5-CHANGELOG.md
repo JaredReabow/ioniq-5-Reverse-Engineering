@@ -3,6 +3,14 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.10 — recovery capacity and primary SSH audit
+
+Record the corrected offline primary SSH input package and its inspection-only
+target audit. Installation remains withheld until stock configuration,
+firewall rollback and independent recovery can be proven. The remote-client
+recovery planner now reports three unmeasured live capacity gates instead of
+assuming a fixed preimage reserve. No live routes or client identity changed.
+
 ## 5.67.9 — current-state postboot check
 
 Record a new bounded, read-only checker that passed seven fixture tests and

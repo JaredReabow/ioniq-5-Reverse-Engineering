@@ -7170,3 +7170,7 @@ The following entries describe a parallel research branch and its own version nu
 - Private stock-root tooling now has bounded alternate-SSH, station package
   and AU navigation phases. Its primary owner-SSH and Global SSH prerequisites
   remain open, so it is not a full fresh-stock bootstrap.
+- A controlled head-unit reboot returned the scoped Wi-Fi display adapter,
+  Tweaks, AU country-12 navigation, station Wi-Fi, read-only root, both wired
+  root SSH routes and the remote command relay. A fresh adapter status request
+  passed after boot settling; physical page interaction is still open.

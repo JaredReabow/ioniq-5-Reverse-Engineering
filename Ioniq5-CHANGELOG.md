@@ -16,6 +16,8 @@ station adapter. Live status and a connected-state no-op reconnect passed;
 physical page interaction remains to be observed. The private POSIX-shell
 bootstrap phases cover alternate SSH, station preparation and AU navigation,
 with fresh-stock primary SSH and Global SSH prerequisites still open.
+The adapter and AU, station, Tweaks and SSH paths also returned after one
+controlled reboot.
 
 ## 5.67.0 - the register is re-derived, and the /tmp trigger family gets a migration specification
 

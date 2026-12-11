@@ -22,7 +22,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | SCOURGE foundation | No SCOURGE post-Stage-1 state in the stock baseline. | Six project stages are recorded: Battery, Wi-Fi, Tweaks, button gate, AppLauncher gate and DMClient gate. Versioned preimages and repair receipts are retained privately. | Boot verified six-stage completion; individual controls require separate checks. |
 | Battery | Vendor HomeScreen and battery behaviour. | Battery daemon and related display integration. | Service active; visual behaviour not tested in this audit. |
 | Tweaks | Vendor HomeScreen without SCOURGE Tweaks/Reboot pages. | Tweaks daemon, configuration and display payload. The daemon survived the later flash. A scoped repair restored the missing display files and relaunched HomeScreen. | File markers, daemon and process verified; owner confirmed the tile appears and opens on the physical display. |
-| Wi-Fi | Vendor Wi-Fi components. | An independent station, DHCP process and reconnect observer own the radio. The earlier SCOURGE Wi-Fi daemon remains installed but is disabled so only one supplicant owns the interface. A scoped display adapter restores a Wi-Fi status and safe reconnect page without changing radio ownership. | Boot verified association, address, DNS and public reachability. Adapter health, live status and connected-state no-op reconnect verified after installation; physical page interaction awaits observation. |
+| Wi-Fi | Vendor Wi-Fi components. | An independent station, DHCP process and reconnect observer own the radio. The earlier SCOURGE Wi-Fi daemon remains installed but is disabled so only one supplicant owns the interface. A scoped display adapter restores a Wi-Fi status and safe reconnect page without changing radio ownership. | Association, address, DNS and public reachability boot verified. Adapter health, live status and connected-state no-op reconnect passed after installation; adapter and station returned after a controlled reboot. Physical page interaction awaits observation. |
 | Local recovery SSH | Stock system did not supply the project's recovery services. | Project-owned wired link and key-only root SSH, with an independent alternate listener and narrow firewall admission. | Both listeners returned root after a distinct boot. |
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. | Remote MCP command execution returned root after the same boot. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
@@ -34,6 +34,10 @@ boot. Project services retain their state on writable data partitions; a
 separate offline backup retains the AU source image. The active navigation
 slot, radio ownership and recovery listeners were verified without removing
 the stock navigation slot or the primary recovery connection.
+After a later controlled reboot, the restored Wi-Fi display adapter, Tweaks,
+one HomeScreen process, AU country-12 navigation, station Wi-Fi, both wired
+root SSH listeners and the remote command relay returned. Root remained
+read-only. Physical Wi-Fi page interaction remains to be observed.
 
 ## Reproduction and evidence limits
 

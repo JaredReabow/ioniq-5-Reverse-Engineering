@@ -5,6 +5,9 @@
 - Done: the scoped repair restored Tweaks QML and assets; daemon and
   AppHomeScreen process checks passed, and the owner confirmed the tile
   appears and opens on the physical display.
+- In progress: confirm the restored Wi-Fi status page opens on the physical
+  display and shows the station network and address. Its adapter and station
+  passed live and controlled-reboot checks.
 - To do: compare the active root image against a verified stock image before
   claiming an exhaustive file-level stock delta.
 - To do: independently qualify Australian Settings/Home presentation,

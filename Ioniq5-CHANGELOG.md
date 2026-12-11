@@ -9,6 +9,8 @@ Add `docs/STOCK-DELTA.md`, a public component-level inventory of the later
 Gen5W bench-unit changes. It distinguishes observed boot results from
 unverified root-image differences and excludes private identities, secrets,
 raw backups and OEM payloads. Register the page in `docs/INDEX.md`.
+The scoped Tweaks/Reboot display repair later restored the missing payload
+and relaunched HomeScreen; physical interaction remains to be observed.
 
 ## 5.67.0 - the register is re-derived, and the /tmp trigger family gets a migration specification
 

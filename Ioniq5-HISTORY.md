@@ -7158,3 +7158,7 @@ The following entries describe a parallel research branch and its own version nu
   packages and raw recovery archives out of the public tree.
 - Marked the full root-image byte comparison and several end-to-end feature
   checks as open, so the inventory does not overstate stock equivalence.
+- The scoped Tweaks/Reboot repair installed the missing HomeScreen display
+  payload after a read-only plan and preserved its preimage. QML markers,
+  HomeScreen process, Tweaks daemon, read-only root and recovery services
+  passed postchecks. Physical tile interaction remains to be observed.

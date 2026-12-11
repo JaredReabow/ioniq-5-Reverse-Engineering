@@ -31,6 +31,13 @@ path has been replayed on hardware.
 No fresh-stock-to-current end-to-end replay has been performed. No byte-level
 stock-to-current root comparison exists, and no full eMMC image is retained.
 
+A read-only audit found that the working live SCOURGE bootstrap uses an older
+helper and archive. The fresh-replay staging tool pins a clean repack of the
+same bundle. Its archive pin must not be inferred from the installed helper's
+status line, and the fresh staging tool refuses the already installed unit.
+Moving the live unit to the newer helper would require a separate migration;
+no such migration has been performed.
+
 ## Live-proven functions
 
 | Function | Current live result | Replay limit |
@@ -58,7 +65,7 @@ stock-to-current root comparison exists, and no full eMMC image is retained.
 | Australian payload prepare, verify and activate | Strict slot transaction plus bootstrap wrapper | Both strict paths are fake-root tested; live strict replay is gated on peak space |
 | Australian persistence install, status and rollback | Persistence installer | Fake-root tested; live install has a private receipt |
 | Tweaks, Battery and layout display modules | Plan, apply and rollback scripts | Tested and used live |
-| Wi-Fi display controls | Plan and install script | Tested and used live; rollback is snapshot restoration only |
+| Wi-Fi display controls | Plan and install script | Earlier version tested and used live; new manifest-backed status and rollback passed 26 host tests, but only work for new snapshots |
 | HomeScreen reload | Application launcher workflow | Manual coordinator step |
 | Remote client verification | Service, process, status reader and remote command | Read-only checks exist; remote command is live proven |
 | Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; no live restore or enrollment |
@@ -121,7 +128,9 @@ adequate peak-space headroom remains open.
   headroom.
 - The country-5 launch check and HomeScreen reload are coordinator actions,
   not standalone packaged commands.
-- The Wi-Fi display module has preimages but no standalone rollback command.
+- The working live Wi-Fi display backups predate the new rollback manifest.
+  They are deliberately refused by the new command; live qualification of
+  that command remains open.
 - Remote client enrollment and static restore have not been replayed.
 - The aggregate postboot acceptance receipt is absent because of the older
   USB/MOF gate.

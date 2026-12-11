@@ -3,6 +3,15 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.8 — distinguish live and fresh-replay SCOURGE archives
+
+Record the read-only finding that the completed live bootstrap uses a legacy
+helper and archive while the fresh-replay staging path pins a clean repack of
+the same bundle. Keep live helper migration separate from clean-unit staging.
+Record the host-tested Wi-Fi display rollback path for future manifest-backed
+snapshots; it refuses the current unmanifested live backups. No head-unit files
+or services were changed for this audit or tool development.
+
 ## 5.67.7 — stock-root replay tooling status
 
 Record a host-tested, pinned SCOURGE bootstrap staging transaction with

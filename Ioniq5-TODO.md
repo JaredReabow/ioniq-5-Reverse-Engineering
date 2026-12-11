@@ -1,5 +1,14 @@
 # IONIQ 5 public research status
 
+- Done: distinguish the working live SCOURGE helper/archive from the clean
+  fresh-replay archive without publishing private artifact hashes.
+- To do: qualify any live helper migration separately; do not use the
+  clean-unit staging transaction on the completed unit.
+- Done: document host-tested Wi-Fi display rollback for future manifested
+  snapshots and its refusal of the older live backups.
+- To do: qualify the new Wi-Fi display transaction and rollback on a suitable
+  test unit before relying on it for live recovery.
+
 - Done: record the host-tested SCOURGE bootstrap staging transaction and the
   remote-client relative-alias planner in the public replay status.
 - To do: qualify SCOURGE staging and remote-client static restore on a suitable

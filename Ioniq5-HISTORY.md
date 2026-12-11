@@ -7252,3 +7252,18 @@ The following entries describe a parallel research branch and its own version nu
 - Record the remote-client archive planner's two exact relative runtime
   aliases after dependency review. Twenty-five focused tests and a synthetic
   identity archive preflight passed. The live enrolled client was unchanged.
+
+## 2026-12-12 — SCOURGE live archive provenance
+
+- A read-only audit distinguished the working legacy bootstrap helper and
+  archive from the clean archive pinned for fresh replay. The usable bundle
+  members and checksum manifest match; the legacy tar includes extra macOS
+  metadata entries. The staging transaction correctly refuses the already
+  completed unit. No live migration or service change occurred.
+
+## 2026-12-12 — Wi-Fi display rollback tooling
+
+- Record a new manifest-backed status and rollback command for future Wi-Fi
+  display transactions. Twenty-six focused host tests passed. The live unit's
+  older backups lack the manifest and are refused; no live reinstall or
+  rollback was performed.

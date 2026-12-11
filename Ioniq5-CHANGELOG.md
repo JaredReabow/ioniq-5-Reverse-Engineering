@@ -3,6 +3,17 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.4 — controlled postboot acceptance update
+
+Record controlled-reboot recovery of SCOURGE bootstrap, Home, AU country-12
+navigation, Wi-Fi station, owner root SSH and the existing Global SSH Connect
+Node relay, with root read-only. Battery and Wi-Fi passed the postboot visual
+check with the key masked. Tweaks file integrity remained stable, while its
+postboot visual check is still pending because of a navigation issue; retain
+the earlier preboot visual result as separate evidence. Note that the working
+Global SSH service was not reinstalled and the legacy package was left alone.
+The aggregate older USB/MOF receipt and full offline eMMC clone remain open.
+
 ## 5.67.3 — final display review and remaining acceptance gates
 
 Update the sanitized stock delta with SCOURGE 1.1.9, adapter-only Wi-Fi

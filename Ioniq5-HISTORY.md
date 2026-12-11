@@ -7194,3 +7194,20 @@ The following entries describe a parallel research branch and its own version nu
   A full offline eMMC clone is pending external media and a rescue environment.
 - Kept recovery snapshots and rollback documentation private; no identifiers,
   host details, credentials, images or proprietary implementation were added.
+
+## 2026-12-12 — Controlled postboot acceptance update
+
+- A controlled reboot restored the SCOURGE bootstrap, Home, AU country-12
+  navigation, Wi-Fi station, owner root SSH (primary port 22 and backup port
+  2222) and the existing Global SSH Connect Node relay. Root remained
+  read-only.
+- The owner visually passed the Battery and Wi-Fi pages after reboot with the
+  displayed key masked. Tweaks file integrity remained stable, but its page
+  still needs a postboot visual check because of a navigation issue; its earlier
+  preboot visual pass remains recorded separately.
+- The working Global SSH service was left in place without reinstalling it;
+  the legacy package was not changed. The aggregate USB/MOF receipt remains
+  open, and a full offline eMMC clone awaits external media and a rescue
+  environment.
+- Kept private identifiers, credentials, addresses and implementation details
+  out of this public record.

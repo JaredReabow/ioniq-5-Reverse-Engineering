@@ -1,5 +1,10 @@
 # IONIQ 5 public research status
 
+- Done: record the host-tested SCOURGE bootstrap staging transaction and the
+  remote-client relative-alias planner in the public replay status.
+- To do: qualify SCOURGE staging and remote-client static restore on a suitable
+  test unit before claiming repeatable clean-stock recovery.
+
 - Done: publish a sanitized replay and automation status in
   `docs/REPLAY-AUTOMATION-STATUS.md`, separating live-proven functions from
   host-tested installers and recording the strict Australian zero-prune guard,

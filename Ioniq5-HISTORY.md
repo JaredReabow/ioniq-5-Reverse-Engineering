@@ -7243,3 +7243,12 @@ The following entries describe a parallel research branch and its own version nu
 ## 2026-12-12 — BlueLink clone source boundary
 
 - A separate BlueLink clone request was traced to an unavailable source thread. No verified clone artifact or deployment target was found in the accessible workspace. The installed Connect status/simulation component was not substituted. The live SCOURGE, Wi-Fi and SSH state was checked read-only and left unchanged.
+
+## 2026-12-12 — replay tooling checkpoint
+
+- Record the private, host-tested SCOURGE bootstrap staging transaction with
+  preimages, rollback and read-only root restoration. Twenty fake-root tests
+  passed; no clean-stock live replay occurred.
+- Record the remote-client archive planner's two exact relative runtime
+  aliases after dependency review. Twenty-five focused tests and a synthetic
+  identity archive preflight passed. The live enrolled client was unchanged.

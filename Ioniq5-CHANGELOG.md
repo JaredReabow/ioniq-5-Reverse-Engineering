@@ -3,6 +3,14 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.7 — stock-root replay tooling status
+
+Record a host-tested, pinned SCOURGE bootstrap staging transaction with
+preimages, rollback and read-only root restoration. Update the remote-client
+archive preflight status after dependency review and relative-alias planning.
+Keep both clean-stock staging and static-client restoration marked as needing
+live qualification; the working enrolled client was not changed.
+
 ## 5.67.6 — sanitized replay and automation status
 
 Add `docs/REPLAY-AUTOMATION-STATUS.md`, a component-level record of what works

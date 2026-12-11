@@ -16,6 +16,8 @@
   independent recovery, before a truly stock rooted unit can enter replay.
 - Done: read the retained pre-flash image without mounting it; its network
   configuration was already modified and cannot establish stock bytes.
+- Done: host-test a streaming encrypted-rootfs member reader and distinguish
+  a modified staged firmware image from the still missing stock input.
 - Done: make the remote-client recovery planner expose separate unmeasured
   preimage, root payload and identity capacity gates.
 - Done: measure current free space without changing the running remote client;

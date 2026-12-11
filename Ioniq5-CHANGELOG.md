@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.12 — streaming stock-source inspection
+
+Record a host-tested streaming single-member reader for encrypted rootfs
+images. A read-only firmware-staging check distinguished modified output from
+stock input, so the primary SSH install gate remains closed. No live head-unit
+state changed.
+
 ## 5.67.11 — remote-client capacity stop
 
 Record a read-only live capacity measurement. Full static restoration with

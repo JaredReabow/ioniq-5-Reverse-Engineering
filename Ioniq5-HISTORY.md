@@ -7304,3 +7304,10 @@ The following entries describe a parallel research branch and its own version nu
 - Inspect the retained pre-flash root image without mounting it. Its network
   configuration already contains the owner modification, so it cannot supply
   the stock preimage needed by the fresh primary SSH installer.
+
+## 2026-12-12 — streaming rootfs source classification
+
+- Add a bounded single-member reader for encrypted rootfs archives. Its
+  read-only check of the available firmware staging image found already
+  modified network configuration. Keep the stock source and reversible
+  primary SSH install gates open; no head-unit state changed.

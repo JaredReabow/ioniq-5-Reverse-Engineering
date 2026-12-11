@@ -127,6 +127,10 @@ adequate peak-space headroom remains open.
   owner authentication. A read-only check of the pre-flash image found that
   its network configuration was already modified, so exact stock bytes and
   reversible firewall handling remain unproven.
+- A read-only survey found a similarly named rootfs image on the firmware
+  staging device. A pinned streaming member check identified it as a modified
+  staged output, not the original stock input. The exact stock network file
+  is still required.
 - Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live
   qualification.
 - The strict Australian guard needs a live replay with adequate peak-space
@@ -187,6 +191,11 @@ qualifies a restored client on the unit.
 A subsequent read-only capacity check measured the live root and writable
 state filesystems. Full static remote-client restoration and full-tree local
 preimages exceed available space. No restore was attempted.
+
+A new host-tested TE2 reader can stream one selected rootfs member and report
+its metadata without staging the decrypted archive. Its first read-only use
+confirmed that the available staged firmware image contains modified network
+configuration. It does not qualify the stock installer.
 
 The public tree is also checked by its own documentation and privacy harness.
 Those checks reject live secrets and private key containers, and they report

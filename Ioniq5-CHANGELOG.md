@@ -3,6 +3,14 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.5 — postboot Tweaks visual check completed
+
+Record that the owner opened Tweaks from the app grid after the controlled
+reboot with one safe tap, confirmed its lower layout and status were legible,
+and returned through Close/Home. Postboot visual checks now cover Battery,
+Wi-Fi and Tweaks. Preserve the earlier navigation issue as historical context.
+The aggregate USB/MOF receipt and full offline eMMC clone remain open.
+
 ## 5.67.4 — controlled postboot acceptance update
 
 Record controlled-reboot recovery of SCOURGE bootstrap, Home, AU country-12

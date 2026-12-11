@@ -7,9 +7,10 @@
   Wi-Fi station, owner root SSH and Global SSH Connect Node relay with root
   read-only. Battery and Wi-Fi passed postboot visual checks with the key
   masked.
-- In progress: postboot visual confirmation of Tweaks; its file hash survived,
-  but a navigation issue prevented the page check. The preboot visual check
-  passed.
+- Done: postboot visual confirmation of Tweaks from the app grid with one safe
+  tap; the lower layout and status were legible, and Close/Home returned
+  normally. Battery, Wi-Fi and Tweaks display controls have all passed postboot
+  visual checks. The earlier navigation issue is documented as historical.
 - In progress: close the aggregate receipt for the older USB/MOF gate.
 - To do: make a full offline eMMC clone after external media and a rescue
   environment are available.

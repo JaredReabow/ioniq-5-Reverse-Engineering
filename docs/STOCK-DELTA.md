@@ -21,7 +21,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Navigation | EU AppNavi in the previously active navigation slot. | Official Australian navigation files were prepared on the inactive slot, with the stock slot retained. The active navigation pointer now selects the AU slot, and a boot timer performs a bounded country-12 handover. | Boot verified: one AU AppNavi process and open Australian map assets. |
 | SCOURGE foundation | No SCOURGE post-Stage-1 state in the stock baseline. | SCOURGE 1.1.9 records six project stages: Battery, Wi-Fi, Tweaks, button gate, AppLauncher gate and DMClient gate. Versioned preimages and repair receipts are retained privately. | Boot verified six-stage completion; individual controls require separate checks. |
 | Battery | Vendor HomeScreen and battery behaviour. | Battery daemon plus a scoped repair of its page, tile, switch, icons and a combined HomeScreen menu after the firmware flash. | Listener, file markers, one relaunched HomeScreen process and read-only root verified; the owner completed both preboot and postboot visual passes. Heater behaviour remains separately unqualified. |
-| Tweaks | Vendor HomeScreen without SCOURGE Tweaks/Reboot pages. | Tweaks daemon, configuration and display payload. The daemon survived the later flash. A scoped repair restored the missing display files and relaunched HomeScreen; Tweaks layout is 1.3.0. | Preboot visual pass completed. After the controlled reboot, the file hash remained stable, but visual confirmation of the page is pending because of a navigation issue. |
+| Tweaks | Vendor HomeScreen without SCOURGE Tweaks/Reboot pages. | Tweaks daemon, configuration and display payload. The daemon survived the later flash. A scoped repair restored the missing display files and relaunched HomeScreen; Tweaks layout is 1.3.0. | After controlled reboot, the owner opened the tile from the app grid with one safe tap, confirmed the lower layout and status were legible, and returned through Close/Home. |
 | Wi-Fi | Vendor Wi-Fi components. | An independent station, DHCP process and reconnect observer own the radio. The earlier SCOURGE Wi-Fi daemon remains installed but is disabled so only one supplicant owns the interface. Display 1.0.6 is a bounded adapter-only source over the station; it exposes status and safe reconnect without changing radio ownership. | Association, address, DNS and public reachability boot verified. Adapter health, live status and connected-state no-op reconnect passed. The owner completed preboot and postboot visual passes. |
 | Local recovery SSH | Stock system did not supply the project's recovery services. | Project-owned wired link and key-only root SSH, with an independent alternate listener and narrow firewall admission. | Both listeners are active and returned root after a distinct boot. |
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
@@ -46,7 +46,7 @@ HomeScreen relaunch succeeded; the radio, read-only root, AU country-12
 navigation and both wired and remote recovery paths remained healthy. The owner
 completed a final preboot visual pass of Battery, Wi-Fi, Tweaks and Home. The
 later controlled reboot restored those surfaces and services; postboot visual
-acceptance passed for Battery and Wi-Fi while Tweaks remains pending. The
+acceptance passed for Battery, Wi-Fi and Tweaks. The
 private repository records recovery snapshots and
 rollback documentation, plus complete HomeScreen/AppNavi and static
 remote-client recovery copies; raw archives remain outside this public tree.
@@ -55,9 +55,11 @@ navigation, Wi-Fi station, owner root SSH and Global SSH Connect Node relay
 all returned. The primary and backup owner SSH listeners were active on their
 standard and alternate ports (22 and 2222). Root remained read-only. The owner
 visually passed the Battery and Wi-Fi pages after reboot, with the displayed
-key masked. Tweaks file integrity remained stable, but its page has not yet
-been visually confirmed postboot because of a navigation issue; its earlier
-preboot visual pass remains valid. The existing working Global SSH service was
+key masked. The Tweaks page was then opened from the app grid with one safe tap;
+its lower layout and status were legible, and Close/Home returned normally.
+This completes postboot visual verification of the SCOURGE display controls.
+The earlier navigation issue that delayed this check is retained as history.
+The existing working Global SSH service was
 left in place without reinstalling it, and a legacy package was left untouched.
 The aggregate receipt for the older USB/MOF gate remains open. A full offline
 eMMC clone is pending external media and a rescue environment.

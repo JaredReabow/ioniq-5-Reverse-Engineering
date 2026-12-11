@@ -71,6 +71,9 @@ transaction state, installer versions, service units and rollback preimages.
 Those inputs are deliberately absent here. A fresh installation must use
 its own authorized OEM package and independently verify all prerequisites;
 the public repository is not a firmware image or a one-command installer.
+The component-level replay status, including what is proven live, what is
+automated and host-tested, and what remains gated, is in
+[`REPLAY-AUTOMATION-STATUS.md`](REPLAY-AUTOMATION-STATUS.md).
 The private source now includes bounded POSIX-shell phases for alternate SSH,
 Wi-Fi station package preparation and AU navigation. A truly stock unit still
 needs a qualified primary owner-SSH installation and externally supplied

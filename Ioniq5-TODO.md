@@ -1,5 +1,9 @@
 # IONIQ 5 public research status
 
+- Done: publish a sanitized replay and automation status in
+  `docs/REPLAY-AUTOMATION-STATUS.md`, separating live-proven functions from
+  host-tested installers and recording the strict Australian zero-prune guard,
+  ports 22/2222 preservation and offline restoration limits.
 - Done: record the final visual pass of Battery, Wi-Fi, Tweaks and Home, the
   bounded HomeScreen relaunch, and the private recovery snapshot and rollback
   documentation boundary in `docs/STOCK-DELTA.md`.
@@ -30,3 +34,6 @@
 - To do: qualify primary owner SSH installation from a truly stock root and
   document safe external inputs; the current private phases require an
   already active owner-auth service. Global SSH packaging also remains open.
+- To do: replay the strict Australian transaction live with adequate peak-space
+  headroom, and qualify the clean-stock backup SSH and Wi-Fi station phases on
+  a sacrificial unit.

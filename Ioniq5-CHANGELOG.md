@@ -3,6 +3,17 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.6 — sanitized replay and automation status
+
+Add `docs/REPLAY-AUTOMATION-STATUS.md`, a component-level record of what works
+on the live Gen5W bench unit and what is automated and host-tested. It covers
+SCOURGE, Australian navigation, Wi-Fi, backup SSH and the remote command relay.
+Record the strict Australian zero-prune guard, the requirement to preserve
+ports 22 and 2222, the remaining replay blockers and the file-level limits of
+offline restoration. Link the page from `docs/STOCK-DELTA.md` and
+`docs/INDEX.md`. Keep credentials, identifiers, private paths, OEM payloads
+and artifact hashes out of the public tree.
+
 ## 5.67.5 — postboot Tweaks visual check completed
 
 Record that the owner opened Tweaks from the app grid after the controlled

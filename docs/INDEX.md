@@ -12,6 +12,7 @@ The associated open checks are in [`../Ioniq5-TODO.md`](../Ioniq5-TODO.md).
 
 | Document | Answers |
 | --- | --- |
+| **`REPLAY-AUTOMATION-STATUS.md`** | What is proven live, what is automated and host-tested, the Australian zero-prune guard, port 22/2222 preservation, remaining replay blockers and offline clone limits. |
 | **`CURRENT-STATE.md`** | What works, what is blocked, what to do next. The entry point; everything else is detail behind it. |
 | **`REMEDIATION-REPORT.md`** | Ten findings ordered by **cost to fix**, each with evidence, exposure, fix and verification. The document to put in front of a platform team. |
 | **`MEASUREMENT-DISCIPLINE.md`** | Eight rules distilled from nine corrections this project made, each with the concrete case. Read before trusting any number here. |

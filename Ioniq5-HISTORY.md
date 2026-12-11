@@ -7221,3 +7221,16 @@ The following entries describe a parallel research branch and its own version nu
   navigation issue delayed the Tweaks check but did not prevent its eventual
   completion; the earlier pending status above is retained as dated history.
 - The aggregate USB/MOF receipt and full offline eMMC clone remain open.
+
+## 2026-12-12 — Sanitized replay and automation status
+
+- Added a public component-level replay status separating functions proven on
+  the live bench unit from installers that are automated and host-tested.
+- Recorded the strict Australian zero-prune guard, its fake-root test coverage
+  and the absence of a live strict-mode replay. Recorded that ports 22 and 2222
+  must both return root after each phase and reboot.
+- Recorded the remaining blockers, including primary SSH installation from a
+  truly stock unit, clean-stock bootstrap replay, remote client enrollment and
+  static restore, the aggregate postboot gate, and the offline eMMC clone.
+- Kept credentials, network identifiers, device state, private paths, OEM
+  payloads and artifact hashes out of the public record.

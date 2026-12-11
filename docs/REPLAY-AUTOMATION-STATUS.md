@@ -1,0 +1,160 @@
+# Replay and automation status: Gen5W bench unit
+
+Status: sanitized public summary, 2026-12-12. This page describes the
+privately owned EU 260128 Standard Gen5W bench unit reported in
+[`STOCK-DELTA.md`](STOCK-DELTA.md). Detailed runbooks, install receipts,
+artifact pins and rollback material remain in the private repository.
+
+## What this page answers
+
+- Which functions currently work on the live unit.
+- Which steps have automated tooling and host tests, and which remain manual.
+- What the Australian zero-prune guard enforces, and what has not yet been
+  exercised on hardware.
+- Which recovery connections must stay available during a replay.
+- What prevents a complete replay or an offline restoration today.
+
+This is a status and repeatability record. It is not a stock recovery
+procedure, a firmware image or a one-command installer.
+
+## Evidence boundary
+
+**Proven live** means observed on this unit across controlled cold boots,
+including a final boot with the SCOURGE bootstrap complete, one Australian
+navigation process at country 12, the station connected, both wired SSH
+listeners active, and the enrolled remote client returning root.
+
+**Automated and host-tested** means a checked-in installer or checker has
+automated tests, usually against a fake root. It does not mean the complete
+path has been replayed on hardware.
+
+No fresh-stock-to-current end-to-end replay has been performed. No byte-level
+stock-to-current root comparison exists, and no full eMMC image is retained.
+
+## Live-proven functions
+
+| Function | Current live result | Replay limit |
+| --- | --- | --- |
+| Unit baseline | EU 260128 Standard Gen5W firmware identity with an active read-only root. | The starting assumption for replay. Provenance of the active root slot is not proved by an image diff. |
+| SCOURGE | Version 1.1.9 installed with six stages, an enabled bootstrap service and complete status after controlled boot. | The installed unit is qualified. A complete replay from a clean stock-but-rooted state has not been repeated. |
+| Primary wired SSH | Key-only root login on port 22. | Depends on a pre-existing owner-authentication service. There is no qualified installer for a unit that lacks it. |
+| Backup wired SSH | An independent listener on port 2222 that is active and enabled after boot and leaves port 22 in place. | The installed listener and its fallback are live. The stock-bootstrap install path has host tests but no recorded live deployment. |
+| Wi-Fi station | One supplicant and one DHCP owner. Association, address, DNS and public reachability were verified, and the station services returned after boot. | The package installer and rollback are tested. Credential creation and the radio activation sequence remain manual and private. |
+| Australian navigation | The navigation pointer selects the Australian slot. One AppNavi process runs at country 12 with Australian map assets open, the persistence timer is enabled and the stock slot is retained. Both root and navigation storage are read-only after boot. | The payload transaction and persistence units are pinned. A fresh no-prune replay from the stock slot has not been repeated. |
+| Home display controls | SCOURGE Tweaks, Wi-Fi controls, Battery and the combined advanced menu are installed. One HomeScreen process was verified, and the owner completed visual checks before and after the controlled reboot. | Display plan, apply and rollback modules are tested and were used live. The Wi-Fi page has snapshot recovery only, and the HomeScreen reload remains a manual step. |
+| Remote command relay | The enrolled Node Global SSH client is online, and a remote command returned UID 0 after the controlled boot and after the display repairs. | Service, process and read-only status checks exist. Enrollment and restore from the static recovery copy are not automated or rehearsed. |
+
+## Automation status
+
+| Step | Existing mechanism | Status |
+| --- | --- | --- |
+| SSH link classification | Host health checker | Host tested and usable |
+| Backup SSH install, status and rollback | Stock-bootstrap subcommand and installed unit | Fake-root tested; installed unit live; clean-stock deployment not replayed |
+| Fresh primary SSH install | None | Blocked: no pinned package and rollback path for a unit without owner authentication |
+| SCOURGE bootstrap | Enabled unit and helper | Live qualified; full clean-stock replay not repeated |
+| Wired recovery receipt | Host receipt producer | Pinned and host tested; requires privately supplied package and key material |
+| Station install, status and rollback | Station package installer | Module tested; activation is manual; credentials remain private input |
+| Australian payload prepare, verify and activate | Strict slot transaction plus bootstrap wrapper | Both strict paths are fake-root tested; live strict replay is gated on peak space |
+| Australian persistence install, status and rollback | Persistence installer | Fake-root tested; live install has a private receipt |
+| Tweaks, Battery and layout display modules | Plan, apply and rollback scripts | Tested and used live |
+| Wi-Fi display controls | Plan and install script | Tested and used live; rollback is snapshot restoration only |
+| HomeScreen reload | Application launcher workflow | Manual coordinator step |
+| Remote client verification | Service, process, status reader and remote command | Read-only checks exist; remote command is live proven |
+| Remote client enrollment and static restore | None qualified | Blocked |
+| Aggregate postboot acceptance | Postboot acceptance launcher | Not installed or run for this profile; the older USB/MOF gate input is absent |
+
+## Australian (AU) zero-prune guard
+
+The strict Australian transaction is required for forward replay. Before
+remounting or changing the navigation slot, it refuses a nonempty regional
+deletion plan. The stock-bootstrap wrapper selects this strict transaction and
+passes the strict flag during prepare; direct transaction use must pass the
+same flag.
+
+The live installation predates the strict guard. It used an older transaction
+copy, recorded an empty prune plan and reported positive space. It is therefore
+live evidence for the payload and persistence path, not evidence that the
+strict guard fired on hardware. During that run a temporary extraction briefly
+exhausted the tool's 64 MiB reserve, so a reported zero shortfall alone does
+not prove enough peak headroom.
+
+A positive shortfall is a stop condition. Add capacity or additional external
+space; do not clear it by deleting regional data. The EUR regional container
+required by the stock initial launch must also remain: removing it caused a
+recorded first-boot failure, and recovery relied on the retained stock slot.
+The guard's diagnostic state is written outside the navigation target on the
+external state volume.
+
+The strict guard has host and fake-root tests. A live strict-mode replay with
+adequate peak-space headroom remains open.
+
+## Preservation of ports 22 and 2222
+
+- Install or repair backup SSH on port 2222 before radio, navigation or display
+  work. The installer requires the primary owner-authenticated route on port
+  22 to be healthy, preserves it and starts only the backup unit.
+- Accept the backup installation only when it reports active and enabled with
+  a healthy primary port. Keep its private preimages if it asks for recovery.
+- After each radio, navigation or display step, and after every controlled
+  reboot, both ports must accept the owner key and return root.
+- If port 22 starts rejecting, use port 2222, verify the installed helper
+  version and repair the primary route. Restarting the primary authentication
+  service is not a recovery action.
+- A truly stock unit that lacks the primary route has no qualified project
+  path to port 22 yet. The backup listener is not a substitute for installing
+  the primary route.
+
+## Remaining blockers
+
+- No fresh-stock-to-current end-to-end replay.
+- No qualified primary SSH installer for a unit without owner authentication.
+- Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live
+  qualification.
+- The strict Australian guard needs a live replay with adequate peak-space
+  headroom.
+- The country-5 launch check and HomeScreen reload are coordinator actions,
+  not standalone packaged commands.
+- The Wi-Fi display module has preimages but no standalone rollback command.
+- Remote client enrollment and static restore have not been replayed.
+- The aggregate postboot acceptance receipt is absent because of the older
+  USB/MOF gate.
+- The offline eMMC clone is a feasibility plan only.
+- The exact root-image delta, active-root provenance and Australian
+  Settings/Home presentation remain open.
+
+## Offline restoration limit
+
+The retained recovery set is file-level, not a block image. It is not atomic
+across filesystems, omits the inactive navigation slot, and cannot restore the
+partition table, eMMC boot areas or RPMB. It can recover damaged files when the
+device still boots and the wired route is available. It cannot rebuild the
+unit from scratch or prove an exact partition-level restore.
+
+An offline eMMC clone remains pending external media and a qualified rescue
+environment.
+
+## Test evidence
+
+Live evidence comes from controlled boots and postboot checks of the services,
+processes, ports, navigation slot and display files. The private repository
+retains the boot records, receipts and snapshots.
+
+Host evidence comes from the installer test harness: fake-root tests cover
+backup SSH installation, the strict Australian transaction and wrapper,
+Australian persistence, and the display modules. A host link checker validates
+documentation references.
+
+The public tree is also checked by its own documentation and privacy harness.
+Those checks reject live secrets and private key containers, and they report
+identifiers without printing matched values. They do not replace a live replay
+of the gated steps.
+
+Not yet covered by any test: a clean-stock replay, a live strict Australian
+replay, remote client restore, and the offline clone.
+
+## Sanitization boundary
+
+This page intentionally omits the access point name and passphrase, root keys,
+device identifiers and runtime state, private absolute paths, OEM package
+contents, artifact and recovery hashes, and implementation details that could
+assist an intrusion. Evidence is summarized at component level.

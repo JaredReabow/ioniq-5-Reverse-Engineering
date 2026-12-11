@@ -17017,3 +17017,7 @@ The following entries describe a parallel research branch and its own version nu
 ## Unreleased — Replay planner status — 2026-12-12
 
 - Describe the new host-only full-state and remote-client recovery planners, their test-only outputs, and the remaining live qualification boundary in the sanitized replay status page.
+
+## Unreleased — BlueLink clone handoff status — 2026-12-12
+
+- Mark the separate BlueLink clone installation as source- and target-blocked in the sanitized replay status, without exposing private thread or device details.

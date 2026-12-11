@@ -108,6 +108,11 @@ adequate peak-space headroom remains open.
 
 ## Remaining blockers
 
+- A separately requested BlueLink clone has no verified source artifact or
+  deployment target in the currently accessible workspace. The older installed
+  Connect status/simulation agent is not treated as that clone. No clone
+  installation or live service change has been made. The private handoff record
+  specifies the source, version and target details needed to resume.
 - No fresh-stock-to-current end-to-end replay.
 - No qualified primary SSH installer for a unit without owner authentication.
 - Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live

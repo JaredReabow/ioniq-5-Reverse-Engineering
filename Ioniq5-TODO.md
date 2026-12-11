@@ -42,3 +42,7 @@
 
 - [x] Record the host-only full-state and remote-client archive preflight planners in the public status page.
 - [ ] Qualify any restore transaction, private identity import and dependency selection on a suitable test unit before claiming a one-command recovery.
+
+## BlueLink clone — 2026-12-12
+
+- [ ] Obtain the verified clone source/version and intended host, then install and qualify it with a bounded rollback and functional checks.

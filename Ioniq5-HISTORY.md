@@ -7239,3 +7239,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Record two private, test-only planners: one validates pinned inputs and phase order for current-state replay, and one selects the safe Node remote-client runtime subset from the retained archive. Thirty focused fixture tests passed in total. The archive scan used a synthetic identity and no head-unit restore.
 - Update the public replay status without publishing credentials, device identity, artifact hashes, archive members or private paths. A full stock replay, real remote-client restore and offline clone remain unqualified.
+
+## 2026-12-12 — BlueLink clone source boundary
+
+- A separate BlueLink clone request was traced to an unavailable source thread. No verified clone artifact or deployment target was found in the accessible workspace. The installed Connect status/simulation component was not substituted. The live SCOURGE, Wi-Fi and SSH state was checked read-only and left unchanged.

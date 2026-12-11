@@ -68,7 +68,7 @@ no such migration has been performed.
 | Wi-Fi display controls | Plan and install script | Earlier version tested and used live; new manifest-backed status and rollback passed 26 host tests, but only work for new snapshots |
 | HomeScreen reload | Application launcher workflow | Manual coordinator step |
 | Remote client verification | Service, process, status reader and remote command | Read-only checks exist; remote command is live proven |
-| Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; three live capacity gates remain unmeasured; no live restore or enrollment |
+| Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; live free space is measured but required preimage, staging and identity capacity remains unresolved; no restore or enrollment |
 | Remote client enrollment and static restore | No qualified installer | Blocked on live restore and private identity qualification |
 | Aggregate postboot acceptance | Postboot acceptance launcher | Not installed or run for this profile; the older USB/MOF gate input is absent |
 | Current-state postboot check | Bounded read-only checker | Seven fixture tests passed and the current boot passed live through the existing remote command path; checks state without replacing the historical aggregate gate |
@@ -124,8 +124,9 @@ adequate peak-space headroom remains open.
 - No fresh-stock-to-current end-to-end replay.
 - A verified non-secret primary SSH input package and inspection-only target
   audit exist, but no qualified installer or rollback exists for a unit without
-  owner authentication. Exact stock network configuration and reversible
-  firewall handling remain unproven.
+  owner authentication. A read-only check of the pre-flash image found that
+  its network configuration was already modified, so exact stock bytes and
+  reversible firewall handling remain unproven.
 - Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live
   qualification.
 - The strict Australian guard needs a live replay with adequate peak-space
@@ -136,6 +137,9 @@ adequate peak-space headroom remains open.
   They are deliberately refused by the new command; live qualification of
   that command remains open.
 - Remote client enrollment and static restore have not been replayed.
+- A read-only live capacity probe found insufficient free space for full
+  static remote-client restore and full-tree local preimages. A narrower
+  transaction needs exact parity, preimage and reserve accounting before use.
 - The aggregate postboot acceptance receipt is absent because of the older
   USB/MOF gate.
 - The offline eMMC clone is a feasibility plan only.
@@ -179,6 +183,10 @@ capacity gates for preimages, root payload and identity. A separate SCOURGE
 bootstrap staging transaction passed 20 fake-root tests. Neither planner
 executes an installation, supplies a real enrolled identity, or
 qualifies a restored client on the unit.
+
+A subsequent read-only capacity check measured the live root and writable
+state filesystems. Full static remote-client restoration and full-tree local
+preimages exceed available space. No restore was attempted.
 
 The public tree is also checked by its own documentation and privacy harness.
 Those checks reject live secrets and private key containers, and they report

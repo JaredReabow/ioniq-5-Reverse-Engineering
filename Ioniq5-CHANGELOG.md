@@ -3,6 +3,14 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.11 — remote-client capacity stop
+
+Record a read-only live capacity measurement. Full static restoration with
+full-tree local preimages cannot fit on the current filesystems. No live
+client, identity or SSH route was changed. An offline pre-flash image check
+also confirmed it contains already modified network configuration, so the
+stock primary SSH install gate remains open.
+
 ## 5.67.10 — recovery capacity and primary SSH audit
 
 Record the corrected offline primary SSH input package and its inspection-only

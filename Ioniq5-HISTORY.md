@@ -7294,3 +7294,13 @@ The following entries describe a parallel research branch and its own version nu
 - Remove the remote-client planner's fixed preimage-space assumption. It now
   reports three unmeasured live capacity gates. The working head-unit SSH
   routes and enrolled client were not changed.
+
+## 2026-12-12 — live remote-client capacity measurement
+
+- One read-only low-priority probe measured the current root and writable
+  state partitions. Full static restoration and full-tree local preimages
+  exceed free space. Preserve the working enrolled client and wired routes;
+  no restore was attempted.
+- Inspect the retained pre-flash root image without mounting it. Its network
+  configuration already contains the owner modification, so it cannot supply
+  the stock preimage needed by the fresh primary SSH installer.

@@ -14,8 +14,14 @@
 - To do: build and qualify the target-side primary SSH installer and exact
   rollback, using proven stock network configuration, firewall preimages and
   independent recovery, before a truly stock rooted unit can enter replay.
+- Done: read the retained pre-flash image without mounting it; its network
+  configuration was already modified and cannot establish stock bytes.
 - Done: make the remote-client recovery planner expose separate unmeasured
   preimage, root payload and identity capacity gates.
+- Done: measure current free space without changing the running remote client;
+  full static restoration with full-tree local preimages is blocked by space.
+- To do: prove a bounded delta and preimage scope with reserve accounting, or
+  provide a qualified external restore workspace.
 
 - Done: distinguish the working live SCOURGE helper/archive from the clean
   fresh-replay archive without publishing private artifact hashes.

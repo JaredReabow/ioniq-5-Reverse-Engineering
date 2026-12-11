@@ -7267,3 +7267,19 @@ The following entries describe a parallel research branch and its own version nu
   display transactions. Twenty-six focused host tests passed. The live unit's
   older backups lack the manifest and are refused; no live reinstall or
   rollback was performed.
+
+## 2026-12-12 — current-state live check
+
+- Add a read-only checker separate from the older USB/MOF aggregate gate.
+  Seven fixture tests passed. The working unit passed the bounded live check
+  for root mount, SCOURGE, Wi-Fi, Home, Australian navigation, both wired SSH
+  listeners and the enrolled remote-client service. The command made no
+  head-unit files, restarts, remounts or route changes.
+
+## 2026-12-12 — offline primary SSH input package
+
+- Verify a deterministic, non-secret owner Ethernet/SSH package from retained
+  private backup material. Eight host tests and two byte-identical builds
+  passed. It is an input for a future transaction, not a live installer; the
+  target install, rollback and cold-boot checks remain open. The working
+  head-unit route was left unchanged.

@@ -1,5 +1,16 @@
 # IONIQ 5 public research status
 
+- Done: run a bounded read-only current-state checker live after seven fixture
+  tests; it confirms SCOURGE, Wi-Fi, navigation and SSH service state without
+  changing the historical USB/MOF gate.
+- To do: retain a separate physical display and authenticated SSH check after
+  any future boot or installation; process and listener checks cannot prove
+  those outcomes.
+- Done: verify a deterministic non-secret primary owner-SSH input package
+  without touching the working head-unit route.
+- To do: build and qualify the target-side primary SSH installer and exact
+  rollback before a truly stock rooted unit can enter the replay pipeline.
+
 - Done: distinguish the working live SCOURGE helper/archive from the clean
   fresh-replay archive without publishing private artifact hashes.
 - To do: qualify any live helper migration separately; do not use the

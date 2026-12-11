@@ -3,6 +3,15 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.9 — current-state postboot check
+
+Record a new bounded, read-only checker that passed seven fixture tests and
+then passed live through the existing remote command path. It verifies the
+working SCOURGE, Wi-Fi, navigation, root-mount and SSH service state without
+changing the separate historical USB/MOF aggregate acceptance rule. Record
+the verified offline primary SSH input package while keeping its unbuilt
+target installation and rollback path explicitly open.
+
 ## 5.67.8 — distinguish live and fresh-replay SCOURGE archives
 
 Record the read-only finding that the completed live bootstrap uses a legacy

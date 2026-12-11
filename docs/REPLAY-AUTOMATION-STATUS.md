@@ -58,7 +58,7 @@ no such migration has been performed.
 | SSH link classification | Host health checker | Host tested and usable |
 | Full-state input and phase planning | Host-only manifest planner | Pinned inputs and ordered phases have fixture tests; output is explicitly test-only and runs no install |
 | Backup SSH install, status and rollback | Stock-bootstrap subcommand and installed unit | Fake-root tested; installed unit live; clean-stock deployment not replayed |
-| Fresh primary SSH install | None | Blocked: no pinned package and rollback path for a unit without owner authentication |
+| Fresh primary SSH install | Verified offline owner-layer input package | Eight host tests and repeatable builds passed; no target installer, rollback or live qualification |
 | SCOURGE bootstrap staging | Pinned target-side staging transaction with preimages and rollback | Twenty fake-root tests passed; live clean-stock replay not repeated |
 | Wired recovery receipt | Host receipt producer | Pinned and host tested; requires privately supplied package and key material |
 | Station install, status and rollback | Station package installer | Module tested; activation is manual; credentials remain private input |
@@ -71,6 +71,7 @@ no such migration has been performed.
 | Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; two exact relative runtime aliases are planned; no live restore or enrollment |
 | Remote client enrollment and static restore | No qualified installer | Blocked on live restore and private identity qualification |
 | Aggregate postboot acceptance | Postboot acceptance launcher | Not installed or run for this profile; the older USB/MOF gate input is absent |
+| Current-state postboot check | Bounded read-only checker | Seven fixture tests passed and the current boot passed live through the existing remote command path; checks state without replacing the historical aggregate gate |
 
 ## Australian (AU) zero-prune guard
 
@@ -121,7 +122,8 @@ adequate peak-space headroom remains open.
   installation or live service change has been made. The private handoff record
   specifies the source, version and target details needed to resume.
 - No fresh-stock-to-current end-to-end replay.
-- No qualified primary SSH installer for a unit without owner authentication.
+- A verified non-secret primary SSH input package exists, but no qualified
+  target installer or rollback exists for a unit without owner authentication.
 - Clean-stock backup SSH and Wi-Fi station phases need a sacrificial live
   qualification.
 - The strict Australian guard needs a live replay with adequate peak-space
@@ -159,6 +161,12 @@ Host evidence comes from the installer test harness: fake-root tests cover
 backup SSH installation, the strict Australian transaction and wrapper,
 Australian persistence, and the display modules. A host link checker validates
 documentation references.
+
+A separate current-state checker passed live on the working unit. It confirmed
+read-only root, SCOURGE completion, Wi-Fi association and address, one Home
+and Australian navigation process, both wired SSH listeners, and the running
+remote-client service. It does not test a new enrollment, SSH authentication,
+the physical display or the historical USB/MOF aggregate gate.
 
 Two newer host-only planners cover the full-state input/phase order and the
 remote client's selected-runtime archive recovery. Their current focused

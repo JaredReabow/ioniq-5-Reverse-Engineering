@@ -37,3 +37,8 @@
 - To do: replay the strict Australian transaction live with adequate peak-space
   headroom, and qualify the clean-stock backup SSH and Wi-Fi station phases on
   a sacrificial unit.
+
+## Replay planner qualification — 2026-12-12
+
+- [x] Record the host-only full-state and remote-client archive preflight planners in the public status page.
+- [ ] Qualify any restore transaction, private identity import and dependency selection on a suitable test unit before claiming a one-command recovery.

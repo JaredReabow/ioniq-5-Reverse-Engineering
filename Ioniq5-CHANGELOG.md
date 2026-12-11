@@ -17013,3 +17013,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## Unreleased — Replay planner status — 2026-12-12
+
+- Describe the new host-only full-state and remote-client recovery planners, their test-only outputs, and the remaining live qualification boundary in the sanitized replay status page.

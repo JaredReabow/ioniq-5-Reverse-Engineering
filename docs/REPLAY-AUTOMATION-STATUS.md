@@ -49,6 +49,7 @@ stock-to-current root comparison exists, and no full eMMC image is retained.
 | Step | Existing mechanism | Status |
 | --- | --- | --- |
 | SSH link classification | Host health checker | Host tested and usable |
+| Full-state input and phase planning | Host-only manifest planner | Pinned inputs and ordered phases have fixture tests; output is explicitly test-only and runs no install |
 | Backup SSH install, status and rollback | Stock-bootstrap subcommand and installed unit | Fake-root tested; installed unit live; clean-stock deployment not replayed |
 | Fresh primary SSH install | None | Blocked: no pinned package and rollback path for a unit without owner authentication |
 | SCOURGE bootstrap | Enabled unit and helper | Live qualified; full clean-stock replay not repeated |
@@ -60,7 +61,8 @@ stock-to-current root comparison exists, and no full eMMC image is retained.
 | Wi-Fi display controls | Plan and install script | Tested and used live; rollback is snapshot restoration only |
 | HomeScreen reload | Application launcher workflow | Manual coordinator step |
 | Remote client verification | Service, process, status reader and remote command | Read-only checks exist; remote command is live proven |
-| Remote client enrollment and static restore | None qualified | Blocked |
+| Remote client recovery preflight | Host-only archive and identity planner | The retained archive passed a selected-runtime rehearsal with synthetic identity; no live restore or enrollment |
+| Remote client enrollment and static restore | No qualified installer | Blocked; two excluded archive links still need runtime dependency review |
 | Aggregate postboot acceptance | Postboot acceptance launcher | Not installed or run for this profile; the older USB/MOF gate input is absent |
 
 ## Australian (AU) zero-prune guard
@@ -144,12 +146,19 @@ backup SSH installation, the strict Australian transaction and wrapper,
 Australian persistence, and the display modules. A host link checker validates
 documentation references.
 
+Two newer host-only planners cover the full-state input/phase order and the
+remote client's selected-runtime archive recovery. Their focused suites passed
+30 tests in total. The archive planner inspected the retained backup with a
+synthetic identity fixture; its output is marked rehearsal-only. Neither
+planner executes an installation, supplies a real enrolled identity, or
+qualifies a restored client on the unit.
+
 The public tree is also checked by its own documentation and privacy harness.
 Those checks reject live secrets and private key containers, and they report
 identifiers without printing matched values. They do not replace a live replay
 of the gated steps.
 
-Not yet covered by any test: a clean-stock replay, a live strict Australian
+Not yet covered by any live test: a clean-stock replay, a strict Australian
 replay, remote client restore, and the offline clone.
 
 ## Sanitization boundary

@@ -7234,3 +7234,8 @@ The following entries describe a parallel research branch and its own version nu
   static restore, the aggregate postboot gate, and the offline eMMC clone.
 - Kept credentials, network identifiers, device state, private paths, OEM
   payloads and artifact hashes out of the public record.
+
+## 2026-12-12 — host-only replay planning checkpoint
+
+- Record two private, test-only planners: one validates pinned inputs and phase order for current-state replay, and one selects the safe Node remote-client runtime subset from the retained archive. Thirty focused fixture tests passed in total. The archive scan used a synthetic identity and no head-unit restore.
+- Update the public replay status without publishing credentials, device identity, artifact hashes, archive members or private paths. A full stock replay, real remote-client restore and offline clone remain unqualified.

@@ -3,6 +3,16 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.3 — final display review and remaining acceptance gates
+
+Update the sanitized stock delta with SCOURGE 1.1.9, adapter-only Wi-Fi
+Display 1.0.6, Tweaks layout 1.3.0, active owner SSH and Global SSH, and the
+current AU country-12 navigation state. Record the owner's final visual pass
+of Battery, Wi-Fi, Tweaks and Home while leaving post-final reboot acceptance
+open. Keep recovery snapshots and rollback documentation private. Record the
+open aggregate USB/MOF receipt and the pending full offline eMMC clone, which
+needs external media and a rescue environment.
+
 ## 5.67.2 — display recovery and static backup boundary
 
 Record the scoped Battery display repair, a Wi-Fi page revision that removes

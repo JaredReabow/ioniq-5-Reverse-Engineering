@@ -7181,3 +7181,16 @@ The following entries describe a parallel research branch and its own version nu
   recovery command routes remained healthy. A new visual check and reboot of
   this exact display state remain open. Private static recovery copies were
   verified without publishing their binaries or identity state.
+
+## 2026-12-12 — Final display review and remaining recovery gates
+
+- Updated the sanitized stock delta to identify SCOURGE 1.1.9, adapter-only
+  Wi-Fi Display 1.0.6 and Tweaks layout 1.3.0. Recorded active owner SSH and
+  Global SSH and current AU country-12 navigation.
+- The owner completed the final visual pass of Battery, Wi-Fi, Tweaks and Home.
+  Root remained read-only. This exact final display state has not had post-final
+  reboot acceptance.
+- Recorded that the aggregate receipt for the older USB/MOF gate remains open.
+  A full offline eMMC clone is pending external media and a rescue environment.
+- Kept recovery snapshots and rollback documentation private; no identifiers,
+  host details, credentials, images or proprietary implementation were added.

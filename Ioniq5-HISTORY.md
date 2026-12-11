@@ -7174,3 +7174,10 @@ The following entries describe a parallel research branch and its own version nu
   Tweaks, AU country-12 navigation, station Wi-Fi, read-only root, both wired
   root SSH routes and the remote command relay. A fresh adapter status request
   passed after boot settling; physical page interaction is still open.
+- A later scoped repair on the same boot restored the missing Battery page,
+  tile, switch, icons and combined menu. The Wi-Fi page was revised to expose
+  only implemented status and reconnect controls. One HomeScreen process
+  relaunched; services, station, root protection, AU navigation and all three
+  recovery command routes remained healthy. A new visual check and reboot of
+  this exact display state remain open. Private static recovery copies were
+  verified without publishing their binaries or identity state.

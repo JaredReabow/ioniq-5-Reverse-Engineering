@@ -3,6 +3,15 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.2 — display recovery and static backup boundary
+
+Record the scoped Battery display repair, a Wi-Fi page revision that removes
+unsupported controls, and a successful HomeScreen relaunch. Distinguish this
+current-boot result from the earlier controlled reboot and from pending owner
+visual confirmation. Note that private HomeScreen/navigation and remote-client
+static recovery archives exist without publishing their contents or identity
+state.
+
 ## 5.67.1 — sanitized physical-unit stock delta
 
 Add `docs/STOCK-DELTA.md`, a public component-level inventory of the later

@@ -120,3 +120,11 @@ The plan wrote nothing. The disable action was not run, and the installed
 boot service, read-only root and running Home/AppNavi processes were left in
 place. This adds a qualified recovery preflight; it does not qualify a cold
 boot or the physical Connect page.
+
+A read-only remote-input audit found no virtual touch device or loaded Weston
+test-input plugin on this unit. Home exports front-panel key methods over
+D-Bus, but their mapping to Connect was not verified and no key was sent.
+The live patched Home QML contains the Connect tile; a stock QML fixture used
+for patching is only its preimage. The screenshot path can capture the page
+after someone opens it, but it cannot navigate there. Physical Connect
+verification therefore remains open.

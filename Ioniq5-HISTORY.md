@@ -7444,3 +7444,13 @@ The following entries describe a parallel research branch and its own version nu
   syntax match, and `--plan` proves both live mounts belong to the recorded
   generation with `writes=none`. The sentinel stays absent and Home/AppNavi
   stay running. No disable, reboot or vehicle command occurred.
+
+## 2026-12-12 — Connect remote-input audit
+
+- Read-only device and source reviews found no qualified remote touch route.
+  Home exports D-Bus front-panel key methods, but their Connect mapping is
+  unverified and no key event was sent. The live patched QML contains the
+  Connect tile; the stock QML fixture is only its preimage.
+- Keep the current Home/AppNavi and SSH state intact. The proven screenshot
+  tool can capture but cannot open the page, so physical display interaction
+  remains the acceptance step.

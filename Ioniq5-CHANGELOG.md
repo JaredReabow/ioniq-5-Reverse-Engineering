@@ -17152,3 +17152,9 @@ The following entries describe a parallel research branch and its own version nu
 - Record the private 1.3.1 disable helper and its 58 fake-root tests. The
   read-only plan passed on the live unit without changing mounts, Home or
   AppNavi. The actual disable action and cold boot remain untested.
+
+## Unreleased — Connect input evidence — 2026-12-12
+
+- Record the read-only audit of remote input capability. No virtual touch
+  path is available; D-Bus key mapping to Connect remains untested. The live
+  QML has the tile, while physical page verification remains open.

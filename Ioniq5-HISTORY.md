@@ -7454,3 +7454,6 @@ The following entries describe a parallel research branch and its own version nu
 - Keep the current Home/AppNavi and SSH state intact. The proven screenshot
   tool can capture but cannot open the page, so physical display interaction
   remains the acceptance step.
+- A single bounded Home-key method call returned successfully but left the
+  display on the idle dashboard. Home/AppNavi, read-only root and SSH services
+  stayed intact. No further key code or vehicle command was attempted.

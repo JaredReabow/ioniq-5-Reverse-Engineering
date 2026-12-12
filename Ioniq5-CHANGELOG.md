@@ -17158,3 +17158,5 @@ The following entries describe a parallel research branch and its own version nu
 - Record the read-only audit of remote input capability. No virtual touch
   path is available; D-Bus key mapping to Connect remains untested. The live
   QML has the tile, while physical page verification remains open.
+- Record one bounded Home-key method trial that did not open the grid; retain
+  physical Connect navigation as the remaining acceptance step.

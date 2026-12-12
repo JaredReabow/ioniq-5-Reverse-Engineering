@@ -128,3 +128,9 @@ The live patched Home QML contains the Connect tile; a stock QML fixture used
 for patching is only its preimage. The screenshot path can capture the page
 after someone opens it, but it cannot navigate there. Physical Connect
 verification therefore remains open.
+
+One bounded Home-key D-Bus trial returned a method reply but did not change
+the visible idle dashboard into the menu grid. Pre- and post-captures were
+retained privately. Home and AppNavi stayed running, root remained read-only,
+and no other key or vehicle command was sent. This does not establish a
+remote navigation path to the Connect tile.

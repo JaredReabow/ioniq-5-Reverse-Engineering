@@ -27,7 +27,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
 | Connected services | Vendor oFono and MOF components. | Earlier Wi-Fi uplink, eligibility and egress experiments have private receipts and rollback data. | Services were active; end-to-end Hyundai service access was not requalified. |
-| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.23-r1 is installed with a loopback-only controls listener and an M1 relay. The immutable `20261213-r5` Connect page 0.76.25, tile and icon are mounted through the reversible Home QML overlay. A boot-restore service and version-pinned agent launcher use writable project data while root remains read-only. The prior r4 generation is retained for rollback. | The corrected r5 page and restored Home were captured from the physical compositor after a reversible visual trial; AppNavi kept its PID, root remained read-only, and both wired SSH routes still authenticated. The earlier 16/16 checker result applies to r4, not r5. Door Lock and charge-port actions have installed dispatch paths, but no physical transition is confirmed. Cabin-fan live dispatch is disabled. Distinct-boot restoration after r5 is unverified. |
+| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.23-r1 is installed with a loopback-only controls listener and an M1 relay. The immutable `20261213-r5` Connect page 0.76.25, tile and icon are mounted through the reversible Home QML overlay. A boot-restore service and version-pinned agent launcher use writable project data while root remains read-only. The prior r4 generation is retained for rollback. | The corrected r5 page and restored Home were captured from the physical compositor after a reversible visual trial; AppNavi kept its PID, root remained read-only, and both wired SSH routes still authenticated. Read-only checker 1.4.7 passed all 16 r5 software checks on the same boot. Door Lock and charge-port actions have installed dispatch paths, but no physical transition is confirmed. Cabin-fan live dispatch is disabled. Distinct-boot restoration after r5 is unverified. |
 
 The root and both navigation slots were read-only at the end of the observed
 boot. The root remains read-only (RO). Project services retain their state on
@@ -532,3 +532,13 @@ direct attempts using one family returned from D-Bus without a change in
 fresh lock status. The installed Connect UI still omits Unlock. These
 controls require a passive stock-command capture and fresh vehicle-state
 readback before a live implementation can be qualified.
+
+A versioned read-only current-state checker was updated for r5 and passed 62
+local fixture tests. Its exact transferred bytes then passed all 16 checks on
+the running head unit: SCOURGE, Wi-Fi association and address, one HomeScreen,
+country-12 AppNavi, both wired SSH listeners, Global SSH, the installed
+Connect agent, immutable r5 mount ownership, restoration receipt and local
+capability response. This is same-boot software acceptance. The alternate
+SSH v1.1.5 boot package remains staged and plan-ready; the working v1.0.0
+listener was left installed until an attended reboot can qualify its
+replacement.

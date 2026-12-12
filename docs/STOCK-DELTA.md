@@ -416,6 +416,13 @@ by default and requires an explicit flag for byte-identical historical
 reproduction. The installed archive and rollback receipt were not changed.
 The post-0.76.23 distinct reboot was held for attended recovery rather than
 counting two working listeners as independent recovery routes.
+A source-only alternate SSH v1.1.0 candidate removes the primary-auth boot
+dependency by using the already installed alternate script's own account
+namespace. It waits for the USB address, writable data mount and owner
+firewall chains, and refuses a listener owned by another service. Fifteen
+fake-root tests passed. It has not been installed or tested across a head-unit
+boot, so the current port-2222 recovery limit and attended-reboot requirement
+remain unchanged.
 
 The two stock telematics binaries needed for further cabin-door analysis
 were then copied read-only from `/app/bin` to private M1 recovery storage;

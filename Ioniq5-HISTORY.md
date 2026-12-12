@@ -7474,3 +7474,9 @@ request each completed in its journal; fresh stock status reported locked.
 The 15-check current-state script passed. The display still has the older
 Connect page and awaits a complete immutable-generation update. See
 `docs/STOCK-DELTA.md` for the evidence limits.
+
+The first new Connect page blanked Home on the Qt 5.4 head unit; a guarded
+rollback restored r1 and all checks passed. Two animation separators were
+removed in page version 0.76.21. Its new r3 generation then restored a
+visible Home dashboard after reload, and all 15 current-state checks passed.
+Physical Connect button checks and distinct-boot restoration remain open.

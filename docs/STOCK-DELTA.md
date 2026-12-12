@@ -204,3 +204,17 @@ AppNavi, both SSH listeners, Global SSH, Connect status, UI mounts, and
 launcher pins. This does not establish distinct-boot restoration or physical
 fan response. Detailed commands, hashes, receipts, and recovery copies are
 kept in the private repository and private transfer storage.
+
+A later display trial mounted the new Connect page in an immutable r2
+generation. Home reloaded into a black compositor frame because two invalid
+Qt 5.4 separators had been reintroduced between animation child objects.
+The guarded transaction restored the exact r1 generation and original boot
+helper; Home was visibly normal again and all 15 checks passed. The corrected
+page is versioned 0.76.21 and has a regression test for that syntax. A new
+r3 generation was derived directly from r1, preserving r2 as failed-trial
+evidence. After the r3 switch and Home reload, a fresh compositor capture
+showed the normal dashboard. The r3-aware checker passed all 15 live checks,
+including read-only root, Wi-Fi, SCOURGE, country-12 AppNavi, both SSH
+listeners, Global SSH, Connect 0.76.20 agent and the r3 UI mounts. The owner
+was away, so the Connect page's physical buttons and cabin fan response
+remain unobserved. A distinct-boot restoration check remains open.

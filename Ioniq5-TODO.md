@@ -119,8 +119,11 @@
   both appeared normally after a vehicle power cycle.
 - [x] Install Connect 0.76.20 and journal one fan-up, fan-down and Lock
   request; fresh stock status reports locked.
-- [ ] Promote the 0.76.20 Connect page as a complete immutable HomeScreen
-  generation, then verify its buttons on the physical display.
+- [x] Mount the corrected 0.76.21 Connect page in immutable r3 from r1;
+  capture a visible Home dashboard after reload and pass all 15 state checks.
+- [ ] Open the r3 Connect page and verify its buttons on the physical display;
+  no operator is present for this step.
+- [ ] Verify the r3 generation after a distinct controlled boot.
 - [ ] Independently observe cabin fan movement and physical lock response;
   the current receipts establish command dispatch and reported locked state.
 - [ ] Verify Connect and UI restoration after a controlled cold boot.

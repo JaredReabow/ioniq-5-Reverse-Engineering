@@ -17173,3 +17173,5 @@ The following entries describe a parallel research branch and its own version nu
   receipts, fresh locked status, and 15 passing current-state checks.
 - Keep physical actuator response and the new display page as separate
   pending qualifications; publish no private journal or recovery copy.
+- Record the black r2 display trial, exact r1 rollback, corrected 0.76.21
+  page in r3, visible Home capture and 15 passing live state checks.

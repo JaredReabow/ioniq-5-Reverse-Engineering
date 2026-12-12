@@ -27,7 +27,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
 | Connected services | Vendor oFono and MOF components. | Earlier Wi-Fi uplink, eligibility and egress experiments have private receipts and rollback data. | Services were active; end-to-end Hyundai service access was not requalified. |
-| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.18 is installed with a loopback-only local door-control listener; a managed M1 relay and two narrow owner USB firewall rules carry status uploads. The listener has no application authentication. The corrected Connect page, tile and icon are mounted through a reversible runtime QML overlay. Boot-restore helper 1.2.0 is installed as a static service and drop-in through PID 1's mount namespace, with the mutable live overlay rolled back and root restored read-only. The service mounts the immutable `20261212-r1` generation before the vendor launcher. | Agent reports relay online; GET of the local capabilities endpoint passed. A live service start mounted the generation, Home rendered in a normal compositor capture and AU AppNavi stayed running. No vehicle-control request was sent. Cold boot, physical Connect tile/page and live controls remain unqualified. |
+| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.18 is installed with a loopback-only local door-control listener; a managed M1 relay and two narrow owner USB firewall rules carry status uploads. The listener has no application authentication. The corrected Connect page, tile and icon are mounted through a reversible runtime QML overlay. Boot-restore helper 1.2.0 is installed as a static service and drop-in through PID 1's mount namespace, with the mutable live overlay rolled back and root restored read-only. The service mounts the immutable `20261212-r1` generation before the vendor launcher. | Agent reports relay online; GET of the local capabilities endpoint passed. A live service start mounted the generation, Home rendered in a normal compositor capture and AU AppNavi stayed running. No vehicle-control request was sent. A current-boot state checker 1.1.0 later passed Wi-Fi, SCOURGE, SSH and Connect-agent checks; it did not validate UI. A private UI-check extension is in development. Cold boot, physical Connect tile/page and live controls remain unqualified. |
 
 The root and both navigation slots were read-only at the end of the observed
 boot. The root remains read-only (RO). Project services retain their state on
@@ -92,4 +92,10 @@ actions are refused by this bounded adapter to preserve recovery access.
 The Connect boot service was installed and started live on the observed boot
 only. Its read-only generation mount, normal Home capture and surviving AU
 AppNavi process were checked on that boot; restoration after a cold boot is
-still unqualified.
+still unqualified. Boot-generation mounts require a generation-specific
+identity check before cleanup, followed by reverse unmount of only the mounts
+created for that boot generation. The older mutable-overlay rollback cannot
+remove these mounts. UI qualification remains separate from the agent and
+state checks: the private UI-check extension is still in development and has
+no passing result. Physical Connect page/controls and live actuation remain
+unqualified.

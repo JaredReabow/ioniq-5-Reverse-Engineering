@@ -7399,3 +7399,17 @@ The following entries describe a parallel research branch and its own version nu
 - This is a live install and service-start result on the current boot. Cold
   boot restoration, physical Connect page acceptance and live in-car controls
   remain unqualified, and no vehicle-control command was sent.
+
+## 2026-12-12 — Connect boot-generation cleanup requirements
+
+- Audit the boundary between boot-time Connect generation mounts and the
+  legacy overlay rollback. A cleanup path must check the boot-generation
+  identity before changing mounts, then unmount only that generation's mounts
+  in reverse order. The legacy mutable-overlay rollback cannot remove
+  generation mounts.
+- The current-boot state checker 1.1.0 passed Wi-Fi, SCOURGE, SSH and
+  Connect-agent checks. It did not inspect UI. A private checker extension for
+  UI remains in development, and no passing result is claimed.
+- Cold-boot restoration, the physical Connect page/controls and live
+  actuation remain unqualified. This documentation update did not contact the
+  head unit or send a vehicle command.

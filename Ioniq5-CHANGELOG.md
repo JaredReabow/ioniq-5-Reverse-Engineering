@@ -3,6 +3,16 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.17 — Connect boot-generation cleanup boundary
+
+Record a sanitized Connect cleanup boundary: boot-generation mounts require a
+generation-specific identity check and reverse unmount, while the legacy
+mutable-overlay rollback cannot remove them. The current-boot state checker
+1.1.0 passed Wi-Fi, SCOURGE, SSH and Connect-agent checks but did not validate
+UI. A private UI-check extension remains in development, with no passing
+result claimed. Cold boot, the physical Connect page/controls and live
+actuation remain unqualified.
+
 ## 5.67.16 — Connect relay online with guarded boot setup
 
 Connect agent 0.76.18 now reports successful status delivery to a relay on

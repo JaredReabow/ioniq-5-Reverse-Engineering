@@ -17160,3 +17160,5 @@ The following entries describe a parallel research branch and its own version nu
   QML has the tile, while physical page verification remains open.
 - Record one bounded Home-key method trial that did not open the grid; retain
   physical Connect navigation as the remaining acceptance step.
+- Clarify that Connect status and simulation do not qualify vehicle control;
+  live door lock/unlock remains unverified.

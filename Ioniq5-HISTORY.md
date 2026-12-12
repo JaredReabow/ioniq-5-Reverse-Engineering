@@ -7457,3 +7457,6 @@ The following entries describe a parallel research branch and its own version nu
 - A single bounded Home-key method call returned successfully but left the
   display on the idle dashboard. Home/AppNavi, read-only root and SSH services
   stayed intact. No further key code or vehicle command was attempted.
+- Record the read-only Connect control audit: the live door path is installed,
+  but stock door state and a confirmed transition are absent; the remaining
+  actions are simulation only.

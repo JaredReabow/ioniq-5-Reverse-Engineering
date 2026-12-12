@@ -134,3 +134,10 @@ the visible idle dashboard into the menu grid. Pre- and post-captures were
 retained privately. Home and AppNavi stayed running, root remained read-only,
 and no other key or vehicle command was sent. This does not establish a
 remote navigation path to the Connect tile.
+
+The current Connect 0.76.18 process has a loopback control listener and the
+mounted 0.76.17 page contains a live door branch. The capability catalogue
+marks door lock/unlock as installed for live use, while the other 30 actions
+remain disabled for live use. Stock-derived door status currently reports an
+unknown state, and no vehicle transition has been confirmed. Status telemetry
+and simulation therefore must not be presented as proof of live control.

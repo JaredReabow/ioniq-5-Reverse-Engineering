@@ -622,3 +622,13 @@ record layout was recovered, but no genuine door-specific request body was
 available to verify its JSON. No further door command was sent. Live door
 actuation remains unqualified pending an observed stock transaction and fresh
 before/after status.
+
+Further offline review found no exported stock door D-Bus shortcut: the
+vendor remote app exposes only SMS-specific methods, while its door service
+is entered from the request queue. For cabin fan speed, the only named fan
+D-Bus method is grouped with head-unit board hardware and has no confirmed
+cabin payload. The callable Home key method has no recovered fan-step code,
+and the only candidate blower readback frame could not be received in the
+initial passive run because all three synthetic CAN sockets returned
+`network is down`. No fan or door command was sent in this review; both
+physical controls remain unqualified.

@@ -573,3 +573,9 @@ vehicle-control routes changed. A pinned read-only checker then passed all
 16 same-boot software checks, including the exact agent receipt and r5 UI
 mount. A physical lock transition, charge-door
 movement, fan control and cold-boot restoration remain unqualified.
+
+The new read-only lock-state path subsequently reached the M1 relay with a
+fresh report stating `lock_state:"locked"`. This qualifies status publication
+through the agent and relay, while a before/after physical lock transition
+remains untested. The head unit's own runtime-status file contains agent and
+relay health only; it does not carry the lock field.

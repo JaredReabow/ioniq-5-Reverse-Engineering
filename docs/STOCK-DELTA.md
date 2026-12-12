@@ -334,6 +334,12 @@ dispatch paths and 30 still using simulation-only responses.
   grouped with head-unit LCD, microphone, camera and Bluetooth hardware
   controls. It may operate the head-unit cooling fan rather than cabin HVAC;
   its caller payload and physical effect remain unverified.
+  The stock `TmsRemoteApp` instead carries the cabin blower's absolute
+  `airCtrl` level in a full `/evc/startFATC` remote-climate request (0x430-byte
+  MOF inline frame, discriminator `0x11`, destination `0x26b`). It sends a
+  TMU11 `03 9B 08` climate signal and observes feedback at CAN `0x56A`
+  `CF_Fatc_FrontBlrStep`. Full payload and a fan-only ignition-on route remain
+  unrecovered; this request was not sent during qualification.
 
 The local source daemon is the x86-64 `micommanager_userspace` ELF, SHA-256
 `e5f040ffc41cc980d49ab4dd607f1ba763e1b57ee7b6d612289b8907bd6d7949`.

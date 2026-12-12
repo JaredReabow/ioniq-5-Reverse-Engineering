@@ -348,6 +348,15 @@ dispatch paths and 30 still using simulation-only responses.
   `notifyTmsState(appid, data)` signal exists, but its mapping to this state
   has not been established. The stock `doorLock` Boolean is a derived lock
   state, not the internal operation-state enum.
+  A further offline stock trace identified the `/g2/rdo/door/on` and
+  `/g2/rdo/door/off` dispatcher URIs with clients 0x259 and 0x25a. It also
+  confirmed that stock chooses a MICOM record family from that operation
+  state and holds a Lock pulse for 300 ms; the installed Connect adapter
+  uses only the 0x04A2 family and a 200 ms hold. Connect source 0.76.24
+  corrected the URI in its **unsent** MOF candidate and passed the host Go,
+  vet and UI tests. The head unit still runs 0.76.23-r1. No complete stock
+  request or vehicle transition was captured, so this source correction
+  does not qualify live door operation.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM
   signal and no stock fan-level getter was identified. The installed adapter

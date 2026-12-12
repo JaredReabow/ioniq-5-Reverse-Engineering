@@ -613,3 +613,12 @@ success but no fresh reported door-lock change. The new selector evidence
 does not turn those attempts into verified actuation. The project therefore
 left the live Unlock action unqualified and sent no new door command. The
 vendor process, AppNavi and Home kept their PIDs, and root stayed read only.
+
+An offline review of the retained vendor applications then found that the
+earlier direct door pulse bypassed the stock remote-door service, its request
+queue, status gate and response handling. A successful D-Bus send therefore
+did not establish that the vehicle controller accepted the request. The queue
+record layout was recovered, but no genuine door-specific request body was
+available to verify its JSON. No further door command was sent. Live door
+actuation remains unqualified pending an observed stock transaction and fresh
+before/after status.

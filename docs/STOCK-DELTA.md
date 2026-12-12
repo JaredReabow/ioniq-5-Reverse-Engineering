@@ -423,7 +423,7 @@ by default and requires an explicit flag for byte-identical historical
 reproduction. The installed archive and rollback receipt were not changed.
 The post-0.76.23 distinct reboot was held for attended recovery rather than
 counting two working listeners as independent recovery routes.
-A source-only alternate SSH v1.1.4 candidate removes the primary-auth boot
+A source-only alternate SSH v1.1.5 candidate removes the primary-auth boot
 dependency by using the already installed alternate script's own account
 namespace. It waits for the USB address, ext4 writable data mount and owner
 firewall chains, checks the pinned Dropbear binary and host key, and refuses
@@ -437,14 +437,17 @@ files and enablement links without starting or stopping either listener. It
 also restores saved preimages from a pending receipt after partial publish.
 A guarded runner limits the PID 1 root RW window and verifies RO restoration
 after install or rollback; SIGKILL and power loss still require attended
-recovery. Thirty-eight fake-root module tests passed. A deterministic
-four-member USTAR+gzip source packager passed five additional tests and
-refuses digest drift and host metadata. The version 1.1.4 archive was
-transferred into writable-data staging with all four target hashes matching
-its source pins. Its read-only plan returned `PLAN=READY`, with no root
-remount, writes to the live unit or service actions. It has not been installed
-or tested across a head-unit boot, so the current port-2222 recovery limit
-and attended-reboot requirement remain unchanged.
+recovery. A replay audit found that version 1.1.4 could pass its plan without
+checking three inputs needed by the next boot. It was not installed. Version
+1.1.5 validates the pinned fallback script, M1 public key and station BusyBox
+before install; rollback remains available if those inputs later disappear.
+Forty-four fake-root module tests and five deterministic four-member USTAR+gzip
+packager tests passed. The 1.1.5 archive was transferred into writable-data
+staging with all four target hashes matching its source pins. Its read-only
+plan checked the three live dependencies and returned `PLAN=READY`, with no
+root remount, live service action or change to the current listener. It has
+not been installed or tested across a head-unit boot, so the current port-2222
+recovery limit and attended-reboot requirement remain unchanged.
 On a later read-only check of the same boot, Global SSH Connect and both
 wired SSH ports returned UID 0, `wlan0` was associated with `Juicy Interwebs`,
 one internet ping succeeded, and HomeScreen, country-12 AppNavi and the
@@ -482,3 +485,11 @@ relative fan up/down unavailable for live dispatch. Door Lock and charge-port
 actions have installed dispatch paths, but physical transitions remain
 unverified; other controls remain simulation-only. A prior version's
 three-action catalogue is retained only as history, not current capability.
+
+After staging the alternate SSH 1.1.4 source, the existing read-only
+current-state checker 1.4.6 passed all 16 software checks on the same boot.
+It found SCOURGE complete, Wi-Fi associated with an IP, one HomeScreen,
+country-12 AppNavi, both wired listeners, Global SSH running, and the pinned
+Connect agent, UI generation, mount ownership, listener and capability
+catalogue. The check did not authenticate the wired listeners, display the
+Connect page, actuate a vehicle control, or qualify a distinct boot.

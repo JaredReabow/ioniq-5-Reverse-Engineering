@@ -7424,3 +7424,12 @@ The following entries describe a parallel research branch and its own version nu
   checks on the observed head-unit boot in 2.6 seconds without writes,
   restarts or vehicle commands. A distinct boot and physical page/control
   interaction remain unqualified.
+
+## 2026-12-12 — Wi-Fi and Australian navigation spot check
+
+- Confirm one bounded public-IP ping and DNS lookup on the same head-unit
+  boot. Confirm AppNavi country 12 and open Australian map/search descriptors;
+  the data files are not present in the process memory map.
+- Audit the remaining physical Connect and cold-boot route. The established
+  remote tool captures the current screen but cannot open an in-app page.
+  Defer the first Connect reboot until an observer can support recovery.

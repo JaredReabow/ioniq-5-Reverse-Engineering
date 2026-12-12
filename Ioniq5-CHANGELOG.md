@@ -17142,3 +17142,7 @@ The following entries describe a parallel research branch and its own version nu
   49 fixture tests. The added checks prove the installed generation and
   current-boot mounts, receipt, launcher and loopback listener; physical UI,
   live controls and distinct cold boot remain open.
+
+- Add fresh bounded Wi-Fi internet/DNS and open Australian map-file evidence.
+  Clarify that remote screenshot capture cannot navigate to Connect and its
+  first cold-boot qualification needs an observer at the display.

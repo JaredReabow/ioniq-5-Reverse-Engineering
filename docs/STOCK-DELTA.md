@@ -102,3 +102,12 @@ exact revision passed all 15 checks on the observed head-unit boot in 2.6
 seconds without changing the unit. This is a service and filesystem check;
 physical Connect page/controls, live actuation and distinct-boot restoration
 remain unqualified.
+
+A later bounded read-only check on the same boot reached a public IP over
+Wi-Fi and resolved a public hostname. AppNavi still ran in country 12 and
+held Australian map and search files open. These files are open descriptors,
+so a process memory-map search is not a valid rejection test for this build.
+The proven remote screenshot tool captures the current compositor frame but
+does not navigate to the Connect page. No remote input method has been
+qualified on the physical unit. The first Connect cold-boot test remains open
+until someone can observe the display and assist with recovery if required.

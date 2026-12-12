@@ -667,3 +667,9 @@ under `/proc`, so a future passive trace can validate that descriptor before
 matching a numeric argument. None of these tests attached to a stock process,
 sent a vehicle command, or established door actuation. Home, AppNavi and the
 read-only root mount remained stable.
+
+After the synthetic probes and cleanup, the same-boot read-only 1.4.8
+acceptance check passed all 16 software checks covering SCOURGE, Wi-Fi,
+Home, country-12 AppNavi, both SSH listeners, Global SSH and the pinned
+Connect agent/UI. This confirms the installed software state on that boot;
+physical door and cabin fan actuation remains unverified.

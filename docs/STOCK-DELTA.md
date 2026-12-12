@@ -154,3 +154,16 @@ publication with a lock Boolean. It also showed active ignition fields, so
 the live door-control interlocks would not permit an action in that state.
 No vehicle-control command was sent. The agent's full mailbox match and any
 physical lock transition remain unverified.
+
+The Connect provenance endpoint returned no HTTP bytes although its agent
+stayed running and the capability endpoint responded. A source audit found
+that missing named Qt shared memory can make that route scan millions of SysV
+IDs. The named mailbox file is absent on this boot. This is a plausible
+resource hazard, not a confirmed diagnosis of the compiled binary; further
+live endpoint probes were stopped pending a bounded lookup implementation.
+
+A host-only bounded DLT parser was added to the private integration tooling.
+Its real stock archive produced a completed marker sequence but only a
+partial status: the capped builder record omitted an ignition field. The
+tool returns a distinct nonzero code and `complete:false`, so that result
+cannot qualify a live vehicle action. The archive itself remains private.

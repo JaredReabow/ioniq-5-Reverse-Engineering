@@ -7463,3 +7463,5 @@ The following entries describe a parallel research branch and its own version nu
 - Record one guarded stock status-only request and completed publication.
   Active ignition fields prevented a live door-control trial; no vehicle
   command was sent.
+- Record the offline bounded DLT parser result: the stock builder cap leaves
+  an ignition field unknown, so live-control qualification remains open.

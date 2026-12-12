@@ -17164,3 +17164,5 @@ The following entries describe a parallel research branch and its own version nu
   live door lock/unlock remains unverified.
 - Add the status-only TMS publication result and document the safe-state
   interlock that deferred live door qualification.
+- Document the private offline DLT probe's partial-result boundary without
+  publishing the stock archive or full vehicle data.

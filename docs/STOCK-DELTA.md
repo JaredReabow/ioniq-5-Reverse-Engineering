@@ -522,3 +522,13 @@ UID 0. The r4 generation and recovery bundle remain available. This is a
 same-boot visual and service verification; cold-boot restoration, physical
 button presses after this page update and vehicle hardware actuation remain
 open.
+
+Read-only review of retained stock binaries found an absolute climate-start
+setting and a blower-level readback, but no verified relative fan-step
+producer. The installed Connect fan adapter therefore remains simulation
+only. The stock door unlock builder chooses among three frame families using
+a live state value that has not been observed on this vehicle. Two earlier
+direct attempts using one family returned from D-Bus without a change in
+fresh lock status. The installed Connect UI still omits Unlock. These
+controls require a passive stock-command capture and fresh vehicle-state
+readback before a live implementation can be qualified.

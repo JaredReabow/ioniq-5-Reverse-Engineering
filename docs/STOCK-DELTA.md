@@ -284,7 +284,18 @@ Its private receipt contained no matching fan signal at idle, and no vehicle
 command was sent. This verifies the capture procedure, not fan actuation;
 the fan response and current-page touchscreen controls remain open.
 
-A later read-only check on the same boot confirmed the complete Wi-Fi lease
+A narrow stock status probe was then built and independently reviewed. It
+requests one fresh TMS publication, cross-checks the stock shared-memory
+mailbox, and prints only the lock Boolean and freshness metadata. Two reads
+before a bounded fan test and one afterward all returned fresh, complete
+`doorLock=true`. One relative fan-up and one fan-down request returned
+`state=completed` and `command_dispatched=true`; a simultaneous 20-second
+passive capture saw no matching signal on the selected MICOM CAN member.
+The full head-unit acceptance still passed afterward. These results prove
+command dispatch and the locked state after the attempt, while cabin fan
+movement and current-page touchscreen operation remain unverified.
+
+A read-only check on the same boot confirmed the complete Wi-Fi lease
 and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`
 lease, completed key negotiation, the leased gateway as default route, and
 the gateway plus `1.1.1.1` as resolvers. A single external ping and DNS

@@ -305,26 +305,37 @@ receipts were hash-checked and backed up off the unit before temporary files
 were removed. A source audit found three visible Connect actions with live
 dispatch paths and 30 still using simulation-only responses.
 
-An owner-authorized direct cabin-door Unlock/Lock test used the earlier
-offline candidate 11-byte `0x04a2` MICOM records. No exact stock door
-producer has been reproduced for those bytes. Both HIGH/LOW sends for each
-direction returned success, but fresh, complete stock `doorLock` readings
-were `true` before Unlock, after Unlock, after Lock, and on an independent
-final check. Thus dispatch succeeded without a reported unlock transition;
-Lock also lacks transition evidence because the reported state never became
-unlocked. The vehicle is reported locked. The one-time script and private
-log are preserved in the private recovery record.
+## Gen5W stock-control evidence
 
-A separate charge-port audit corrected an earlier inference: the documented
-11-byte `SetCANMicomRecv` entry fixes the frame format but does not supply
-exact charge-port Open/Close payloads. A later extraction from the shipped
-SCOURGE binary, independently checked against the same SHA-256 on the live
-head unit, recovered the actual 11-byte Prime, Open and Close frames. Its
-charge-port sender uses system D-Bus `SetCANMicomRecv`; the raw `can0` socket
-seen elsewhere in the binary is a different path. The action byte is at
-array index 6; the candidate cabin-door pulse uses index 9. The live daemon
-reported unknown charge-port and cable state, so no charge-port frame was
-sent or claimed as a verified vehicle transition.
+- **Charge flap:** the shipped SCOURGE charge-port path uses an 11-byte
+  `0x04a2` MICOM frame through system D-Bus `SetCANMicomRecv`, with the action
+  at array index 6. The later 0.76.22 live requests completed and advanced the
+  daemon's send counter, but physical flap position was not observed. The
+  final Close was reported as `door_source=command`: the daemon was tracking
+  the commanded target, not a sensor result. Repeating Close after that target
+  was already commanded closed did not advance the MICOM counter.
+  `door_source=can` would denote a fresh charge-flap CAN `0x3AA` reading;
+  no such sample was captured for these transitions.
+- **Cabin doors:** an offline trace of the exact live stock `TmsRemoteApp`
+  established the 3GEN producer on the same `0x04a2` ID, using action index 9
+  and a 300 ms hold. The trace recovered the stock 3GEN Lock, Unlock, and
+  release records, but the 0.76.20 direct 200/300 ms tests and later 0.76.22
+  attempts produced no fresh reported unlock transition. A completed
+  command or successful D-Bus send is dispatch evidence, not sensor-confirmed
+  actuation.
+- **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
+  without a measured fan-level change; bounded captures saw no matching MICOM
+  signal and no stock fan-level getter was identified. The installed adapter
+  sends a 10-byte array plus two `int32` arguments (`ayii`) to
+  `SetCANMicomRecv`, but that method is declared `(ay)`. No proven stock
+  front-fan payload bytes have been established, so none are presented here.
+
+The local source daemon is the x86-64 `micommanager_userspace` ELF, SHA-256
+`e5f040ffc41cc980d49ab4dd607f1ba763e1b57ee7b6d612289b8907bd6d7949`.
+Its D-Bus XML declares `SetCANMicomRecv(ay)` and
+`SetCANFixedMicomRecv(ayiii)`. These signatures identify the transport
+interface; they do not establish that any control payload was accepted by
+MICOM or physically actuated the named subsystem.
 
 The two stock telematics binaries needed for further cabin-door analysis
 were then copied read-only from `/app/bin` to private M1 recovery storage;

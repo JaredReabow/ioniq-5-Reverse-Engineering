@@ -365,10 +365,12 @@ dispatch paths and 30 still using simulation-only responses.
   properties, receiver gates and physical actuation remain unresolved.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM
-  signal and no stock fan-level getter was identified. The installed adapter
-  sends a 10-byte array plus two `int32` arguments (`ayii`) to
-  `SetCANMicomRecv`, but that method is declared `(ay)`. No proven stock
-  front-fan payload bytes have been established, so none are presented here.
+  signal and no stock fan-level getter was identified. The historical
+  0.76.20/0.76.22 adapter sent a 10-byte array plus two `int32` arguments
+  (`ayii`) to `SetCANMicomRecv`, but that method is declared `(ay)`. The
+  0.76.23-r1 live fan adapter refuses the action before any sender call.
+  No proven stock front-fan payload bytes have been established, so none are
+  presented here.
   The exact `micommanager_userspace` XML and dispatch expose
   `/Ihu com.lge.car.micom.ihu.SetHWFanControl(ay)`, but that method is
   grouped with head-unit LCD, microphone, camera and Bluetooth hardware
@@ -395,6 +397,11 @@ Its D-Bus XML declares `SetCANMicomRecv(ay)` and
 `SetCANFixedMicomRecv(ayiii)`. These signatures identify the transport
 interface; they do not establish that any control payload was accepted by
 MICOM or physically actuated the named subsystem.
+The same `SetCANMicomRecv(ay)` signature was confirmed read-only through the
+live target's D-Bus Introspect reply on 2026-12-13. A separate
+[Connect control-path audit](https://github.com/JaredReabow/gen5w-connect/blob/codex/connect-control-source-audit-20261213/docs/CONTROL_PATH_AUDIT_20261213.md)
+traces the local HTTP, journal, adapter and sender boundaries; it found no
+post-dispatch door-state check and no live fan I/O.
 
 The later Connect agent 0.76.23-r1 was installed with a version-pinned
 service-only transaction. Its capability response marks both cabin-fan
@@ -416,20 +423,28 @@ by default and requires an explicit flag for byte-identical historical
 reproduction. The installed archive and rollback receipt were not changed.
 The post-0.76.23 distinct reboot was held for attended recovery rather than
 counting two working listeners as independent recovery routes.
-A source-only alternate SSH v1.1.2 candidate removes the primary-auth boot
+A source-only alternate SSH v1.1.3 candidate removes the primary-auth boot
 dependency by using the already installed alternate script's own account
 namespace. It waits for the USB address, ext4 writable data mount and owner
 firewall chains, checks the pinned Dropbear binary and host key, and refuses
 a listener owned by another service. An independent review found that the
 first candidate's stop hook could remove firewall rules used by the current
-backup listener. Version 1.1.2 removes that hook and keeps the two narrow
+backup listener. Version 1.1.3 removes that hook and keeps the two narrow
 shared TCP/2222 rules. Its reversible installer changes the next-boot unit
 files and enablement links without starting or stopping either listener. It
 also restores saved preimages from a pending receipt after partial publish.
-Twenty-four fake-root module tests passed. It has not been installed or
+A guarded runner limits the PID 1 root RW window and verifies RO restoration
+after install or rollback; SIGKILL and power loss still require attended
+recovery. Thirty-six fake-root module tests passed. It has not been installed or
 tested across a head-unit boot, so the current port-2222 recovery limit and
 attended-reboot requirement remain unchanged.
-The M1's broader private-repository suite ran 2,927 tests with 5 failures,
+On a later read-only check of the same boot, Global SSH Connect and both
+wired SSH ports returned UID 0, `wlan0` was associated with `Juicy Interwebs`,
+one internet ping succeeded, and HomeScreen, country-12 AppNavi and the
+Connect agent were running with root still read-only. This was a process and
+network check, not a new screen capture or post-reboot qualification.
+The M1's broader private-repository suite ran on the prior 1.1.2 baseline:
+2,927 tests with 5 failures,
 36 errors and 196 skips. Visible blockers were unrelated toolchain, Python
 3.9, missing firmware-fixture and prior pin/overlay issues; the broad suite
 is therefore not recorded as passing.

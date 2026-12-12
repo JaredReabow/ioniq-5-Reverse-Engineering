@@ -569,5 +569,7 @@ The exact prior agent remains available for rollback. The service restarted
 successfully and reported the new version and relay online; HomeScreen and
 country-12 AppNavi kept their PIDs, Wi-Fi remained associated, root remained
 read only, and both wired SSH ports still authenticated root. No UI files or
-vehicle-control routes changed. A physical lock transition, charge-door
+vehicle-control routes changed. A pinned read-only checker then passed all
+16 same-boot software checks, including the exact agent receipt and r5 UI
+mount. A physical lock transition, charge-door
 movement, fan control and cold-boot restoration remain unqualified.

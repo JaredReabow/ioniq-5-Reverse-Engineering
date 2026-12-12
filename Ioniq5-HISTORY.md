@@ -7480,3 +7480,14 @@ rollback restored r1 and all checks passed. Two animation separators were
 removed in page version 0.76.21. Its new r3 generation then restored a
 visible Home dashboard after reload, and all 15 current-state checks passed.
 Physical Connect button checks and distinct-boot restoration remain open.
+
+## 2026-12-13 — Bounded door-request trace evidence
+
+A private, source-only capture design was built and locally tested while live
+attachment stayed disabled. The target stock `strace -y` rendered a full
+1072-byte synthetic `mq_timedsend` argument but omitted the descriptor path;
+`-yy` was killed at its short timer after an empty trace. Creating a unique
+synthetic POSIX queue returned `EACCES`, even as UID 0. The stock door queue's
+descriptor was located read-only through `/proc`. No stock process was
+attached, no vehicle command was sent, and no physical actuation was
+claimed. Post-probe Home, AppNavi and the read-only root mount were intact.

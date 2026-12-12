@@ -3,6 +3,15 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.18 — Connect control evidence boundary — 2026-12-13
+
+Document the same-boot Wi-Fi, SCOURGE, Global SSH and Connect agent checks,
+the factory fan interface limit, and the bounded synthetic door-request
+trace probes. The target rendered a complete 1072-byte syscall argument but
+did not annotate its descriptor; a separate `-yy` trace timed out. Neither
+door nor cabin fan hardware actuation is verified. Home, AU AppNavi and
+read-only root remained stable; live stock request capture remains disabled.
+
 ## 5.67.17 — Connect boot-generation cleanup boundary
 
 Record a sanitized Connect cleanup boundary: boot-generation mounts require a

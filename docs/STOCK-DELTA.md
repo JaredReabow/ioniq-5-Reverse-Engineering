@@ -655,3 +655,15 @@ found one integer factory-enable method and no declared fan-level output or
 property. The app-manager root listed six child nodes and no direct fan-level
 interface. No method was invoked beyond introspection, and Home, AppNavi and
 read-only root stayed unchanged. This does not qualify cabin blower control.
+
+A bounded, source-only stock door-request capture design was added to the
+private replay repository. It remains disabled for live attachment. The
+target's strace 4.13 renders a complete 1072-byte synthetic `mq_timedsend`
+buffer with `-y`, but prints only the numeric file descriptor and no path;
+`-yy` hung on the synthetic Go fixture and was killed at a short bound. A
+separate unique POSIX queue creation returned `EACCES` as root. The stock
+MOFManager descriptor to its remote-control queue was identified read-only
+under `/proc`, so a future passive trace can validate that descriptor before
+matching a numeric argument. None of these tests attached to a stock process,
+sent a vehicle command, or established door actuation. Home, AppNavi and the
+read-only root mount remained stable.

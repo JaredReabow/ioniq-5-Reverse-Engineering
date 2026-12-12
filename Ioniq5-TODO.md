@@ -129,3 +129,9 @@
 - [ ] Verify Connect and UI restoration after a controlled cold boot.
 - [ ] Open the Connect tile and page on the physical display and confirm the
   controls after the boot-restore change.
+- [ ] Qualify a passive stock door-request trace only after numeric queue-FD
+  binding and bounded target behavior are proven; production capture is
+  currently disabled. Obtain one genuine official request and verify fresh
+  before/after stock lock status before claiming actuation.
+- [ ] Recover a confirmed cabin blower level API and independent readback;
+  the stock factory fan-enable node does not establish cabin control.

@@ -632,3 +632,20 @@ and the only candidate blower readback frame could not be received in the
 initial passive run because all three synthetic CAN sockets returned
 `network is down`. No fan or door command was sent in this review; both
 physical controls remain unqualified.
+
+A bounded search of retained small recovery files, project text evidence and
+earlier D-Bus/DLT receipts found no genuine stock remote-door request body.
+Large raw images were excluded. The available records therefore cannot
+reconstruct the exact door JSON or prove a controller accepted it. The next
+meaningful qualification requires one genuine stock request and fresh
+before/after lock status; no live request was generated for this search.
+
+The private replay tooling now has an explicit, opt-in Wi-Fi station
+activation transaction. It records the stock and project radio owners'
+systemd state, hands control to the project station in order, waits for the
+intended association, then starts DHCP. Failure restores the recorded unit
+state, and a failed read-only-root restoration reports recovery required.
+Its fake-root tests passed. The current head unit was already connected, so
+this new command was **not** run there; the historical manual handover remains
+the live-qualified procedure. The station installer still does not start Wi-Fi
+implicitly.

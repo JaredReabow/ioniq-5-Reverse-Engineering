@@ -324,6 +324,10 @@ dispatch paths and 30 still using simulation-only responses.
   the `0x04a2` branch and produced no fresh reported unlock transition. A
   completed command or successful D-Bus send is dispatch evidence, not sensor-confirmed
   actuation.
+  A later passive 20-second system-bus capture of
+  `com.lge.car.micom.can` recorded no interface signals while the parked
+  unit idled. It sent no vehicle command, and the live state enum was still
+  not observed.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM
   signal and no stock fan-level getter was identified. The installed adapter

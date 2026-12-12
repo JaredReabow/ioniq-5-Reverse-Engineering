@@ -596,3 +596,9 @@ without configured bitrate returned `Invalid argument` and left it DOWN.
 No bitrate was set and no second capture or vehicle command ran. Home,
 AppNavi, Connect and read-only root remained healthy. The blower readback
 candidate therefore remains unqualified.
+
+The head unit's Wi-Fi station also passed a bounded same-boot Internet
+reachability check: its route selected the wireless interface, one public-IP
+ICMP probe returned, DNS resolved a public hostname, and one outbound TCP
+443 connection succeeded. No network setting changed. This is a short
+connectivity result, not a long-duration or post-reboot qualification.

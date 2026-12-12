@@ -542,3 +542,11 @@ capability response. This is same-boot software acceptance. The alternate
 SSH v1.1.5 boot package remains staged and plan-ready; the working v1.0.0
 listener was left installed until an attended reboot can qualify its
 replacement.
+
+A bounded passive capture tool was extended to observe CAN interface method
+calls and signals together for 20 seconds, with fixed output limits and
+private checksummed receipts. Its 11 focused tests passed, and a read-only
+plan on the head unit verified the required utilities and exact filters. No
+monitor run or vehicle fan action occurred in this update. A captured call
+will need matching fresh blower-level readback before it can support a live
+fan-control implementation.

@@ -560,3 +560,14 @@ for a future lock transition; the current Connect status feed does not yet
 populate live lock or charge-port state. No vehicle-control command was sent
 during this check. HomeScreen and country-12 AppNavi remained running, the
 root stayed read only, and memory availability remained above 2 GB.
+
+The Connect agent was later upgraded, on the same boot, to 0.76.26 through
+an agent-only, reversible service transaction. The new source adds a bounded
+read-only stock door-lock status adapter: an untimed mailbox value requires
+recent timestamped corroboration, and failure leaves the state unknown.
+The exact prior agent remains available for rollback. The service restarted
+successfully and reported the new version and relay online; HomeScreen and
+country-12 AppNavi kept their PIDs, Wi-Fi remained associated, root remained
+read only, and both wired SSH ports still authenticated root. No UI files or
+vehicle-control routes changed. A physical lock transition, charge-door
+movement, fan control and cold-boot restoration remain unqualified.

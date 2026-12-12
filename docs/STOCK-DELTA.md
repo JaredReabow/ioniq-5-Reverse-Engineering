@@ -141,3 +141,10 @@ marks door lock/unlock as installed for live use, while the other 30 actions
 remain disabled for live use. Stock-derived door status currently reports an
 unknown state, and no vehicle transition has been confirmed. Status telemetry
 and simulation therefore must not be presented as proof of live control.
+
+Connect's live door precondition requests fresh stock TMS status separately
+from the passive SCOURGE battery snapshot. The TMS request and response are
+D-Bus signals; current read-only inspection found no already published,
+timestamped lock Boolean. The passive `door_known=false` does not by itself
+prove that an on-demand live request will fail. A status-only probe exists in
+source but was not installed on the unit during this audit.

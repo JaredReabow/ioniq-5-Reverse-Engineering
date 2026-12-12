@@ -295,6 +295,16 @@ The full head-unit acceptance still passed afterward. These results prove
 command dispatch and the locked state after the attempt, while cabin fan
 movement and current-page touchscreen operation remain unverified.
 
+A later bounded interface-wide signal capture was run once at idle and once
+around another Fan Up/Down pair. Both 20-second windows captured zero MICOM
+interface signals, while the two requests again reported live dispatch.
+A fresh stock read before and after the pair reported locked. The filter
+does not observe the MICOM method call itself, and no stock fan-level getter
+is available, so the cabin response remains unverified. The private raw
+receipts were hash-checked and backed up off the unit before temporary files
+were removed. A source audit found three visible Connect actions with live
+dispatch paths and 30 still using simulation-only responses.
+
 A read-only check on the same boot confirmed the complete Wi-Fi lease
 and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`
 lease, completed key negotiation, the leased gateway as default route, and

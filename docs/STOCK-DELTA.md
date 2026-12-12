@@ -423,21 +423,28 @@ by default and requires an explicit flag for byte-identical historical
 reproduction. The installed archive and rollback receipt were not changed.
 The post-0.76.23 distinct reboot was held for attended recovery rather than
 counting two working listeners as independent recovery routes.
-A source-only alternate SSH v1.1.3 candidate removes the primary-auth boot
+A source-only alternate SSH v1.1.4 candidate removes the primary-auth boot
 dependency by using the already installed alternate script's own account
 namespace. It waits for the USB address, ext4 writable data mount and owner
 firewall chains, checks the pinned Dropbear binary and host key, and refuses
 a listener owned by another service. An independent review found that the
 first candidate's stop hook could remove firewall rules used by the current
 backup listener. Version 1.1.3 removes that hook and keeps the two narrow
-shared TCP/2222 rules. Its reversible installer changes the next-boot unit
+shared TCP/2222 rules. Version 1.1.4 also accepts the installed absolute
+enablement-link target, which a read-only 1.1.3 plan had correctly refused.
+Its reversible installer changes the next-boot unit
 files and enablement links without starting or stopping either listener. It
 also restores saved preimages from a pending receipt after partial publish.
 A guarded runner limits the PID 1 root RW window and verifies RO restoration
 after install or rollback; SIGKILL and power loss still require attended
-recovery. Thirty-six fake-root module tests passed. It has not been installed or
-tested across a head-unit boot, so the current port-2222 recovery limit and
-attended-reboot requirement remain unchanged.
+recovery. Thirty-eight fake-root module tests passed. A deterministic
+four-member USTAR+gzip source packager passed five additional tests and
+refuses digest drift and host metadata. The version 1.1.4 archive was
+transferred into writable-data staging with all four target hashes matching
+its source pins. Its read-only plan returned `PLAN=READY`, with no root
+remount, writes to the live unit or service actions. It has not been installed
+or tested across a head-unit boot, so the current port-2222 recovery limit
+and attended-reboot requirement remain unchanged.
 On a later read-only check of the same boot, Global SSH Connect and both
 wired SSH ports returned UID 0, `wlan0` was associated with `Juicy Interwebs`,
 one internet ping succeeded, and HomeScreen, country-12 AppNavi and the

@@ -238,3 +238,13 @@ AppNavi, Wi-Fi, SCOURGE, Global SSH, both SSH listeners, Connect and the
 read-only root. On-screen button presses, physical fan response and a
 distinct-boot restoration check remain open. Candidate files, receipts and
 exact hashes are in the private recovery record.
+
+The first controlled distinct boot restored the corrected Home generation,
+country-12 AppNavi, Wi-Fi, SCOURGE, Global SSH and both wired SSH listeners.
+The Connect agent's enabled service was skipped during startup because its
+`/rw_data` condition paths were evaluated before that volume mounted. The
+M1 relay was still running. Starting only the Connect agent service after
+boot restored its online state and all 15 combined checks passed. The
+post-boot Home compositor capture was normal. Automatic Connect startup
+remains unqualified until the service ordering is fixed and retested on a
+second distinct boot.

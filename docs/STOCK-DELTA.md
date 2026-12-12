@@ -276,3 +276,21 @@ because its source archive was not mounted). In the broader repository
 harness, the new Connect checks passed; nine older checks failed or timed out.
 The Connect UI boot-restoration module passed all 58 tests when run alone;
 its 60.163-second duration exceeded the broader harness's 60-second limit.
+
+A later read-only check on the same boot confirmed the complete Wi-Fi lease
+and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`
+lease, completed key negotiation, the leased gateway as default route, and
+the gateway plus `1.1.1.1` as resolvers. A single external ping and DNS
+lookup succeeded. AU AppNavi remained at country 12 with 20 open Australian
+map descriptors. Battery, Tweaks, Wi-Fi station/DHCP/events, and Global SSH
+services were active; the backup SSH unit had succeeded and both wired SSH
+listeners remained open. The SCOURGE six-stage service had completed
+successfully in this boot. Its early-boot log uses a 1970 wall-clock time,
+so the service's monotonic timestamps were used for boot attribution.
+
+The future SCOURGE staging script now enforces the documented 15-minute
+receipt age at its entry point and refuses a 901-second-old receipt before
+writes; 33 focused tests pass. This source-only update did not change the
+working head unit. The Connect clone still has three live actions: Lock and
+relative fan up/down. Other actions remain simulation-only, and physical
+touch and fan response remain unverified.

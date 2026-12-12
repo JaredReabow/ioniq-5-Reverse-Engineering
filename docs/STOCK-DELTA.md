@@ -329,6 +329,11 @@ dispatch paths and 30 still using simulation-only responses.
   sends a 10-byte array plus two `int32` arguments (`ayii`) to
   `SetCANMicomRecv`, but that method is declared `(ay)`. No proven stock
   front-fan payload bytes have been established, so none are presented here.
+  The exact `micommanager_userspace` XML and dispatch expose
+  `/Ihu com.lge.car.micom.ihu.SetHWFanControl(ay)`, but that method is
+  grouped with head-unit LCD, microphone, camera and Bluetooth hardware
+  controls. It may operate the head-unit cooling fan rather than cabin HVAC;
+  its caller payload and physical effect remain unverified.
 
 The local source daemon is the x86-64 `micommanager_userspace` ELF, SHA-256
 `e5f040ffc41cc980d49ab4dd607f1ba763e1b57ee7b6d612289b8907bd6d7949`.

@@ -726,3 +726,9 @@ emitter. Home has a `QCANControllerListener` path toward `can0`, but the fan
 field is not mapped. A read-only live check found `can0` DOWN/STOPPED, so a
 receive-only capture there would currently yield no independent level.
 No interface was configured. Physical fan verification remains open.
+
+A one-frame compositor capture after the fan-frame pair showed a normal
+1920×720 idle Home dashboard rather than a blank display. The matching
+private screenshot is retained on the M1 and the temporary head-unit copy
+was removed. This verifies display survival only; the frame contains no fan
+level or Connect page.

@@ -7532,3 +7532,7 @@ review. It exposed no climate D-Bus notification route. Home contains a
 `can0` listener, but the blower field remains unmapped. A live read-only check
 found `can0` DOWN/STOPPED; no interface configuration or additional vehicle
 command followed.
+
+A post-pair 1920×720 compositor capture showed the normal idle Home dashboard.
+The private image was hash-matched on the M1 and the temporary target copy
+removed. It is display survival evidence, not fan-level or Connect-page proof.

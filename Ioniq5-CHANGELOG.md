@@ -13,6 +13,9 @@ the private privacy-gate correction. Offline CANService review ruled out its
 obvious climate notification route; live `can0` is DOWN. Physical fan and door
 actuation remain unverified.
 
+A post-pair compositor capture confirmed the normal idle Home dashboard; it
+did not show a fan level or Connect page.
+
 ## 5.67.20 — Bounded climate refresh result — 2026-12-13
 
 Record one status-only climate refresh signal with no observed CAN read

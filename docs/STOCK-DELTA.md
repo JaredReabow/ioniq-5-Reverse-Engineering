@@ -352,6 +352,14 @@ Its D-Bus XML declares `SetCANMicomRecv(ay)` and
 interface; they do not establish that any control payload was accepted by
 MICOM or physically actuated the named subsystem.
 
+The later Connect agent 0.76.23-r1 was installed with a version-pinned
+service-only transaction. Its capability response marks both cabin-fan
+actions `live_available=false`, and a direct live fan request returned HTTP
+400 before dispatch. Charge-port and cabin Lock still advertise installed
+dispatch paths, with physical transitions unverified. Home, AU AppNavi,
+WiFi, Global SSH and wired SSH remained running after the agent restart;
+the read-only root and immutable r4 UI pointer were unchanged.
+
 The two stock telematics binaries needed for further cabin-door analysis
 were then copied read-only from `/app/bin` to private M1 recovery storage;
 their extracted hashes matched the head unit. Global SSH Connect briefly

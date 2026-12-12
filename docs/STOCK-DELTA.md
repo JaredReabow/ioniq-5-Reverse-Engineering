@@ -241,10 +241,33 @@ exact hashes are in the private recovery record.
 
 The first controlled distinct boot restored the corrected Home generation,
 country-12 AppNavi, Wi-Fi, SCOURGE, Global SSH and both wired SSH listeners.
-The Connect agent's enabled service was skipped during startup because its
-`/rw_data` condition paths were evaluated before that volume mounted. The
+The Connect agent's enabled service was skipped during startup. An initial
+mount-timing hypothesis was later disproven by a second boot. The
 M1 relay was still running. Starting only the Connect agent service after
 boot restored its online state and all 15 combined checks passed. The
 post-boot Home compositor capture was normal. Automatic Connect startup
-remains unqualified until the service ordering is fixed and retested on a
-second distinct boot.
+required a service-ordering repair and another distinct-boot test.
+
+A first repair added `RequiresMountsFor=/rw_data` to the Connect unit and
+preserved a byte-for-byte backup. A second distinct boot still skipped the
+agent. The boot log identified the actual cycle: Connect waited for the
+battery daemon, the battery daemon waited for `multi-user.target`, and
+Connect's enabled unit was itself ordered before that target. Systemd
+deleted Connect's start job to break the cycle. A manual start restored
+Connect online status; the other components and normal Home screen remained
+available.
+
+The corrected unit retains the `/rw_data` mount dependency and removes only
+the unnecessary battery-daemon ordering edge. Its SHA-256 is
+`3c786c110221a6732b542dc26d3bbbe05e136a6cadbb924e750a103fb63086d4`.
+The transaction saved the prior unit and receipt separately, restored root
+read-only, and left the running agent and both SSH routes untouched. A third
+distinct boot started Connect automatically at about 2.9 seconds, with
+`ConditionResult=yes` and the M1 relay online. The existing bounded AU
+navigation handover briefly showed country 5 and then established country
+12 without intervention. The full 15-check acceptance passed after handover:
+Wi-Fi, SCOURGE, Home, AU AppNavi, root RO, SSH 22/2222, Global SSH and
+Connect. A fresh compositor screenshot showed the normal Home dashboard.
+The private receipt records exact commands, hashes, backup paths and captures.
+Touch input for the Connect controls and physical fan response still need
+an in-vehicle observation; no Unlock request was sent during the repair.

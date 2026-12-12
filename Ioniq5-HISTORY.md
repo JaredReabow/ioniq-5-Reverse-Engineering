@@ -7364,3 +7364,20 @@ The following entries describe a parallel research branch and its own version nu
   read-only, both wired SSH listeners and Global SSH remained available, and
   the Connect agent continued reporting online. Display and live-control
   qualification remain open.
+
+## 2026-12-12 — corrected Connect display overlay
+
+- Trace the black screen to two object-separator semicolons rejected by the
+  head unit's Qt 5.4 parser. Remove those separators and correct the Home
+  relaunch helper's exact factory-argument verification.
+- Relaunch Home with the corrected page. A compositor capture shows the normal
+  dashboard and DLT has no Connect page parse errors. A subsequent DLT warning
+  exposed a tile icon path absent after the firmware flash.
+- Package the historical pinned icon with the tile in the same reversible
+  overlay, mount that package and relaunch Home. Another capture shows the
+  normal dashboard; DLT has no Connect-specific Qt warning on that launch.
+  Australian navigation, both wired root SSH paths, Global SSH, the online
+  Connect agent and read-only system volumes remained healthy.
+- The idle dashboard capture does not prove the Connect tile or page can be
+  opened. The overlay has not been restored after a reboot, and no live
+  vehicle command was sent.

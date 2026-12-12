@@ -17107,3 +17107,9 @@ The following entries describe a parallel research branch and its own version nu
   display trial, black-screen result, and verified stock Home recovery.
 - Keep physical Connect UI, live vehicle commands, and cold-boot restoration
   explicitly unqualified.
+
+## Unreleased — Connect QML repair — 2026-12-12
+
+- Record the Qt 5.4 parser fix, corrected Home relaunch verification and
+  packaged tile icon. The current runtime overlay renders Home after reload.
+- Retain physical Connect page, live control and reboot qualification as open.

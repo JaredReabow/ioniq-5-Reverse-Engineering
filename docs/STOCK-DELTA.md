@@ -328,6 +328,26 @@ dispatch paths and 30 still using simulation-only responses.
   `com.lge.car.micom.can` recorded no interface signals while the parked
   unit idled. It sent no vehicle command, and the live state enum was still
   not observed.
+  A follow-up trace of the exact MICOM receiver found an executable-name
+  allowlist reached through the D-Bus sender PID and `/proc/<pid>/exe`.
+  `CANService` and `TmsRemoteApp` are listed; generic `dbus-send` is not.
+  The Connect door adapter uses the latter, whereas the direct test used a
+  `CANService` copy. The exact per-method linkage of this receiver guard
+  remains unproven. A release-only 0x04A2 frame through each executable
+  returned the same D-Bus method reply and exit 0, without a lock/unlock
+  pulse or vehicle transition. Thus a generic-sender block at
+  `SetCANMicomRecv` has not been demonstrated. A subsequent fresh stock
+  status still reported locked.
+  The installed `CANService` copy is byte-identical to stock `dbus-send`
+  (SHA-256 `a7f3eb2b5cde36105b00b4237a5a138824c24c201bea2ab2fedc86a54d1fbebb`);
+  the executable basename differs. Offline stock analysis found
+  `RemoteDoorLockUnlockService` state at singleton offset `0x9bc`, a getter
+  at `0x147ed0`, and its runtime setter at `0x147df0`. The prior direct
+  test used only the 0x04A2 frame family; stock selection among 0x0078,
+  0x003D and 0x04A2 depends on this internal state. A
+  `notifyTmsState(appid, data)` signal exists, but its mapping to this state
+  has not been established. The stock `doorLock` Boolean is a derived lock
+  state, not the internal operation-state enum.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM
   signal and no stock fan-level getter was identified. The installed adapter

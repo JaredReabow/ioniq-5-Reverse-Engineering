@@ -185,3 +185,22 @@ adapter or live vehicle transition was qualified in this check. The combined
 device acceptance script still passed all 15 checks afterward, with root
 read-only and both SSH listeners reachable. Screen images and the command
 journal are retained in private recovery storage.
+
+The later Connect 0.76.20 agent adds bounded SysV status lookup, on-demand
+Lock, and relative climate fan-up/down commands. Its live allowlist omits
+Unlock. The version-pinned safe launcher was installed while preserving the
+older release and rollback receipt; Connect returned online status and its
+local capabilities endpoint listed the three actions. One fan-up, one
+fan-down, and one Lock request completed in its durable journal. A fresh
+stock TMS status read after Lock reported the doors locked. The journal proves
+MICOM dispatch, while neither a physical lock transition nor cabin fan-speed
+change was independently observed. No Unlock request was sent.
+
+The mounted Connect page is still the earlier 0.76.17 generation. The new
+controls need a complete immutable HomeScreen generation switch before they
+can be used from the display. A 0.76.20-aware current-state checker passed
+all 15 checks on this boot: read-only root, SCOURGE, Wi-Fi, Home, country-12
+AppNavi, both SSH listeners, Global SSH, Connect status, UI mounts, and
+launcher pins. This does not establish distinct-boot restoration or physical
+fan response. Detailed commands, hashes, receipts, and recovery copies are
+kept in the private repository and private transfer storage.

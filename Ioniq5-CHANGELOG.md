@@ -17166,3 +17166,10 @@ The following entries describe a parallel research branch and its own version nu
   interlock that deferred live door qualification.
 - Document the private offline DLT probe's partial-result boundary without
   publishing the stock archive or full vehicle data.
+
+## Unreleased — Connect 0.76.20 live agent — 2026-12-12
+
+- Record the on-demand Lock and fan-up/down agent, durable completion
+  receipts, fresh locked status, and 15 passing current-state checks.
+- Keep physical actuator response and the new display page as separate
+  pending qualifications; publish no private journal or recovery copy.

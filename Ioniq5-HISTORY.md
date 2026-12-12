@@ -7465,3 +7465,12 @@ The following entries describe a parallel research branch and its own version nu
   command was sent.
 - Record the offline bounded DLT parser result: the stock builder cap leaves
   an ignition field unknown, so live-control qualification remains open.
+
+## 2026-12-12 — Connect 0.76.20 and current-state check
+
+Install the version-pinned Connect 0.76.20 agent without changing the
+read-only root, Home, AppNavi or SSH routes. A fan-up, fan-down and Lock
+request each completed in its journal; fresh stock status reported locked.
+The 15-check current-state script passed. The display still has the older
+Connect page and awaits a complete immutable-generation update. See
+`docs/STOCK-DELTA.md` for the evidence limits.

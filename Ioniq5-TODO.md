@@ -115,10 +115,14 @@
   AppNavi.
 - [x] Stage the guarded boot-generation disable helper and pass its read-only
   ownership plan; keep the disable action unused while Home is healthy.
-- [ ] Qualify the Connect tile and page on the physical display with Home and
-  AppNavi checks.
-- [ ] Qualify live in-car controls with the owner present; add local command
-  authentication after function is established.
+- [x] Qualify the existing Connect tile and page physically; Map and Home
+  both appeared normally after a vehicle power cycle.
+- [x] Install Connect 0.76.20 and journal one fan-up, fan-down and Lock
+  request; fresh stock status reports locked.
+- [ ] Promote the 0.76.20 Connect page as a complete immutable HomeScreen
+  generation, then verify its buttons on the physical display.
+- [ ] Independently observe cabin fan movement and physical lock response;
+  the current receipts establish command dispatch and reported locked state.
 - [ ] Verify Connect and UI restoration after a controlled cold boot.
 - [ ] Open the Connect tile and page on the physical display and confirm the
   controls after the boot-restore change.

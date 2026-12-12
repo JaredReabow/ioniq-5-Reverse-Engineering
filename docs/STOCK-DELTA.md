@@ -357,6 +357,12 @@ dispatch paths and 30 still using simulation-only responses.
   vet and UI tests. The head unit still runs 0.76.23-r1. No complete stock
   request or vehicle transition was captured, so this source correction
   does not qualify live door operation.
+  A follow-up offline trace found that stock MOFManager builds its door
+  request from an incoming MQTT message. Its 0x430-byte queue frame has type
+  0x11, the URI-selected client, sequence zero and status 0xc8; its JSON uses
+  `PID`, lowercase `tid` and `uri`. The unsent 0.76.24 candidate still uses
+  different fields and is not byte-compatible with this producer. Optional
+  properties, receiver gates and physical actuation remain unresolved.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM
   signal and no stock fan-level getter was identified. The installed adapter
@@ -375,7 +381,11 @@ dispatch paths and 30 still using simulation-only responses.
   `CF_Fatc_FrontBlrStep`. Full payload and a fan-only ignition-on route remain
   unrecovered; this request was not sent during qualification.
   Stock `TmsRemoteApp` decodes `CF_Fatc_FrontBlrStep` from CAN `0x56A`
-  data byte 3's high nibble. On the qualified boot, read-only inspection
+  data byte 3's high nibble. A follow-up offline trace confirmed the parser
+  stores `body.airCtrl` but did not recover its downstream vehicle encoding
+  or prove that `NotifyCANTPRECVMsg(ay)` carries the 0x56A feedback frame.
+  A passive capture during a manual stock fan change would test that
+  readback path. On the qualified boot, read-only inspection
   found `can0`, `can1`, and `can2` all `DOWN/STOPPED`; no live `0x56A`
   transition was captured, and no interface was brought up for this test.
 

@@ -225,3 +225,16 @@ Home dashboard. The trial mount was removed and Home was reloaded to the
 same r3 file; a fresh screenshot showed Home and the combined 15-check
 acceptance passed again. This trial did not verify the Connect page or
 physical button behavior.
+
+A follow-up bounded trial selected the Advanced Home app grid through a
+temporary one-file QML mount; two compositor captures showed the grid stayed
+visible. A second temporary trial selected the next grid page and opened the
+installed Connect page. Two captures showed Connect running with relay
+online, vehicle status loaded, and the Lock row marked as a live journaled
+control. No vehicle command was submitted by either trial. Both temporary
+mounts were removed; the exact r3 Home file was restored and the normal
+dashboard captured. The combined 15-check result passed again, including
+AppNavi, Wi-Fi, SCOURGE, Global SSH, both SSH listeners, Connect and the
+read-only root. On-screen button presses, physical fan response and a
+distinct-boot restoration check remain open. Candidate files, receipts and
+exact hashes are in the private recovery record.

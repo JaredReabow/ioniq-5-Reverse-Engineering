@@ -429,6 +429,10 @@ also restores saved preimages from a pending receipt after partial publish.
 Twenty-four fake-root module tests passed. It has not been installed or
 tested across a head-unit boot, so the current port-2222 recovery limit and
 attended-reboot requirement remain unchanged.
+The M1's broader private-repository suite ran 2,927 tests with 5 failures,
+36 errors and 196 skips. Visible blockers were unrelated toolchain, Python
+3.9, missing firmware-fixture and prior pin/overlay issues; the broad suite
+is therefore not recorded as passing.
 
 The two stock telematics binaries needed for further cabin-door analysis
 were then copied read-only from `/app/bin` to private M1 recovery storage;

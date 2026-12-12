@@ -7348,3 +7348,19 @@ The following entries describe a parallel research branch and its own version nu
 - Move the Mac relay to launchd and install a hash-pinned Connect launcher
   that reapplies the two relay rules before agent start. A service restart
   passed without duplicate rules. Cold-boot and UI qualification remain open.
+
+## 2026-12-12 — Connect local controls trial and display rollback
+
+- Enable the agent's loopback-only local door-control listener at the owner's
+  request. A read-only capabilities request confirmed door lock/unlock are
+  advertised as live-capable. The endpoint has no application authentication;
+  no vehicle-control request was sent.
+- Stage and mount a reversible Connect display overlay, then relaunch only
+  Home through the stock application launcher. The relaunch helper timed out
+  while checking a changed but already allowlisted factory argument profile.
+  A compositor capture was black, so the overlay was rolled back immediately.
+- Relaunch Home with the stock QML. The battery/range dashboard rendered again;
+  Australian navigation stayed running, root and navigation volumes stayed
+  read-only, both wired SSH listeners and Global SSH remained available, and
+  the Connect agent continued reporting online. Display and live-control
+  qualification remain open.

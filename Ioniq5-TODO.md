@@ -101,4 +101,10 @@
 
 ## BlueLink clone — 2026-12-12
 
-- [ ] Obtain the verified clone source/version and intended host, then install and qualify it with a bounded rollback and functional checks.
+- [x] Install the verified 0.76.18 agent and bring its status relay online.
+- [x] Verify the local capabilities endpoint without sending a vehicle command.
+- [ ] Resolve the Connect QML black-screen trial, then qualify the tile and
+  page on the physical display with Home and AppNavi checks.
+- [ ] Qualify live in-car controls with the owner present; add local command
+  authentication after function is established.
+- [ ] Verify Connect and UI restoration after a controlled cold boot.

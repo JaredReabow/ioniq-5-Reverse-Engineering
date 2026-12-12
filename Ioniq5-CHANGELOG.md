@@ -17100,3 +17100,10 @@ The following entries describe a parallel research branch and its own version nu
 ## Unreleased — BlueLink clone handoff status — 2026-12-12
 
 - Mark the separate BlueLink clone installation as source- and target-blocked in the sanitized replay status, without exposing private thread or device details.
+
+## Unreleased — Connect control and display trial — 2026-12-12
+
+- Update the stock-delta inventory with the live local listener, reversible
+  display trial, black-screen result, and verified stock Home recovery.
+- Keep physical Connect UI, live vehicle commands, and cold-boot restoration
+  explicitly unqualified.

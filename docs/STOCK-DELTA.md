@@ -602,3 +602,14 @@ reachability check: its route selected the wireless interface, one public-IP
 ICMP probe returned, DNS resolved a public hostname, and one outbound TCP
 443 connection succeeded. No network setting changed. This is a short
 connectivity result, not a long-duration or post-reboot qualification.
+
+A small read-only stock door-state probe was then built and run once on the
+same boot. It read the running vendor process's state selector without
+pausing or writing to the process and reported enum 34, selecting the
+`0x04A2` command family. The probe's static source, fixture tests and
+version are retained privately; its target run exited successfully. The
+project's earlier direct pulses in that family had returned transport
+success but no fresh reported door-lock change. The new selector evidence
+does not turn those attempts into verified actuation. The project therefore
+left the live Unlock action unqualified and sent no new door command. The
+vendor process, AppNavi and Home kept their PIDs, and root stayed read only.

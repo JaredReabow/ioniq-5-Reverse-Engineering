@@ -7336,3 +7336,15 @@ The following entries describe a parallel research branch and its own version nu
   Australian navigation, root read-only and both wired SSH ports persisted.
 - The agent reported an unreachable external relay. No vehicle actuation or
   physical Connect UI qualification occurred. Keep end-to-end acceptance open.
+
+## 2026-12-12 — Connect status relay restored
+
+- Build and run a matching relay on the M1 Mac using private identity and TLS
+  material kept outside the public repository. The head-unit agent reports
+  `relay_state=online` and a successful status upload.
+- Identify the owner USB firewall drop that blocked the relay and add two
+  specific allowances ahead of it. Both wired root SSH paths still return
+  UID 0. Home and AppNavi remain running; system partitions remain read-only.
+- Move the Mac relay to launchd and install a hash-pinned Connect launcher
+  that reapplies the two relay rules before agent start. A service restart
+  passed without duplicate rules. Cold-boot and UI qualification remain open.

@@ -117,8 +117,10 @@ adequate peak-space headroom remains open.
 ## Remaining blockers
 
 - Connect agent 0.76.18 is installed and live-loaded on the physical head unit
-  under a launcher that disables its local live-control listener. Its external
-  relay is unavailable, so end-to-end BlueLink clone behavior remains open.
+  under a launcher that disables its local live-control listener. It now
+  reports successful status delivery to a managed relay on the M1. The
+  launcher reapplies two narrow owner USB firewall rules on service start.
+  Cold-boot persistence, Connect UI and vehicle-control behavior remain open.
   The private handoff record holds exact artifact, rollback and target receipts.
 - No fresh-stock-to-current end-to-end replay.
 - A verified non-secret primary SSH input package and inspection-only target

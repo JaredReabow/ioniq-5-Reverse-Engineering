@@ -1,5 +1,12 @@
 # IONIQ 5 public research status
 
+- Done: Connect agent 0.76.18 reports successful status delivery to the M1
+  relay. A managed Mac service and a hash-pinned head-unit launcher now
+  restore the narrow relay firewall rules on service start. Both root SSH
+  paths, Home, AU AppNavi and read-only system partitions passed postchecks.
+- To do: qualify the combined state after a controlled reboot and test the
+  Connect UI separately. No vehicle-control command was issued.
+
 - Done: review retained postboot Home, Battery, Wi-Fi, Tweaks and advanced-grid
   screenshots; record visible defects and missing app views.
 - To do: capture AppNavi/Map and Reboot-page views safely, repair clipped text

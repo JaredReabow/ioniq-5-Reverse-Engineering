@@ -3,6 +3,15 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.16 — Connect relay online with guarded boot setup
+
+Connect agent 0.76.18 now reports successful status delivery to a relay on
+the M1 Mac. A hash-pinned service launcher reapplies two narrowly scoped
+owner USB firewall rules while preserving both root SSH routes. The Mac relay
+runs under launchd. Home and Australian navigation remain running, and root
+and navigation partitions remain read-only. Cold-boot persistence, Connect UI
+and vehicle-control behavior are not yet qualified.
+
 ## 5.67.15 — guarded Connect agent qualification
 
 Record the physical installation of Connect agent 0.76.18 under a launcher

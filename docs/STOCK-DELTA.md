@@ -277,6 +277,13 @@ harness, the new Connect checks passed; nine older checks failed or timed out.
 The Connect UI boot-restoration module passed all 58 tests when run alone;
 its 60.163-second duration exceeded the broader harness's 60-second limit.
 
+A bounded passive MICOM CAN observer was added to the private tooling and
+qualified on the head unit with a 20-second idle capture. The observer has a
+read-only plan, a strict signal filter, a size cap, and cleanup on timeout.
+Its private receipt contained no matching fan signal at idle, and no vehicle
+command was sent. This verifies the capture procedure, not fan actuation;
+the fan response and current-page touchscreen controls remain open.
+
 A later read-only check on the same boot confirmed the complete Wi-Fi lease
 and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`
 lease, completed key negotiation, the leased gateway as default route, and

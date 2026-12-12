@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: review retained postboot Home, Battery, Wi-Fi, Tweaks and advanced-grid
+  screenshots; record visible defects and missing app views.
+- To do: capture AppNavi/Map and Reboot-page views safely, repair clipped text
+  and the missing Wi-Fi glyph in bounded display transactions, then verify
+  Home still renders. Test controls separately from screenshot appearance.
+
 - Done: run a bounded read-only current-state checker live after seven fixture
   tests; it confirms SCOURGE, Wi-Fi, navigation and SSH service state without
   changing the historical USB/MOF gate.

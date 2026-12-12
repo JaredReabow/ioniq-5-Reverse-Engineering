@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.14 — display screenshot coverage correction
+
+Record the exact visual coverage of seven saved postboot views, visible
+clipping and missing-glyph defects, and the missing AppNavi and Reboot-page
+screenshots. Keep screenshot evidence distinct from functional control tests.
+No live display change was made.
+
 ## 5.67.13 — bounded primary SSH components
 
 Record host-tested network configuration merge/rollback and a pinned

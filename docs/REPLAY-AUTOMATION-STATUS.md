@@ -182,6 +182,12 @@ and Australian navigation process, both wired SSH listeners, and the running
 remote-client service. It does not test a new enrollment, SSH authentication,
 the physical display or the historical USB/MOF aggregate gate.
 
+A later review of seven retained postboot screenshots found that Home and the
+advanced grid render, while Battery, Wi-Fi and Tweaks have specific clipped
+text or a missing icon glyph. There is no retained postboot AppNavi/Map or
+Reboot-page screenshot. The saved views and owner navigation checks do not
+establish that every app or every control was tested.
+
 Two newer host-only planners cover the full-state input/phase order and the
 remote client's selected-runtime archive recovery. Their current focused
 suites passed 35 tests in total. The archive planner inspected the retained

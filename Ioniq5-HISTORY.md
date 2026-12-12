@@ -7317,3 +7317,10 @@ The following entries describe a parallel research branch and its own version nu
 - Add a fake-root-only, reversible network configuration merge and a pinned
   owner-firewall preflight/guarded rollback contract. The target installer
   remains inspection-only; no live network or SSH route changed.
+
+## 2026-12-12 — display screenshot coverage audit
+
+- Review seven retained postboot views and record concrete visual defects.
+  Home and advanced grid are clear; some Battery, Wi-Fi and Tweaks text clips
+  and a Wi-Fi icon glyph is missing. AppNavi and Reboot page screenshots are
+  absent. No live display change occurred.

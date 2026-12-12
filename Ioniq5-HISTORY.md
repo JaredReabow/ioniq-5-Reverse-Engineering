@@ -7460,3 +7460,6 @@ The following entries describe a parallel research branch and its own version nu
 - Record the read-only Connect control audit: the live door path is installed,
   but stock door state and a confirmed transition are absent; the remaining
   actions are simulation only.
+- Record one guarded stock status-only request and completed publication.
+  Active ignition fields prevented a live door-control trial; no vehicle
+  command was sent.

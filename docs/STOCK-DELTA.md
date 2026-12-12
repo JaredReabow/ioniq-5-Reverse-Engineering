@@ -148,3 +148,9 @@ D-Bus signals; current read-only inspection found no already published,
 timestamped lock Boolean. The passive `door_known=false` does not by itself
 prove that an on-demand live request will fail. A status-only probe exists in
 source but was not installed on the unit during this audit.
+
+One guarded status-only TMS signal produced a new completed telematics
+publication with a lock Boolean. It also showed active ignition fields, so
+the live door-control interlocks would not permit an action in that state.
+No vehicle-control command was sent. The agent's full mailbox match and any
+physical lock transition remain unverified.

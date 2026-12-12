@@ -17162,3 +17162,5 @@ The following entries describe a parallel research branch and its own version nu
   physical Connect navigation as the remaining acceptance step.
 - Clarify that Connect status and simulation do not qualify vehicle control;
   live door lock/unlock remains unverified.
+- Add the status-only TMS publication result and document the safe-state
+  interlock that deferred live door qualification.

@@ -7546,3 +7546,11 @@ command was sent. An offline search found no retained `signalClimate` emitter
 or payload schema for fan-level readback. Three private Mac-side Wi-Fi replay
 test gates were corrected using direct passing suites and hash-matched
 historical fixtures; the head unit was not changed.
+
+## 2026-12-13 — Final software and Wi-Fi reachability audit
+
+The read-only checker again passed all 16 installed software checks. Wi-Fi
+was associated with `Juicy Interwebs`; external IPv4 routing, one ping reply,
+and DNS resolution worked through `wlan0`. The staged checker was removed.
+No root remount, reboot, Home trigger or vehicle command occurred. Physical
+fan, door and charge-port transitions remain unverified.

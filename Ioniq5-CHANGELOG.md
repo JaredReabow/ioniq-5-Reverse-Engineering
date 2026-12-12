@@ -3,6 +3,12 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
+
+Record the repeat 16-point read-only head-unit pass and direct `wlan0`
+association, route, external ping and DNS checks. The temporary checker was
+removed; no vehicle command or head-unit install occurred.
+
 ## 5.67.22 — Replay test recovery and stock door reconciliation — 2026-12-13
 
 Record the closed `signalClimate` readback lead, the exact stock door

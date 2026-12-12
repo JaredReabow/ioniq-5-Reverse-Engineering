@@ -752,3 +752,10 @@ suites passed, and the DHCP installer suite's Python syntax and three
 missing hash-pinned historical fixtures were restored from backups. Their
 registered suites then passed. The full repository suite has not been rerun
 since these focused repairs.
+
+At the final read-only check on 2026-12-13, the current-state checker again
+passed all 16 installed software checks. `wlan0` was associated with `Juicy
+Interwebs` at -39 dBm, routed external IPv4 traffic through that interface,
+received one external ping reply, and resolved DNS. The temporary checker
+copy was removed. These are point-in-time Wi-Fi and software observations;
+fan, door and charge-port physical transitions remain unverified.

@@ -550,3 +550,13 @@ plan on the head unit verified the required utilities and exact filters. No
 monitor run or vehicle fan action occurred in this update. A captured call
 will need matching fresh blower-level readback before it can support a live
 fan-control implementation.
+
+A later read-only query of the live battery daemon reported the charge-port
+sensor as unknown (`door_known:false`, `door_state_name:"unknown"`). The
+installed Connect charge-port paths can therefore be described as daemon
+dispatch paths, not verified physical movement. A bounded source review
+identified a fresh stock `doorLock` publication as the independent readback
+for a future lock transition; the current Connect status feed does not yet
+populate live lock or charge-port state. No vehicle-control command was sent
+during this check. HomeScreen and country-12 AppNavi remained running, the
+root stayed read only, and memory availability remained above 2 GB.

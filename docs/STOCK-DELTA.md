@@ -317,11 +317,12 @@ dispatch paths and 30 still using simulation-only responses.
   `door_source=can` would denote a fresh charge-flap CAN `0x3AA` reading;
   no such sample was captured for these transitions.
 - **Cabin doors:** an offline trace of the exact live stock `TmsRemoteApp`
-  established the 3GEN producer on the same `0x04a2` ID, using action index 9
-  and a 300 ms hold. The trace recovered the stock 3GEN Lock, Unlock, and
-  release records, but the 0.76.20 direct 200/300 ms tests and later 0.76.22
-  attempts produced no fresh reported unlock transition. A completed
-  command or successful D-Bus send is dispatch evidence, not sensor-confirmed
+  established a state-gated 3GEN producer. It selects among `0x0078`,
+  `0x003D`, and `0x04a2` record families using a live state enum, then holds
+  HIGH for 300 ms before releasing. The `0x04a2` branch uses action index 9;
+  charge flap uses index 6 on that same ID. Direct 200/300 ms tests sent only
+  the `0x04a2` branch and produced no fresh reported unlock transition. A
+  completed command or successful D-Bus send is dispatch evidence, not sensor-confirmed
   actuation.
 - **Front fan:** the 0.76.20 and 0.76.22 actions completed live dispatch
   without a measured fan-level change; bounded captures saw no matching MICOM

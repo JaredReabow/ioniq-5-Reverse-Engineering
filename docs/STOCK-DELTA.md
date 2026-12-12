@@ -23,7 +23,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Battery | Vendor HomeScreen and battery behaviour. | Battery daemon plus a scoped repair of its page, tile, switch, icons and a combined HomeScreen menu after the firmware flash. | Listener, file markers, one relaunched HomeScreen process and read-only root verified; the owner completed both preboot and postboot visual passes. Heater behaviour remains separately unqualified. |
 | Tweaks | Vendor HomeScreen without SCOURGE Tweaks/Reboot pages. | Tweaks daemon, configuration and display payload. The daemon survived the later flash. A scoped repair restored the missing display files and relaunched HomeScreen; Tweaks layout is 1.3.0. | After controlled reboot, the owner opened the tile from the app grid with one safe tap, confirmed the lower layout and status were legible, and returned through Close/Home. |
 | Wi-Fi | Vendor Wi-Fi components. | An independent station, DHCP process and reconnect observer own the radio. The earlier SCOURGE Wi-Fi daemon remains installed but is disabled so only one supplicant owns the interface. Display 1.0.6 is a bounded adapter-only source over the station; it exposes status and safe reconnect without changing radio ownership. | Association, address, DNS and public reachability boot verified. Adapter health, live status and connected-state no-op reconnect passed. The owner completed preboot and postboot visual passes. |
-| Local recovery SSH | Stock system did not supply the project's recovery services. | Project-owned wired link and key-only root SSH, with an independent alternate listener and narrow firewall admission. | Both listeners are active and returned root after a distinct boot. |
+| Local recovery SSH | Stock system did not supply the project's recovery services. | Project-owned wired link and key-only root SSH, with a separate alternate listener and narrow firewall admission. The alternate boot unit depends on the primary auth service, its port-22 listener and the USB interface being ready during one short startup window; it is not independent reboot recovery. | Both listeners have authenticated as root after an earlier distinct boot and again on the current boot. Their shared boot prerequisites remain a recovery limit. |
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
 | Connected services | Vendor oFono and MOF components. | Earlier Wi-Fi uplink, eligibility and egress experiments have private receipts and rollback data. | Services were active; end-to-end Hyundai service access was not requalified. |
@@ -403,6 +403,19 @@ actions `live_available=false`, and a direct live fan request returned HTTP
 dispatch paths, with physical transitions unverified. Home, AU AppNavi,
 WiFi, Global SSH and wired SSH remained running after the agent restart;
 the read-only root and immutable r4 UI pointer were unchanged.
+
+A later reboot preflight authenticated the current wired ports 22 and 2222,
+confirmed Global SSH root execution, root read-only, and passed the 1.4.6
+current-state checker 16/16. An offline review found port 2222's boot unit
+requires the primary port and USB interface to be ready during its single
+20-second window; it has no automatic retry. The 0.76.23-r1 archive also
+contains an older service unit with a battery-daemon ordering cycle, but its
+service-only installer did not install that member. The live unit retains the
+corrected boot-order hash. The archive builder now refuses the stale member
+by default and requires an explicit flag for byte-identical historical
+reproduction. The installed archive and rollback receipt were not changed.
+The post-0.76.23 distinct reboot was held for attended recovery rather than
+counting two working listeners as independent recovery routes.
 
 The two stock telematics binaries needed for further cabin-door analysis
 were then copied read-only from `/app/bin` to private M1 recovery storage;

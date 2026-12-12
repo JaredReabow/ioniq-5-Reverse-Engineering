@@ -306,7 +306,8 @@ were removed. A source audit found three visible Connect actions with live
 dispatch paths and 30 still using simulation-only responses.
 
 An owner-authorized direct cabin-door Unlock/Lock test used the earlier
-factory-derived 11-byte `0x04a2` MICOM records. Both HIGH/LOW sends for each
+offline candidate 11-byte `0x04a2` MICOM records. No exact stock door
+producer has been reproduced for those bytes. Both HIGH/LOW sends for each
 direction returned success, but fresh, complete stock `doorLock` readings
 were `true` before Unlock, after Unlock, after Lock, and on an independent
 final check. Thus dispatch succeeded without a reported unlock transition;
@@ -316,8 +317,14 @@ log are preserved in the private recovery record.
 
 A separate charge-port audit corrected an earlier inference: the documented
 11-byte `SetCANMicomRecv` entry fixes the frame format but does not supply
-exact charge-port Open/Close payloads. The SCOURGE charge-port path uses raw
-CAN. No guessed charge-port frame was sent in this round.
+exact charge-port Open/Close payloads. A later extraction from the shipped
+SCOURGE binary, independently checked against the same SHA-256 on the live
+head unit, recovered the actual 11-byte Prime, Open and Close frames. Its
+charge-port sender uses system D-Bus `SetCANMicomRecv`; the raw `can0` socket
+seen elsewhere in the binary is a different path. The action byte is at
+array index 6; the candidate cabin-door pulse uses index 9. The live daemon
+reported unknown charge-port and cable state, so no charge-port frame was
+sent or claimed as a verified vehicle transition.
 
 A read-only check on the same boot confirmed the complete Wi-Fi lease
 and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`

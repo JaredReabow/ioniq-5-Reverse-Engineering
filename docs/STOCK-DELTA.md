@@ -649,3 +649,9 @@ Its fake-root tests passed. The current head unit was already connected, so
 this new command was **not** run there; the historical manual handover remains
 the live-qualified procedure. The station installer still does not start Wi-Fi
 implicitly.
+
+A read-only live introspection of the stock app manager's factory fan node
+found one integer factory-enable method and no declared fan-level output or
+property. The app-manager root listed six child nodes and no direct fan-level
+interface. No method was invoked beyond introspection, and Home, AppNavi and
+read-only root stayed unchanged. This does not qualify cabin blower control.

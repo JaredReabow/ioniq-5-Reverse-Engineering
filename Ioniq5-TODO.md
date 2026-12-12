@@ -103,8 +103,16 @@
 
 - [x] Install the verified 0.76.18 agent and bring its status relay online.
 - [x] Verify the local capabilities endpoint without sending a vehicle command.
-- [ ] Resolve the Connect QML black-screen trial, then qualify the tile and
-  page on the physical display with Home and AppNavi checks.
+- [x] Resolve the Connect QML black-screen trial with a corrected overlay and
+  normal Home capture.
+- [x] Install the static boot-restore service through PID 1's mount namespace,
+  promote immutable generation `20261212-r1`, roll back the mutable live
+  overlay and confirm a live service start with normal Home and surviving AU
+  AppNavi.
+- [ ] Qualify the Connect tile and page on the physical display with Home and
+  AppNavi checks.
 - [ ] Qualify live in-car controls with the owner present; add local command
   authentication after function is established.
 - [ ] Verify Connect and UI restoration after a controlled cold boot.
+- [ ] Open the Connect tile and page on the physical display and confirm the
+  controls after the boot-restore change.

@@ -17113,3 +17113,15 @@ The following entries describe a parallel research branch and its own version nu
 - Record the Qt 5.4 parser fix, corrected Home relaunch verification and
   packaged tile icon. The current runtime overlay renders Home after reload.
 - Retain physical Connect page, live control and reboot qualification as open.
+
+## Unreleased — Connect read-only UI boot restore — 2026-12-12
+
+- Add immutable generation `20261212-r1` and boot-restore helper 1.2.0, which
+  mounts the component then HomeScreen overlay trees before the vendor
+  launcher and restores stock on any refusal or failure.
+- Install the helper, oneshot service and soft launcher drop-in through PID 1's
+  mount namespace, roll back the mutable live overlay and leave root
+  read-only.
+- Live service start reported the restored result; a normal Home capture
+  rendered and AU AppNavi stayed running. Cold boot, physical Connect page and
+  live controls remain open.

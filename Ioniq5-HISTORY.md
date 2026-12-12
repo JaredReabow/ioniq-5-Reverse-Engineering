@@ -7381,3 +7381,21 @@ The following entries describe a parallel research branch and its own version nu
 - The idle dashboard capture does not prove the Connect tile or page can be
   opened. The overlay has not been restored after a reboot, and no live
   vehicle command was sent.
+
+## 2026-12-12 — static Connect UI boot restore installed
+
+- Promote the qualified live overlay into immutable generation `20261212-r1`
+  and install boot-restore helper 1.2.0 with its oneshot unit and launcher
+  drop-in as static files. The install ran inside PID 1's mount namespace so
+  the bounded root write and its read-only verification addressed the system
+  mount; root was restored read-only afterwards.
+- Roll back the mutable live overlay first so boot does not depend on the
+  `profiles/live/current` alias. Starting the boot service then mounted the
+  generation's component and HomeScreen trees in order and reported the
+  restored result.
+- A normal compositor capture after the service start shows the Home
+  dashboard, and the AU country-12 AppNavi process remained running. The
+  physical Connect tile and page were not opened.
+- This is a live install and service-start result on the current boot. Cold
+  boot restoration, physical Connect page acceptance and live in-car controls
+  remain unqualified, and no vehicle-control command was sent.

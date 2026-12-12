@@ -7511,3 +7511,24 @@ only its startup event. Home, AppNavi and read-only root remained intact.
 The source cleanup fix passed 16 fake-root tests. This does not establish a
 fan-level transition or hardware actuation. The local full suite reported
 52 pass, 3 informational and 9 failures outside this probe.
+
+## 2026-12-13 — Fan-frame method acceptance and stock door boundary
+
+The stock Home climate refresh signal was traced to a 500 ms timer with a
+one-shot request latch. Offline disassembly recovered two exact 11-byte
+front-blower `SetCANMicomRecv(ay)` command variants. A bounded live dry run
+sent nothing; one call of each value received a MICOM D-Bus method return.
+No independent blower-level signal was observed. Home, AppNavi, read-only
+root and both SSH ports passed postcheck, and the 16-point software acceptance
+check passed after the pair. Physical fan movement and direction remain
+unverified. Separately, the stock door route requires an upstream MQTT body
+whose `properties` schema is not retained and has no local D-Bus entry point.
+No new door command was sent. The private privacy gate now passes after four
+operator-specific paths were made portable; eight other full-suite failures
+remain.
+
+The running stock CANService was copied read-only and hash-matched for offline
+review. It exposed no climate D-Bus notification route. Home contains a
+`can0` listener, but the blower field remains unmapped. A live read-only check
+found `can0` DOWN/STOPPED; no interface configuration or additional vehicle
+command followed.

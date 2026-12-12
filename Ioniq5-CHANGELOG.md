@@ -3,6 +3,16 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.21 — Stock fan-frame qualification — 2026-12-13
+
+Record the stock Home climate timer/latch and exact MICOM blower command
+variants. A bounded dry run sent nothing; one call of each value received a
+method return, with no independent fan-level readback. All 16 live software
+checks passed afterward. Document the stock MQTT door schema boundary and
+the private privacy-gate correction. Offline CANService review ruled out its
+obvious climate notification route; live `can0` is DOWN. Physical fan and door
+actuation remain unverified.
+
 ## 5.67.20 — Bounded climate refresh result — 2026-12-13
 
 Record one status-only climate refresh signal with no observed CAN read

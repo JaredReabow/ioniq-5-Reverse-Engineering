@@ -699,3 +699,30 @@ source probe was revised to remove its temporary FIFO on every exit and
 passed 16 fake-root tests. The target script was removed; the private
 receipt was retained for recovery. The local repository's full suite had
 52 passes, 3 informational results and 9 failures outside this probe.
+
+Further offline work traced the refresh signal to a 500 ms Home timer and a
+one-shot latch. The signal restarts the timer but does not arm that latch;
+the timer can therefore return without requesting CAN data. The live latch
+value and Home's receipt of the signal were not observed. The exact stock
+front-blower command was recovered as two 11-byte variants of
+`com.lge.car.micom.can.SetCANMicomRecv(ay)`. A bounded tool defaulted to dry
+run, then sent one value-1 and one value-2 call. Both received D-Bus method
+returns and passed Home, AppNavi, root and SSH postchecks. Neither capture
+yielded an independent blower-level signal. These are method-level successes,
+not verified fan movement or a known direction. The 16-point live software
+acceptance check passed again after the pair.
+
+The separate stock door path was traced from the MQTT receive callback
+through its queue frame into a remote session and later BCM lock/unlock
+worker. The upstream `properties` object is copied from MQTT and no local
+door D-Bus method is exposed, so a direct stock Lock call remains unqualified.
+No new door command was sent in this review. A private privacy-gate correction
+replaced four operator-specific Mac path examples; that targeted gate now
+passes, while eight other full-suite failures remain.
+
+A hash-matched copy of the running stock CANService was also examined
+offline. It exposes no climate D-Bus interface or obvious fan notification
+emitter. Home has a `QCANControllerListener` path toward `can0`, but the fan
+field is not mapped. A read-only live check found `can0` DOWN/STOPPED, so a
+receive-only capture there would currently yield no independent level.
+No interface was configured. Physical fan verification remains open.

@@ -140,6 +140,14 @@
   unreachable from the recovered UI/API surface.
 - [ ] Recover a confirmed cabin blower level API and independent readback;
   the stock factory fan-enable node does not establish cabin control.
+- [x] Reconstruct the stock 11-byte fan command variants and qualify one
+  method-level value-1/value-2 pair with passing software postchecks.
+- [ ] Independently verify fan-level change and direction; both D-Bus method
+  returns lacked a documented climate readback.
+- [ ] Map the stock front blower CAN field and qualify a receive path; live
+  `can0` is DOWN and no independent level is available yet.
+- [ ] Obtain a genuine stock MQTT door request body before claiming the stock
+  remote lock path can be invoked locally; no door method is exported.
 - [ ] Find a live climate-status route that returns the decoded blower
   level; the one bounded status-refresh signal produced no observed CAN read.
 - [ ] Resolve nine failures from the 2026-12-13 full private local suite

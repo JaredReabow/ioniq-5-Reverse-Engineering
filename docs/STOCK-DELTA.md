@@ -111,3 +111,12 @@ The proven remote screenshot tool captures the current compositor frame but
 does not navigate to the Connect page. No remote input method has been
 qualified on the physical unit. The first Connect cold-boot test remains open
 until someone can observe the display and assist with recovery if required.
+
+A separate guarded Connect boot-generation disable helper 1.3.1 was added
+to the private recovery tooling. Its 58 fake-root tests passed. The script
+was staged on the unit's writable data partition and its read-only plan
+proved both current QML mounts belong to the recorded immutable generation.
+The plan wrote nothing. The disable action was not run, and the installed
+boot service, read-only root and running Home/AppNavi processes were left in
+place. This adds a qualified recovery preflight; it does not qualify a cold
+boot or the physical Connect page.

@@ -17146,3 +17146,9 @@ The following entries describe a parallel research branch and its own version nu
 - Add fresh bounded Wi-Fi internet/DNS and open Australian map-file evidence.
   Clarify that remote screenshot capture cannot navigate to Connect and its
   first cold-boot qualification needs an observer at the display.
+
+## Unreleased — guarded Connect recovery — 2026-12-12
+
+- Record the private 1.3.1 disable helper and its 58 fake-root tests. The
+  read-only plan passed on the live unit without changing mounts, Home or
+  AppNavi. The actual disable action and cold boot remain untested.

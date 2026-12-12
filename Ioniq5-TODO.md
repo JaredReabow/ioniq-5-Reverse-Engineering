@@ -113,6 +113,8 @@
   promote immutable generation `20261212-r1`, roll back the mutable live
   overlay and confirm a live service start with normal Home and surviving AU
   AppNavi.
+- [x] Stage the guarded boot-generation disable helper and pass its read-only
+  ownership plan; keep the disable action unused while Home is healthy.
 - [ ] Qualify the Connect tile and page on the physical display with Home and
   AppNavi checks.
 - [ ] Qualify live in-car controls with the owner present; add local command

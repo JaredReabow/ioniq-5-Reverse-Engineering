@@ -7433,3 +7433,14 @@ The following entries describe a parallel research branch and its own version nu
 - Audit the remaining physical Connect and cold-boot route. The established
   remote tool captures the current screen but cannot open an in-app page.
   Defer the first Connect reboot until an observer can support recovery.
+
+## 2026-12-12 — guarded Connect recovery staging
+
+- Add a separate 1.3.1 boot-generation disable helper in an isolated private
+  branch. Its 58 fake-root tests cover mount ownership refusal, reverse
+  unmount order, read-only root precondition, append-only receipts and path
+  safety. The installed boot unit is unchanged.
+- Stage only the script on writable head-unit data. The target hash and
+  syntax match, and `--plan` proves both live mounts belong to the recorded
+  generation with `writes=none`. The sentinel stays absent and Home/AppNavi
+  stay running. No disable, reboot or vehicle command occurred.

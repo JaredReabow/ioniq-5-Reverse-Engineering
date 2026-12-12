@@ -326,6 +326,13 @@ array index 6; the candidate cabin-door pulse uses index 9. The live daemon
 reported unknown charge-port and cable state, so no charge-port frame was
 sent or claimed as a verified vehicle transition.
 
+The two stock telematics binaries needed for further cabin-door analysis
+were then copied read-only from `/app/bin` to private M1 recovery storage;
+their extracted hashes matched the head unit. Global SSH Connect briefly
+returned relay HTTP 521 for the initial file listing, while the existing
+wired SSH route worked. Global SSH Connect later reported online and again
+completed a root command. Neither route was reconfigured.
+
 A read-only check on the same boot confirmed the complete Wi-Fi lease
 and route contract: `Juicy Interwebs`, WPA completed, a bound IPv4 `/24`
 lease, completed key negotiation, the leased gateway as default route, and

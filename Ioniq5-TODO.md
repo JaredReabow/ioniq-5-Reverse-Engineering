@@ -148,6 +148,10 @@
   `can0` is DOWN and no independent level is available yet.
 - [ ] Obtain a genuine stock MQTT door request body before claiming the stock
   remote lock path can be invoked locally; no door method is exported.
+- [x] Reconcile the reconstructed selector-`0x22` Unlock pair with the
+  retained 300 ms direct test; it already produced no reported transition.
+- [ ] Find a genuine stock-session door request and fresh transition evidence
+  before another direct door experiment. Do not repeat the identical pair.
 - [ ] Find a live climate-status route that returns the decoded blower
   level; the one bounded status-refresh signal produced no observed CAN read.
 - [ ] Resolve nine failures from the 2026-12-13 full private local suite

@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.22 — Replay test recovery and stock door reconciliation — 2026-12-13
+
+Record the closed `signalClimate` readback lead, the exact stock door
+HIGH/release reconstruction and its match to an earlier negative direct
+Unlock test. Record three private Mac-side Wi-Fi replay test repairs; no
+head-unit service or route was changed.
+
 ## 5.67.21 — Stock fan-frame qualification — 2026-12-13
 
 Record the stock Home climate timer/latch and exact MICOM blower command

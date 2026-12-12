@@ -732,3 +732,23 @@ A one-frame compositor capture after the fan-frame pair showed a normal
 private screenshot is retained on the M1 and the temporary head-unit copy
 was removed. This verifies display survival only; the frame contains no fan
 level or Connect page.
+
+The retained `signalClimate` lead was checked against the bounded stock
+program set and memory-stick files. Home subscribes to that session-bus
+member, but no retained emitter or payload schema was found. It cannot yet
+serve as independent fan-level readback.
+
+Stock Lock and Unlock HIGH/release records and their 300 ms hold were
+reconstructed offline. For the previously observed selector `0x22`, the
+recovered Unlock pair exactly matches a retained 300 ms direct test that
+left fresh stock door status locked. Repeating that direct pair would not
+test a new input. A genuine upstream stock remote request, including its
+unrecovered MQTT `properties` body, remains the evidence-changing route.
+No new door command was sent during this review.
+
+Three private Mac-side Wi-Fi replay gates were repaired without touching
+the head unit: two harness deadlines were raised after their direct test
+suites passed, and the DHCP installer suite's Python syntax and three
+missing hash-pinned historical fixtures were restored from backups. Their
+registered suites then passed. The full repository suite has not been rerun
+since these focused repairs.

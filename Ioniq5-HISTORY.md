@@ -7536,3 +7536,13 @@ command followed.
 A post-pair 1920×720 compositor capture showed the normal idle Home dashboard.
 The private image was hash-matched on the M1 and the temporary target copy
 removed. It is display survival evidence, not fan-level or Connect-page proof.
+
+## 2026-12-13 — Stock door repeat ruled out and replay tests restored
+
+The recovered stock Lock and Unlock HIGH/release pairs use a 300 ms hold for
+the observed selector family. The retained direct Unlock test already sent
+that exact pair and fresh door status remained locked. No repeated door
+command was sent. An offline search found no retained `signalClimate` emitter
+or payload schema for fan-level readback. Three private Mac-side Wi-Fi replay
+test gates were corrected using direct passing suites and hash-matched
+historical fixtures; the head unit was not changed.

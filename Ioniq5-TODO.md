@@ -133,5 +133,14 @@
   binding and bounded target behavior are proven; production capture is
   currently disabled. Obtain one genuine official request and verify fresh
   before/after stock lock status before claiming actuation.
+- [x] Decode the stock climate widget's front blower display readback from
+  record byte 2 (levels 0–8) using verified live binaries.
+- [ ] Find a callable fan-step route and verify it against independent
+  before/after climate status; the internal Home sender is currently
+  unreachable from the recovered UI/API surface.
 - [ ] Recover a confirmed cabin blower level API and independent readback;
   the stock factory fan-enable node does not establish cabin control.
+- [ ] Find a live climate-status route that returns the decoded blower
+  level; the one bounded status-refresh signal produced no observed CAN read.
+- [ ] Resolve nine failures from the 2026-12-13 full private local suite
+  before treating it as a release gate.

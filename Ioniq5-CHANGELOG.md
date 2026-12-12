@@ -3,6 +3,23 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.20 — Bounded climate refresh result — 2026-12-13
+
+Record one status-only climate refresh signal with no observed CAN read
+request in four seconds. Home, AppNavi and read-only root passed postcheck.
+The private probe passed 16 fake-root tests and now removes its temporary
+FIFO on every exit. The full local suite reported 52 pass, 3 informational
+and 9 failures outside the probe. Cabin fan and door hardware actuation remain
+unverified.
+
+## 5.67.19 — Stock climate readback mapping — 2026-12-13
+
+Record the read-only recovery of the live climate widget and Home binaries.
+The widget's byte-2 front blower level drives the 0–8 display; Home contains
+an internal fan-step sender with no recovered caller or external entry point.
+The private Home boot-restore suite also passed after its harness deadline
+was corrected to fit its 58 passing tests. No vehicle control was sent.
+
 ## 5.67.18 — Connect control evidence boundary — 2026-12-13
 
 Document the same-boot Wi-Fi, SCOURGE, Global SSH and Connect agent checks,

@@ -673,3 +673,29 @@ acceptance check passed all 16 software checks covering SCOURGE, Wi-Fi,
 Home, country-12 AppNavi, both SSH listeners, Global SSH and the pinned
 Connect agent/UI. This confirms the installed software state on that boot;
 physical door and cabin fan actuation remains unverified.
+
+Further offline MOFManager review places the remote-control queue write
+inside its MQTT receive callback. Read-only live thread metadata showed
+several indistinguishable network workers, so a single sender thread cannot
+be selected from the retained evidence. Passive stock attachment stays
+disabled until the sending thread and the target tracer are qualified; no
+vehicle command was sent in this review.
+
+The hash-matched stock ClimateWidget plugin and Home executable were copied
+read-only for offline analysis. The plugin decodes climate record byte 2 as
+front blower level 0–8 and binds it to the stock wind-step display. The
+plugin emits only a status-refresh request. Home contains an internal
+`setCanFrontBlowerUpDown(int)` sender with type `0x34`, ID `0x10`, and
+direction values 1 or 2, but this build has no recovered caller or exposed
+entry point for it. This establishes an independent display readback and a
+candidate internal payload, not a usable or physically verified fan control.
+
+A single bounded four-second status-refresh probe sent `AskClimateAWStatus`
+successfully but observed no `com.lge.car.micom.can` read request. Its filtered
+log contained only the monitor startup event; Home, AppNavi and read-only
+root passed the postcheck. This does not establish whether Home received the
+signal. It gives no fan actuation or level transition evidence. The private
+source probe was revised to remove its temporary FIFO on every exit and
+passed 16 fake-root tests. The target script was removed; the private
+receipt was retained for recovery. The local repository's full suite had
+52 passes, 3 informational results and 9 failures outside this probe.

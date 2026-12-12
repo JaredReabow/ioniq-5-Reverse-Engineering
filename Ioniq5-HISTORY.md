@@ -7491,3 +7491,23 @@ synthetic POSIX queue returned `EACCES`, even as UID 0. The stock door queue's
 descriptor was located read-only through `/proc`. No stock process was
 attached, no vehicle command was sent, and no physical actuation was
 claimed. Post-probe Home, AppNavi and the read-only root mount were intact.
+
+## 2026-12-13 — Climate display readback recovered
+
+The live hash-matched ClimateWidget plugin and AppHomeScreen executable were
+copied read-only over the pinned wired SSH route and analyzed offline. The
+plugin maps climate record byte 2 to the front blower level and 0–8 wind-step
+graphic. Home contains an internal type `0x34`, ID `0x10` blower-step sender
+for direction 1 or 2, but no caller or exported entry point was found in
+this build. No actuator command was issued and physical fan response remains
+unverified. The private boot-restore test suite passed after a Mac-side
+harness deadline correction; no head-unit boot logic changed.
+
+## 2026-12-13 — Negative climate status refresh observation
+
+The private status-only probe emitted one `AskClimateAWStatus` signal and
+observed no CAN read request in its four-second window. The monitor captured
+only its startup event. Home, AppNavi and read-only root remained intact.
+The source cleanup fix passed 16 fake-root tests. This does not establish a
+fan-level transition or hardware actuation. The local full suite reported
+52 pass, 3 informational and 9 failures outside this probe.

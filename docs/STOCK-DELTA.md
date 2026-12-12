@@ -167,3 +167,21 @@ Its real stock archive produced a completed marker sequence but only a
 partial status: the capped builder record omitted an ignition field. The
 tool returns a distinct nonzero code and `complete:false`, so that result
 cannot qualify a live vehicle action. The archive itself remains private.
+
+On a later physical check, the owner opened Connect, Wi-Fi and Battery after
+cycling car power. Before that cycle the tiles animated without opening;
+Tweaks did open. Wi-Fi opens but has no tap beep. Connect rendered with agent
+and relay online. Map and Home both appeared normally, and a compositor
+capture showed the standard Home dashboard. The head-unit boot identity did
+not change, so this is physical current-boot evidence, not a cold-boot test.
+
+Four owner-initiated door-control attempts were recorded as failed with
+`DOOR_PRECONDITION_UNAVAILABLE`. The owner saw no lock change from Connect
+and manually operated the doors separately. The current live adapter requires
+complete recent stock door and ignition status before it sends a command;
+that requirement prevented a functional vehicle-control test. The owner has
+subsequently requested on-demand controls without those gates. No revised
+adapter or live vehicle transition was qualified in this check. The combined
+device acceptance script still passed all 15 checks afterward, with root
+read-only and both SSH listeners reachable. Screen images and the command
+journal are retained in private recovery storage.

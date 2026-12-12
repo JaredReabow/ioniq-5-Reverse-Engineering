@@ -218,3 +218,10 @@ including read-only root, Wi-Fi, SCOURGE, country-12 AppNavi, both SSH
 listeners, Global SSH, Connect 0.76.20 agent and the r3 UI mounts. The owner
 was away, so the Connect page's physical buttons and cabin fan response
 remain unobserved. A distinct-boot restoration check remains open.
+
+A later temporary, single-file QML trial attempted to open Connect remotely
+while the owner was away. Two compositor captures remained on the normal
+Home dashboard. The trial mount was removed and Home was reloaded to the
+same r3 file; a fresh screenshot showed Home and the combined 15-check
+acceptance passed again. This trial did not verify the Connect page or
+physical button behavior.

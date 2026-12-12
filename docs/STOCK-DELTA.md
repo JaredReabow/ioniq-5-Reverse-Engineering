@@ -588,3 +588,11 @@ none was brought up. This result cannot establish whether the frame is
 forwarded, nor whether any fan command works. AppNavi and Home remained
 running and root remained read only. The driver link-up behavior needs review
 before another passive capture.
+
+An offline review recovered the matching stock kernel and found that the
+synthetic CAN interface's open/stop callbacks use generic local CAN state;
+the SocketCAN transmit callback is a no-op. A single `can0` link-up attempt
+without configured bitrate returned `Invalid argument` and left it DOWN.
+No bitrate was set and no second capture or vehicle command ran. Home,
+AppNavi, Connect and read-only root remained healthy. The blower readback
+candidate therefore remains unqualified.

@@ -95,7 +95,10 @@ AppNavi process were checked on that boot; restoration after a cold boot is
 still unqualified. Boot-generation mounts require a generation-specific
 identity check before cleanup, followed by reverse unmount of only the mounts
 created for that boot generation. The older mutable-overlay rollback cannot
-remove these mounts. UI qualification remains separate from the agent and
-state checks: the private UI-check extension is still in development and has
-no passing result. Physical Connect page/controls and live actuation remain
-unqualified.
+remove these mounts. The private read-only state checker 1.2.1 now verifies
+the current-boot generation receipt, PID 1 mount ownership, pinned launcher
+and loopback-only controls listener. Its 49 fixture tests passed, and the
+exact revision passed all 15 checks on the observed head-unit boot in 2.6
+seconds without changing the unit. This is a service and filesystem check;
+physical Connect page/controls, live actuation and distinct-boot restoration
+remain unqualified.

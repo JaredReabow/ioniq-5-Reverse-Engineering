@@ -7413,3 +7413,14 @@ The following entries describe a parallel research branch and its own version nu
 - Cold-boot restoration, the physical Connect page/controls and live
   actuation remain unqualified. This documentation update did not contact the
   head unit or send a vehicle command.
+
+## 2026-12-12 — Connect UI read-only acceptance gate
+
+- Extend the private checker to 1.2.1 to reject a stock-UI fallback while the
+  agent remains online. It verifies the pinned boot generation, this boot's
+  restore receipt, PID 1 QML mount ownership, Home/launcher identity, exact
+  Connect wrapper and loopback-only controls listener.
+- The 49 fixture tests passed. The exact streamed revision passed all 15
+  checks on the observed head-unit boot in 2.6 seconds without writes,
+  restarts or vehicle commands. A distinct boot and physical page/control
+  interaction remain unqualified.

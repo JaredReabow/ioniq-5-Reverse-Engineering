@@ -17135,3 +17135,10 @@ The following entries describe a parallel research branch and its own version nu
 - Live service start reported the restored result; a normal Home capture
   rendered and AU AppNavi stayed running. Cold boot, physical Connect page and
   live controls remain open.
+
+## Unreleased — Connect UI acceptance evidence — 2026-12-12
+
+- Record the private 1.2.1 read-only checker passing all 15 live checks after
+  49 fixture tests. The added checks prove the installed generation and
+  current-boot mounts, receipt, launcher and loopback listener; physical UI,
+  live controls and distinct cold boot remain open.

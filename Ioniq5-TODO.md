@@ -16,6 +16,10 @@
 - Done: run a bounded read-only current-state checker live after seven fixture
   tests; it confirms SCOURGE, Wi-Fi, navigation and SSH service state without
   changing the historical USB/MOF gate.
+- Done: extend that checker to 1.2.1 for the Connect boot generation, receipt,
+  PID 1 mounts, launchers and loopback listener; 49 fixture tests and all 15
+  checks on the observed head-unit boot passed. Physical and cold-boot checks
+  remain below.
 - To do: retain a separate physical display and authenticated SSH check after
   any future boot or installation; process and listener checks cannot prove
   those outcomes.

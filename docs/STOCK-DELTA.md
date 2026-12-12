@@ -27,7 +27,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
 | Connected services | Vendor oFono and MOF components. | Earlier Wi-Fi uplink, eligibility and egress experiments have private receipts and rollback data. | Services were active; end-to-end Hyundai service access was not requalified. |
-| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.23-r1 is installed with a loopback-only controls listener and an M1 relay. The immutable `20261213-r4` Connect page, tile and icon are mounted through the reversible Home QML overlay. A boot-restore service and version-pinned agent launcher use writable project data while root remains read-only. | The current 0.76.23 page and restored Home were captured from the physical compositor after a reversible visual trial; AppNavi kept its PID and the current-state checker passed 16/16. Door Lock and charge-port actions have installed dispatch paths, but no physical transition is confirmed. Cabin-fan live dispatch is disabled. Distinct-boot restoration after this latest agent version is unverified. |
+| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.23-r1 is installed with a loopback-only controls listener and an M1 relay. The immutable `20261213-r5` Connect page 0.76.25, tile and icon are mounted through the reversible Home QML overlay. A boot-restore service and version-pinned agent launcher use writable project data while root remains read-only. The prior r4 generation is retained for rollback. | The corrected r5 page and restored Home were captured from the physical compositor after a reversible visual trial; AppNavi kept its PID, root remained read-only, and both wired SSH routes still authenticated. The earlier 16/16 checker result applies to r4, not r5. Door Lock and charge-port actions have installed dispatch paths, but no physical transition is confirmed. Cabin-fan live dispatch is disabled. Distinct-boot restoration after r5 is unverified. |
 
 The root and both navigation slots were read-only at the end of the observed
 boot. The root remains read-only (RO). Project services retain their state on
@@ -506,3 +506,19 @@ baseline. The current r4 page still has a misleading banner that mentions
 live fan controls; source version 0.76.25 derives the banner from actual
 capability flags, but that source change is not installed. A new immutable
 generation is required; r4 remains pinned and untouched.
+
+The corrected Connect page was subsequently installed as immutable generation
+`20261213-r5`, derived from r4 with only `HomeScreen/ConnectPage.qml` changed.
+The boot helper was repinned to the new page and HomeScreen tree. A new
+restoration receipt was produced on the current boot, and HomeScreen was
+reloaded. Two normal Home dashboard captures and an opened Connect-page
+capture were inspected at 1920×720. The Connect banner now lists Lock doors,
+Open charge port and Close charge port as installed live dispatch paths and
+does not claim live fan control. The page reports agent 0.76.23 running and
+relay online. The temporary page-opening QML bind was removed, Home was
+reloaded again, AppNavi kept the same country-12 PID, root was read-only,
+Wi-Fi remained associated, and both wired SSH ports and Global SSH returned
+UID 0. The r4 generation and recovery bundle remain available. This is a
+same-boot visual and service verification; cold-boot restoration, physical
+button presses after this page update and vehicle hardware actuation remain
+open.

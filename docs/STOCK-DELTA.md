@@ -27,7 +27,7 @@ the EU 260128 build; unchanged text does not prove unchanged binaries.
 | Remote command relay | No project Global SSH service in the stock baseline. | An enrolled Node client with a service-local working-directory correction. A private static recovery copy preserves its installed files and service metadata. | Global SSH is active; remote command execution returned root after the same boot and after the display repairs. Enrolled identity state is separate from the static copy. |
 | AU Settings/Home region | EU presentation remains the known baseline. | A separate AU region-presentation package has been recovered but was not qualified as installed by the navigation result. | Open; do not infer AU Settings/Home from AU maps. |
 | Connected services | Vendor oFono and MOF components. | Earlier Wi-Fi uplink, eligibility and egress experiments have private receipts and rollback data. | Services were active; end-to-end Hyundai service access was not requalified. |
-| Connect UI agent | No equivalent project agent in stock. | A prior project agent and data remain installed. | Its service was inactive on the observed boot; no live UI claim. |
+| Connect UI agent | No equivalent project agent in stock. | Project agent 0.76.18 is installed under a launcher with local live control disabled. | The process is running, but its external relay is unavailable; no physical UI or end-to-end claim. |
 
 The root and both navigation slots were read-only at the end of the observed
 boot. The root remains read-only (RO). Project services retain their state on

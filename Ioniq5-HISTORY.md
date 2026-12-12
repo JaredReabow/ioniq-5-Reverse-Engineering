@@ -7324,3 +7324,15 @@ The following entries describe a parallel research branch and its own version nu
   Home and advanced grid are clear; some Battery, Wi-Fi and Tweaks text clips
   and a Wi-Fi icon glyph is missing. AppNavi and Reboot page screenshots are
   absent. No live display change occurred.
+
+## 2026-12-12 — guarded Connect agent installation
+
+- Verify and stage Connect 0.76.18 on the physical unit. An initial installer
+  preflight hit a target BusyBox parser crash before mutation; checks showed
+  the old pointer, launcher and service unchanged. A revised, source-tested
+  installer completed with an exact rollback receipt.
+- Start the agent under a pinned launcher that omits the local live-control
+  listener. The process remained active with low sampled resource use. Home,
+  Australian navigation, root read-only and both wired SSH ports persisted.
+- The agent reported an unreachable external relay. No vehicle actuation or
+  physical Connect UI qualification occurred. Keep end-to-end acceptance open.

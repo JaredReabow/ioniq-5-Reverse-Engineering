@@ -116,11 +116,10 @@ adequate peak-space headroom remains open.
 
 ## Remaining blockers
 
-- A separately requested BlueLink clone has no verified source artifact or
-  deployment target in the currently accessible workspace. The older installed
-  Connect status/simulation agent is not treated as that clone. No clone
-  installation or live service change has been made. The private handoff record
-  specifies the source, version and target details needed to resume.
+- Connect agent 0.76.18 is installed and live-loaded on the physical head unit
+  under a launcher that disables its local live-control listener. Its external
+  relay is unavailable, so end-to-end BlueLink clone behavior remains open.
+  The private handoff record holds exact artifact, rollback and target receipts.
 - No fresh-stock-to-current end-to-end replay.
 - A verified non-secret primary SSH input package and inspection-only target
   audit exist, but no qualified installer or rollback exists for a unit without

@@ -3,6 +3,14 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.67.15 — guarded Connect agent qualification
+
+Record the physical installation of Connect agent 0.76.18 under a launcher
+that disables its local live-control listener. The agent runs with low sampled
+resource use and leaves Home, Australian navigation, read-only root and both
+wired SSH listeners intact. Its external relay is unavailable, so end-to-end
+Connect behavior and physical UI remain unqualified.
+
 ## 5.67.14 — display screenshot coverage correction
 
 Record the exact visual coverage of seven saved postboot views, visible

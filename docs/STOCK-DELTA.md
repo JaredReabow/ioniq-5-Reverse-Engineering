@@ -477,6 +477,8 @@ so the service's monotonic timestamps were used for boot attribution.
 The future SCOURGE staging script now enforces the documented 15-minute
 receipt age at its entry point and refuses a 901-second-old receipt before
 writes; 33 focused tests pass. This source-only update did not change the
-working head unit. The Connect clone still has three live actions: Lock and
-relative fan up/down. Other actions remain simulation-only, and physical
-touch and fan response remain unverified.
+working head unit. The installed Connect 0.76.23-r1 capability response marks
+relative fan up/down unavailable for live dispatch. Door Lock and charge-port
+actions have installed dispatch paths, but physical transitions remain
+unverified; other controls remain simulation-only. A prior version's
+three-action catalogue is retained only as history, not current capability.

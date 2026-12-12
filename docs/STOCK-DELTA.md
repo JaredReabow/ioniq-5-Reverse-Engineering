@@ -271,3 +271,8 @@ Connect. A fresh compositor screenshot showed the normal Home dashboard.
 The private receipt records exact commands, hashes, backup paths and captures.
 Touch input for the Connect controls and physical fan response still need
 an in-vehicle observation; no Unlock request was sent during the repair.
+The two focused boot-order modules ran 22 tests (21 passed, one skipped
+because its source archive was not mounted). In the broader repository
+harness, the new Connect checks passed; nine older checks failed or timed out.
+The Connect UI boot-restoration module passed all 58 tests when run alone;
+its 60.163-second duration exceeded the broader harness's 60-second limit.

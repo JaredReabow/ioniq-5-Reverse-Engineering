@@ -579,3 +579,12 @@ fresh report stating `lock_state:"locked"`. This qualifies status publication
 through the agent and relay, while a before/after physical lock transition
 remains untested. The head unit's own runtime-status file contains agent and
 relay health only; it does not carry the lock field.
+
+A passive, receive-only SocketCAN probe for candidate blower frame `0x56A`
+was built with a 20-second cap and a private, bounded output file. Its first
+head-unit run received `network is down` from each of the three synthetic
+CAN interfaces and produced zero frames. The interfaces were observed down;
+none was brought up. This result cannot establish whether the frame is
+forwarded, nor whether any fan command works. AppNavi and Home remained
+running and root remained read only. The driver link-up behavior needs review
+before another passive capture.

@@ -304,5 +304,7 @@
 - [x] Record a fresh read-only service, WiFi, SSH and storage baseline.
 - [ ] Qualify the latest Connect generation and WiFi watchdog after a later
   boot, including visible Home, Map and Connect checks.
-- [ ] Treat source-only Connect 0.76.32 as uninstalled until a pinned package,
-  storage plan and rollback transaction pass.
+- [x] Install Connect 0.76.32 only after its pinned package, storage plan and
+  rollback transaction pass; retain the previous release and receipt.
+- [ ] Qualify the new relay climate path with a separate observed command.
+- [ ] Qualify automatic Global SSH owner-marker recovery on a later reboot.

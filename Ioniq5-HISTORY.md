@@ -7834,3 +7834,12 @@ The private repository holds the exact frame hashes and bounded traces.
   two independent wired SSH listeners, Home, Australian AppNavi and installed
   Connect 0.76.29 without changing the unit. Record the results and the
   nearly full writable partition in `docs/HEADUNIT-STACK-LIVE-CHECK-20261214.md`.
+
+## 2026-12-14 - Connect 0.76.32 installed and rebooted
+
+- Install the version-pinned Connect package through a guarded transaction
+  after copying old staging files to a verified Mac backup. Preserve the
+  earlier release and wired access. On a new boot, WiFi, SCOURGE, Connect,
+  Australian AppNavi and Home returned. Global SSH required a guarded manual
+  stale-owner-marker recovery; automatic recovery is still open. Record the
+  exact evidence boundary in `docs/CONNECT-07632-LIVE-RECEIPT-20261214.md`.

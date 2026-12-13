@@ -1,0 +1,82 @@
+# Stock Gen5W BlueLink pathway: evidence inventory
+
+This report covers the EU 260128 Gen5W userspace observed on a rooted IONIQ 5
+head unit. Australian navigation map data is a separate overlay. The stock
+Hyundai service path and the owner's `gen5w-connect` clone are separate
+implementations. This pass read retained binaries and one bounded live
+process/queue snapshot. It made no vehicle or network change.
+
+## Pathway
+
+```mermaid
+flowchart LR
+  Cloud[Hyundai app and backend] --> MOF[MOFManager]
+  OFONO[oFono network context] --> MOF
+  MOF -->|remote-control queue| TMS[TmsRemoteApp]
+  TMS --> MICOM[MICOM D-Bus and UART bridge]
+  MICOM --> ECU[vehicle CAN / ECUs]
+  MOF --> FG[TmsFgApp: GIS, weather, notices]
+  MOF --> VCRM[TmsVcrmApp]
+  MOF --> DM[AppDMClient: OTA]
+```
+
+The backend-to-MOF arrow is the intended stock architecture, **not** a
+completed OEM cloud session observed on this unit. The live EU service names
+for voice and GIS return `NXDOMAIN` while ordinary WiFi DNS and Internet
+access work. The wired `10.42.0.0/24` link is a protected recovery route,
+not an Internet path. An installed encrypted EU MOF configuration exists; no
+initialized Australian configuration was found as a loose installed file.
+
+Live descriptors show MOF holding the GIS, remote-control, weather, OTA,
+provisioning, alert, notice and other named queues. `TmsRemoteApp` holds the
+remote-control queue. `TmsFgApp` holds GIS and weather queues;
+`TmsVcrmApp` holds VCRM; `AppDMClient` holds OTA. `AppSDS` and `AppNavi` held
+no MOF queue descriptor in that snapshot, which does not rule out other IPC.
+
+## Feature map
+
+| Feature family | Evidence on this firmware | Limit |
+| --- | --- | --- |
+| Provisioning, authentication, profiles and subscription | MOF configuration, CryptoService and profile/provision URI strings | No authenticated OEM session established |
+| Vehicle status, location and reports | Status builder and remote-status/location URI strings; CAN-derived door status observed locally | Phone/cloud delivery unverified |
+| Remote doors | Stock MOF-to-TMS queue envelope and MICOM dispatch traced; owner observed local queue Unlock and Connect Lock | Neither action came from an official cloud request; interior Unlock regression followed the test |
+| Remote climate start/stop | Stock URI, client IDs and JSON body fields reconstructed statically | No genuine request or off-vehicle physical result |
+| Charging and reservations | EV charge, reservation, target and inquiry URI strings | OEM remote actuation unverified |
+| Windows, lights, horn and alerts | URI strings and named queues | No genuine request or physical result |
+| Diagnostics, emergency and vehicle recovery | URI strings and service names | Handler reachability and authorization unverified |
+| POI, search and destination push | GIS/POI URI strings and TmsFg GIS queue | No completed online result |
+| Traffic and weather | Weather request failed at backend DNS; live GIS host selection and queue ownership, traffic URI strings, separate MICOM TMC interface | No traffic URI handler or GIS-to-AppNavi delivery proven; traffic transport and display result unresolved |
+| Online voice | EU voice endpoint configured; AppSDS uses local speech resources | No WSH call site or cloud voice request proven; endpoint currently fails DNS |
+| OTA/FOTA | MOF OTA queue, AppDMClient and NaviUpdateApp ownership | No successful OEM update inferred |
+
+The [101-row URI inventory](../evidence/stock-bluelink-uri-inventory-20261214.tsv)
+was extracted from hash-verified retained binaries: `MOFManager`
+SHA-256 `84e3fd380feda27a6bd9971b2e24589900d1bef9d7729ce591181373b9323872`
+and `TmsRemoteApp` SHA-256
+`180c434e881fa2ff0170cd31699156fab90fb29c192697f189b90800a0206992`.
+Ninety-two URI strings occur in both; nine additional strings occur only in
+TMS. The 101 rows comprise `/g2` 60, `/rc` 22, `/evc` 13,
+`/vehicle` four and `/ev` two. A string is evidence of vocabulary, not a callable or working feature.
+No credential, VIN or private key is included in the inventory.
+
+The owner's Connect clone provides separate local controls and a private
+relay. Its local door, climate and charge-flap results do not establish stock
+BlueLink cloud reachability. The clone's published 0.76.32 source adds a
+bounded signed-relay path for relative climate commands, but the installed
+head-unit agent remains 0.76.29.
+
+## Missing proof
+
+The largest gaps are a genuine authorized OEM request at MOF ingress, a
+matched response, an initialized regional service configuration, and a
+working DNS/TCP/TLS route to the exact backend. An attended voice request and
+Traffic refresh with passive MOF, AppSDS, TmsFg, AppNavi and MICOM observation
+would settle their actual consumers. A genuine off-vehicle climate request is
+needed before claiming parked remote start. No static URI list or synthetic
+local queue command substitutes for those results.
+
+Hyundai [advertises](https://www.hyundai.com/eu/en/driving-hyundai/owning-a-hyundai/bluelink-connectivity.html)
+remote controls, vehicle status, live traffic, parking, online voice and OTA
+across its European BlueLink family. Availability varies with model, market
+and subscription; that product list does not certify this firmware's active
+features.

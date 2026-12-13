@@ -275,3 +275,13 @@ successfully, the Juicy Interwebs DHCP lease remained present, and root was
 returned read-only. A naturally occurring lease stall and cold-boot recovery
 are not yet qualified. Exact transfer hashes, command and rollback are kept
 in the private `docs/firmware/WIFI_LEASE_RECOVERY_AUDIT_20261213.md`.
+
+### Off-vehicle probe prepared
+
+The existing one-shot, read-only availability probe was rebuilt, tested and
+staged on the head unit. Its vehicle-on baseline found WiFi associated,
+Connect 0.76.29 with relay online, stock TmsRemoteApp and MOFManager present,
+and root read-only. The fresh stock status still reported ACC and engine on.
+No vehicle-off state, WAN wake, remote climate actuation or physical response
+was established. The exact binary hash and transfer receipt are retained in
+the private off-vehicle probe record.

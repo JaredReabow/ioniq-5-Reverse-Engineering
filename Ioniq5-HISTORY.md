@@ -7820,3 +7820,10 @@ The private repository holds the exact frame hashes and bounded traces.
   retained stock On/Off bracket. The byte stayed `01` and the full frame was
   unchanged across the Off press, so do not use this label as confirmed
   steering heat feedback on this vehicle.
+
+## 2026-12-13 - Off-vehicle climate probe baseline
+
+- Rebuild and test the read-only availability probe and take a vehicle-on
+  baseline on the head unit. WiFi, Connect relay and stock TMS/MOF services
+  were present; ACC and engine remained on. The off-state and physical
+  remote-climate result remain unqualified.

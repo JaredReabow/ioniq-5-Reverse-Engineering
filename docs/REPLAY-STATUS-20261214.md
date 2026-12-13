@@ -58,6 +58,13 @@ live capacity receipts, durable crash recovery and a target-side installer
 are still required before any Global SSH restore can be attempted on this
 unit. The existing enrolled service remains the recovery route.
 
+A later read-only check measured roughly 65 MB free on root and 23 MB on
+writable state. The target shell did not expose `python3` or `node` through
+its default PATH, so the current Python-backed planning entry point is not
+directly runnable there. No restore or remount was attempted. The published
+target shell supports read-only status and refuses install/rollback until
+the target parser, capacity checks and crash recovery are qualified.
+
 There is no full partition image of the unit. The retained backups are
 file-level and cannot reconstruct eMMC boot areas, partition metadata or
 RPMB. A byte-identical whole-device restoration is therefore not yet

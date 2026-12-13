@@ -7785,3 +7785,10 @@ The private repository holds the exact frame hashes and bounded traces.
   0.76.30 builder; leave the verified head-unit installation at 0.76.29.
 - Record that the vehicle remains on and no genuine factory climate-start
   transaction or vehicle-off response has been observed.
+
+## 2026-12-13 — post-install state and WiFi recovery audit
+
+- Record 16/16 read-only current-state checks passing on Connect 0.76.29,
+  including current SCOURGE 6/6, Home/AppNavi, WiFi, SSH and Connect pins.
+- Record the associated-without-lease WiFi failure and the single
+  reassociation that restored the existing DHCP client's WAN route.

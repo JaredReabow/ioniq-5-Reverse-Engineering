@@ -17343,3 +17343,8 @@ The following entries describe a parallel research branch and its own version nu
 - Document stock `/evc/startFATC` request framing and separate seat command
   JSON nesting. Distinguish the corrected Connect source from the installed
   0.76.29 agent and the still-unverified off-car WAN behavior.
+
+## 2026-12-13 — current-state acceptance and WiFi audit
+
+- Document 16/16 live read-only checks and a normal stock Climate compositor
+  frame after Connect 0.76.29, plus the observed WiFi lease recovery boundary.

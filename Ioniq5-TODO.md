@@ -283,3 +283,10 @@
   structure; publish the corrected, unsent Connect 0.76.30 source builder.
 - [ ] Capture a genuine factory request and vehicle-off behavior before
   installing or claiming working off-car WAN climate control.
+
+## WiFi reliability and post-install acceptance — 2026-12-13
+
+- [x] Run the updated Connect 0.76.29 current-state checker on the head unit;
+  all 16 read-only checks passed.
+- [ ] Qualify a bounded WiFi no-lease recovery watchdog before installing it;
+  the hotspot-side cause remains unknown.

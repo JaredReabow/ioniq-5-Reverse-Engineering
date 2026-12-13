@@ -246,3 +246,21 @@ audit; the live installation remains 0.76.29. No genuine factory remote-climate
 request or vehicle-off actuation has been captured. The owner has left the
 vehicle on, so WiFi availability after shutdown and off-car WAN climate remain
 unverified.
+
+## 2026-12-13 post-install state check
+
+After the Connect 0.76.29 vent release, a read-only current-state checker
+(1.4.11) passed all 16 local contracts on the head unit: current SCOURGE
+6/6 coordinator status, WiFi association and address, one Home and one
+country-12 AppNavi, wired SSH listeners, Global SSH service, exact Connect
+agent/launcher/receipt, boot overlay and its live capability catalogue.
+A fresh 1920×720 compositor frame visibly showed the stock Climate page;
+backup wired SSH separately authenticated as root. These checks do not
+substitute for the earlier owner-observed physical climate and Map results.
+
+The WiFi station once remained associated after losing its DHCP lease, leaving
+no usable WAN route while the DHCP client kept running. One reassociation
+allowed the existing client to obtain a lease again; WiFi routing, DNS and
+Global SSH then worked. The precise hotspot-side failure is unproven. A
+bounded recovery watchdog is being developed offline and is not part of the
+installed release.

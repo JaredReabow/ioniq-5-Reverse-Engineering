@@ -7651,3 +7651,8 @@ The private repository holds the exact frame hashes and bounded traces.
 
 - Corrected the earlier no-caller inference: Home generic Qt `setCANValueControl` action `0x23` reaches `setCanFrontBlowerUpDown`. It emits the same two records that did not change the attended fan display; no new vehicle command was sent.
 - The current-boot 16-point stack checker passed, SCOURGE bootstrap reported 6/6 stages, Wi-Fi was associated with Juicy Interwebs and reached the Internet, Global SSH carried the checks, Connect 0.76.26 reported relay online, and AppNavi/Home remained running. The current compositor Climate page rendered fan level 1; this was a display baseline, not a commanded change.
+
+## 2026-12-13 — Connect 0.76.27 stock queue deployment
+
+- The live Connect Lock adapter was switched from an unsuccessful direct MICOM pulse to the stock MOFManager request queue. One installed-agent Lock request was accepted by the local queue while the car already reported locked; this does not prove mechanical movement.
+- The same-boot stack passed 16 checks. Home, AU AppNavi, SSH and root RO remained intact. Physical latch movement, cabin fan control and combined cold-boot persistence remain open.

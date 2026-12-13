@@ -6,6 +6,25 @@ operator credentials, network identifiers, raw device images, vendor payloads
 or private recovery manifests. The privately retained repository holds the
 exact install receipts, pins, preimages and rollback procedures.
 
+## Connect stock door queue route — 2026-12-13
+
+The Connect 0.76.27 agent is installed as a writable-data-only release.
+Its live Lock adapter now discovers the stock MOFManager process and its
+existing receive queue dynamically, validates queue attributes, and sends
+one stock-family `/rc/door/off` request. It does not create a queue or
+retry an ambiguous send. The immutable Home/Connect page generation,
+stock navigation binary, root filesystem and SSH configuration were not
+changed by this agent update.
+
+One live Lock request returned local queue acceptance on a same-boot
+test. The stock status was already locked before and after it, so this
+is not physical latch validation. Earlier Unlock/Lock queue trials
+produced received CAN-status changes, but a camera lock indicator stayed
+lit in a reported unlocked window. Mechanical movement remains open.
+No fan-speed command was qualified. A 16-check same-boot stack test
+passed after the update; cold-boot persistence of this combined release
+is still untested.
+
 ## Attended CAN-path result — 2026-12-13
 
 An owner-attended parked-vehicle test distinguished D-Bus delivery from

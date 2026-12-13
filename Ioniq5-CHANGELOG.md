@@ -3,6 +3,12 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — Connect stock queue route — 2026-12-13
+
+- Install Connect 0.76.27 as an agent-only release using the stock door
+  request queue. One live Lock request was accepted locally; physical
+  movement remains unverified. The same-boot stack passed 16 checks.
+
 ## Unreleased — Stock door alias and physical verification boundary — 2026-12-13
 
 - Correct the fan route review: Home's generic Qt action `0x23` reaches

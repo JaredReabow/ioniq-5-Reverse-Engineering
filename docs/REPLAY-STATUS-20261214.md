@@ -5,6 +5,10 @@ private repository retains exact inputs, hashes, receipts, backups, rollback
 commands and device-specific identifiers. A running installation is separate
 from a repeatable installation from stock-but-rooted firmware.
 
+The public-safe phase inventory, conservative replay order and evidence
+boundaries are summarized in the
+[operator status](REPLAY-OPERATOR-STATUS-20261214.md).
+
 ## Running unit
 
 The latest bounded live acceptance passed 16 of 16 read-only checks after a

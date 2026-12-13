@@ -1,0 +1,40 @@
+# Passive seat and steering heat capture — 2026-12-13
+
+During an owner-operated stock-control sequence on 2026-12-13, a comma 3
+logged CAN source/bus 5 without transmitting. The owner cycled passenger
+seat heat 3→2→1→off, passenger ventilation 3→2→1→off, then the same
+driver sequence, followed by steering-wheel heat on→off.
+
+CAN ID `0x4A2` carried 16 short assert/release pulses between
+09:48:47.092 and 09:49:02.893 UTC, in the exact seat-control order.
+The release data was always `0000fff3ffffff00`. The changing nibble of
+byte 5 matched side and setting:
+
+| Control | Level 3 | Level 2 | Level 1 | Off |
+| --- | --- | --- | --- | --- |
+| Passenger heat | `f8` | `f7` | `f6` | `f2` |
+| Passenger ventilation | `f5` | `f4` | `f3` | `f2` |
+| Driver heat | `8f` | `7f` | `6f` | `2f` |
+| Driver ventilation | `5f` | `4f` | `3f` | `2f` |
+
+All assert payloads had the form `0000fff3XXffff00`, with `XX` from
+the table. Each assert lasted about 0.11–0.14 seconds and was followed
+by a release. This is a strong **stock button-pulse correlation**. It
+does not establish a remote sender or independent seat-state readback.
+
+Two `0x4BF` pulses at 09:49:04.133 (`cf0701a98b031102`) and
+09:49:17.763 (`ca0701a98bf91103`) align with the steering-wheel heat
+on/off pair, but attribution is only medium confidence pending an
+isolated confirmatory capture.
+
+Original compressed comma segments were retained privately on the
+owner's M1 and their SHA-256 values matched the comma originals:
+
+| Route segment | SHA-256 |
+| --- | --- |
+| `0000055a--77d36d691c--89` | `46b9596a7b116df2263a4015741cf8985917335a88a6b9e819f3033d67285767` |
+| `0000055a--77d36d691c--90` | `cf111df5a124f1c6c5cc08b9d4462995a1dddfb664607db4e94e407f59436ece` |
+
+No CAN command was sent during this capture. A later actuator design
+needs target-bus and frame-format qualification plus independent
+physical-state feedback before these bytes can be used as commands.

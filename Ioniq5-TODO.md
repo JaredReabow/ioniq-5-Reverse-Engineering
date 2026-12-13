@@ -1,5 +1,15 @@
 # IONIQ 5 public research status
 
+- Done: capture all 16 stock front-seat heat and ventilation taps as
+  ordered `0x4A2` pulses. Two `0x4BF` pulses are provisional steering
+  heat candidates; see `docs/COMMA-SEAT-STEERING-PASSIVE-20261213.md`.
+- To do: qualify independent seat/steering state and the actual transmit
+  path before exposing these as live Connect controls.
+
+- Done: stock Climate slider changes and a 1 → 8 → 1 physical fan sweep
+  confirmed passive `0x49F` direction pulses and `0x384` level feedback
+  across all eight displayed levels; original comma rlogs were hashed.
+
 - Done: trace `airCtrl` through two stock remote-climate emitters; neither
   encodes its value in the recovered MICOM records. Correct the earlier
   claim that their transmitted bytes are always all-zero.

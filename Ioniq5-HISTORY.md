@@ -7693,3 +7693,25 @@ The private repository holds the exact frame hashes and bounded traces.
   that the transmitted `0x0587`/`0x039B` records are always all-zero
   was corrected: another cached climate field can populate them.
   No climate transaction or fan command was sent.
+
+## 2026-12-13 — Stock slider and complete fan sweep
+
+- The stock Climate slider's 3 → 4 and 4 → 5 moves emitted the same
+  receive-only `0x49F` Up pulse as the factory fan button. A later
+  owner-operated 1 → 8 → 1 sweep produced seven Up and seven Down
+  pulses; `0x384`'s fourth byte traversed `02 → 09 → 02`.
+- Original comma logs were SHA-verified and kept privately on the M1.
+  A system D-Bus monitor was not qualified for method eavesdropping,
+  so its empty capture does not rule out a D-Bus call. No CAN command
+  was sent.
+
+## 2026-12-13 — Passive seat and steering heat capture
+
+- The owner cycled both front seats through heat and ventilation levels
+  3→2→1→off. Comma source 5 logged 16 ordered `0x4A2` button-like
+  assert/release pulses. Two later `0x4BF` pulses align with steering
+  heat on/off but require isolated confirmation.
+- Original segments 89 and 90 were SHA-verified and retained privately.
+  No CAN command was sent and no independent seat-state feedback was
+  qualified. Exact payload mapping is in
+  `docs/COMMA-SEAT-STEERING-PASSIVE-20261213.md`.

@@ -5,6 +5,13 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Extend passive fan capture to the stock Climate slider and the full
+  displayed 1–8 range; preserve hashed original comma segments and
+  record the D-Bus monitor limitation.
+- Record the stock front-seat heat/ventilation pulse mapping from an
+  attended, receive-only comma capture; keep steering heat attribution
+  provisional.
+
 - Correct the stock remote-climate note: `airCtrl` is not encoded by
   either inspected emitter, while a separate climate field may populate
   their zero-initialized `0x0587`/`0x039B` records.

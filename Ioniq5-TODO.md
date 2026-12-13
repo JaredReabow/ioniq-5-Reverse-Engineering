@@ -1,5 +1,13 @@
 # IONIQ 5 public research status
 
+- Done: recover the exact stock kernel offline and confirm the synthetic
+  CAN netdevs cannot be brought up with `ip` because they have no bit-timing
+  configuration path.
+- To do: use a different passive receive surface for the physical fan-step
+  trace; the current SocketCAN interface cannot supply it.
+- To do: inspect the exact VM remote-door JSON and rerun once in the VM
+  with body `uri` if it was absent. Do not infer physical actuation.
+
 - Done: bound the passive `can0` route to a synthetic MICOM netdev that
   requires bit timing before link-up; no exact restore-to-unconfigured
   procedure is proven.

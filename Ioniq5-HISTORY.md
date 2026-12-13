@@ -7608,3 +7608,20 @@ restore a configured interface to its prior unconfigured state. The prior
 live link-up attempt had returned `EINVAL`; no bitrate or live interface
 change was made in this review. The kernel registration remains the next
 bounded offline decision before a passive fan-button capture.
+
+## 2026-12-13 — Confirmed synthetic CAN receive boundary
+
+The exact stock kernel ELF was recovered from the ext2 boot backup and
+matched its pinned SHA-256. Its MICOM bridge registration creates three
+synthetic CAN netdevs without bit-timing constants, setter or default
+bitrate. The CAN core therefore rejects link-up at zero bitrate, matching
+the earlier live `EINVAL`. This closes the proposed passive SocketCAN
+fan-step capture route on this build. The private repository contains the
+versioned, no-clobber extractor and 11 passing targeted tests.
+
+The stock door queue dispatcher was also traced offline: it selects a
+remote-door handler from `uri` in the record's JSON body, not merely its
+header. A prior VM candidate may have lacked that body field, explaining
+its consumed queue entry with no MICOM call. The exact VM input bytes were
+unavailable here, so that explanation remains conditional. No live actuator
+command or head-unit configuration change occurred in these reviews.

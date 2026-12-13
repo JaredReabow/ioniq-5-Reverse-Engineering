@@ -853,6 +853,16 @@ conditional explanation, not a verified VM or vehicle transition. The
 next test is to inspect that candidate's JSON and rerun once in the VM
 with `uri` in the body if it was absent. No live door command was sent.
 
+The retained stock kernel was then recovered offline from the ext2 backup
+and matched its pinned 16,398,376-byte ELF SHA-256. Decompilation of
+`micom_spi_probe` showed that its three synthetic CAN netdevs have no
+`bittiming_const`, `do_set_bittiming` or default bitrate. `open_candev`
+rejects their zero bitrate. This confirms that the previously observed
+`can0` link-up `EINVAL` is structural on this build; an `ip` bitrate command
+cannot make it a passive receiver. The private repository now contains a
+read-only, hash-pinned extractor and nine passing tests. The head unit and
+Radxa were not used for recovery or decompilation.
+
 At a further read-only check on 2026-12-13, the pinned 1.4.8 software
 acceptance script again passed all 16 installed checks. `wlan0` remained
 the external route; one bound IPv4 ping received a reply and DNS resolved.

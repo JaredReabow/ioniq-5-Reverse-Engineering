@@ -16,6 +16,10 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Record the stock remote-climate `airCtrl` trace and its fan-only no-go.
 - Bound the synthetic CAN receiver link-up and exact rollback gap without
   changing a live interface.
+- Confirm that gap from a hash-matched recovered kernel: the synthetic
+  netdev registration has no bit-timing setter, constants or default.
+- Record the VM door dispatcher requirement for `uri` inside the JSON body;
+  retain it as conditional until the VM input bytes are inspected.
 
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 

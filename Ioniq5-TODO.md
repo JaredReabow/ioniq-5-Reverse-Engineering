@@ -1,6 +1,7 @@
 # IONIQ 5 public research status
 
 - Done: deploy Connect's stock queue Lock route and verify local acceptance.
+- Done: observe matching camera lock-indicator and fresh stock-status transitions in a stock Unlock to Connect Lock pair.
 - To do: qualify actual latch movement with independent observation.
 - To do: verify the combined stack after a distinct, attended cold boot.
 

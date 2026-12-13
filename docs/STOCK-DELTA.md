@@ -25,6 +25,13 @@ No fan-speed command was qualified. A 16-check same-boot stack test
 passed after the update; cold-boot persistence of this combined release
 is still untested.
 
+A later controlled stock Unlock to Connect Lock pair gave matching
+visible and software transitions: fresh stock lock status went
+true → false → true while the camera's orange lock indicator went
+lit → off → lit. This qualifies the visible indicator response through
+the new Connect Lock route. The camera did not show the mechanical latch,
+so physical latch movement remains a separate open check.
+
 ## Attended CAN-path result — 2026-12-13
 
 An owner-attended parked-vehicle test distinguished D-Bus delivery from

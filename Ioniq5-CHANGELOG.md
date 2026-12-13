@@ -8,6 +8,9 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Install Connect 0.76.27 as an agent-only release using the stock door
   request queue. One live Lock request was accepted locally; physical
   movement remains unverified. The same-boot stack passed 16 checks.
+- A later controlled pair changed fresh stock lock status and the camera's
+  orange lock indicator off then on through Connect Lock. The latch itself
+  was outside the camera frame.
 
 ## Unreleased — Stock door alias and physical verification boundary — 2026-12-13
 

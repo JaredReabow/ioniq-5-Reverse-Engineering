@@ -7656,3 +7656,7 @@ The private repository holds the exact frame hashes and bounded traces.
 
 - The live Connect Lock adapter was switched from an unsuccessful direct MICOM pulse to the stock MOFManager request queue. One installed-agent Lock request was accepted by the local queue while the car already reported locked; this does not prove mechanical movement.
 - The same-boot stack passed 16 checks. Home, AU AppNavi, SSH and root RO remained intact. Physical latch movement, cabin fan control and combined cold-boot persistence remain open.
+
+## 2026-12-13 — Visible Connect Lock indicator transition
+
+- A later controlled stock Unlock to Connect Lock pair changed fresh stock lock status true → false → true while the camera orange lock indicator went lit → off → lit. The final fresh status remained locked. The camera did not show the mechanical latch, so direct physical movement remains unverified.

@@ -298,3 +298,11 @@
 - [x] Confirm two scheduled timer runs preserve WiFi, wired SSH and root RO.
 - [ ] Qualify a naturally occurring lease-stall recovery and post-reboot timer
   operation on the physical unit.
+
+## Current installed stack - 2026-12-14
+
+- [x] Record a fresh read-only service, WiFi, SSH and storage baseline.
+- [ ] Qualify the latest Connect generation and WiFi watchdog after a later
+  boot, including visible Home, Map and Connect checks.
+- [ ] Treat source-only Connect 0.76.32 as uninstalled until a pinned package,
+  storage plan and rollback transaction pass.

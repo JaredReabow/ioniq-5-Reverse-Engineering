@@ -7827,3 +7827,10 @@ The private repository holds the exact frame hashes and bounded traces.
   baseline on the head unit. WiFi, Connect relay and stock TMS/MOF services
   were present; ACC and engine remained on. The off-state and physical
   remote-climate result remain unqualified.
+
+## 2026-12-14 - Installed stack read-only baseline
+
+- Check WiFi public routing, SCOURGE six-stage status, direct remote access,
+  two independent wired SSH listeners, Home, Australian AppNavi and installed
+  Connect 0.76.29 without changing the unit. Record the results and the
+  nearly full writable partition in `docs/HEADUNIT-STACK-LIVE-CHECK-20261214.md`.

@@ -825,3 +825,10 @@ on the current boot because the CAN netdevs are down without a configured
 bitrate. The next useful observation is a passive capture across a genuine
 fan-button press once the receive-only CAN route has a qualified link setup
 and restoration procedure.
+
+A second isolated trace checked the stock remote-climate start path. Its
+`/evc/startFATC` body includes an integer `airCtrl`, but the traced branch
+caches that value and emits two fixed `SetCCANMicomRecv(ay)` records for
+the broader climate-start operation. Neither outgoing record encodes the
+requested blower level. This path cannot be treated as a standalone,
+verified fan-speed command; no live remote-climate request was sent.

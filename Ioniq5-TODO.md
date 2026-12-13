@@ -1,5 +1,9 @@
 # IONIQ 5 public research status
 
+- Done: trace stock `/evc/startFATC` `airCtrl` offline; the recovered
+  outgoing records are fixed climate-start frames, not a qualified
+  standalone fan-speed command.
+
 - Done: confirm offline that Home's apparent front-blower sender has no
   caller or metaobject entry in this build; the direct `0x34/0x10` pair remains
   physically unverified.

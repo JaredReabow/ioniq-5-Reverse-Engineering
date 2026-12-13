@@ -13,6 +13,7 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
   and why a verified local stock door request cannot yet be built.
 - Record the offline finding that Home's apparent front-blower sender is
   unreachable in this build; keep the direct fan frames unqualified.
+- Record the stock remote-climate `airCtrl` trace and its fan-only no-go.
 
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 

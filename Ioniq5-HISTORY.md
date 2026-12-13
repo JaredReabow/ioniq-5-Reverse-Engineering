@@ -7590,3 +7590,11 @@ other named stock paths concern head-unit cooling, factory enable or remote
 climate start. A passive capture of a real front-blower button transition
 remains the next evidence-changing step, once a receive-only CAN link can be
 configured and restored safely. No live command was sent in this review.
+
+## 2026-12-13 — Remote climate fan lead
+
+A separate offline trace recovered the stock `/evc/startFATC` `airCtrl`
+request shape. The field is cached, while the traced branch emits fixed
+climate-start records that do not encode the requested level. This is a
+broader remote climate operation and not a verified standalone fan-speed
+control. No live request or vehicle command was sent for this lead.

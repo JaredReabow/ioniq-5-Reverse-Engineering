@@ -10,7 +10,8 @@ MOF configuration was found in the installed app-data tree.
 The WiFi default route was active. The protected wired Ethernet route covered
 only the direct `10.42.0.0/24` recovery link, not Internet access. A public
 DNS control resolved, while the configured EU voice, GIS and connected-service
-hostnames yielded no IPv4 result. A Hyundai AU service-hub address in the
+hostnames yielded no IPv4 result; a bounded repeat returned `NXDOMAIN` for
+the voice and GIS names. A Hyundai AU service-hub address in the
 private `10.197.0.0/16` range would follow the WiFi gateway, which does not
 establish access to the OEM private network.
 

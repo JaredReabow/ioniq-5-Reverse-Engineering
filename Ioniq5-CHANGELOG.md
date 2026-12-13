@@ -5,6 +5,9 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Confirm the 0.76.27 fan adapter is a non-dispatching placeholder; no
+  live cabin fan actuation is claimed.
+
 - Install Connect 0.76.27 as an agent-only release using the stock door
   request queue. One live Lock request was accepted locally; physical
   movement remains unverified. The same-boot stack passed 16 checks.

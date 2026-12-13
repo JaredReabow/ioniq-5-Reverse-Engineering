@@ -7660,3 +7660,7 @@ The private repository holds the exact frame hashes and bounded traces.
 ## 2026-12-13 — Visible Connect Lock indicator transition
 
 - A later controlled stock Unlock to Connect Lock pair changed fresh stock lock status true → false → true while the camera orange lock indicator went lit → off → lit. The final fresh status remained locked. The camera did not show the mechanical latch, so direct physical movement remains unverified.
+
+## 2026-12-13 — Fan adapter evidence boundary
+
+- The current Climate page showed fan level 1. Connect 0.76.27's fan adapter was inspected and returns `FAN_LIVE_UNSUPPORTED` without dispatching a vehicle command; no redundant live request was sent. A byte-backed actuator and independent level readback remain necessary.

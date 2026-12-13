@@ -1,5 +1,7 @@
 # IONIQ 5 public research status
 
+- To do: replace Connect's non-dispatching fan placeholder with a proven stock actuator and displayed-level readback.
+
 - Done: deploy Connect's stock queue Lock route and verify local acceptance.
 - Done: observe matching camera lock-indicator and fresh stock-status transitions in a stock Unlock to Connect Lock pair.
 - To do: qualify actual latch movement with independent observation.

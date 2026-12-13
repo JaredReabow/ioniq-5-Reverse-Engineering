@@ -32,6 +32,11 @@ lit → off → lit. This qualifies the visible indicator response through
 the new Connect Lock route. The camera did not show the mechanical latch,
 so physical latch movement remains a separate open check.
 
+The installed 0.76.27 fan adapter returns `FAN_LIVE_UNSUPPORTED` without
+dispatching a vehicle command. The Climate page currently renders a fan
+level, but that is only a status/display baseline. No live fan-step
+actuation is qualified.
+
 ## Attended CAN-path result — 2026-12-13
 
 An owner-attended parked-vehicle test distinguished D-Bus delivery from

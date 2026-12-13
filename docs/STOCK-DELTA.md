@@ -815,8 +815,9 @@ deployed or sent. These traces are documented in detail in the private
 repository; the four DLT slices from the failed trial remain private.
 
 An isolated offline review of the stock Home binary found that its apparent
-`setCanFrontBlowerUpDown(int)` sender has no direct call site, pointer
-reference, relocation or metaobject entry. It is unreachable in this build.
+`setCanFrontBlowerUpDown(int)` sender has no direct call site or dedicated
+metaobject entry. A later review found an indirect generic Qt metacall
+dispatcher path, so the earlier "unreachable" conclusion was wrong.
 The two reconstructed `0x34/0x10` records are byte-exact but still have no
 demonstrated vehicle effect. Other named stock interfaces concern head-unit
 cooling, factory enable, or remote climate start rather than an ordinary
@@ -931,7 +932,23 @@ the earlier camera indicator discrepancy remains open. The final fresh
 status was locked and no stock software or SSH path was changed.
 
 The local faceplate key 316 only opens the Climate UI. The sole recovered
-front-blower command builder has no caller in this Home build. The stock
-remote-climate `airCtrl` value is cached but is not encoded as an absolute
+front-blower command builder is reachable via Home's generic
+`setCANValueControl(action=0x23,value)` Qt dispatcher. It emits the same
+two frames that returned from D-Bus without changing the attended fan display.
+The stock remote-climate `airCtrl` value is cached but is not encoded as an absolute
 fan level in the traced outbound records. No physical fan-speed transition
 has been verified.
+
+## Integrated stack same-boot check, 2026-12-13
+
+The pinned 16-point read-only checker passed on boot
+`f20fbeb7-eb47-452a-b8cb-2fc1ef61296e`: SCOURGE 1.1.9 reported 6/6
+stages, Wi-Fi was associated with `Juicy Interwebs` and reached the
+Internet, both existing wired SSH listeners and Global SSH were active,
+Connect 0.76.26 reported its relay online, and one country-12 AppNavi and
+one Home process remained running. AppNavi held AUS map files open. Root
+remained read-only. A current 1920×720 compositor screenshot showed the
+Climate page rendering fan level 1 and both temperatures at 22.5°C; no fan
+command was sent. This check does not establish a later cold boot, physical
+tile taps, map guidance, or cabin/door hardware actuation. The private
+receipt records the exact checker and screenshot hashes.

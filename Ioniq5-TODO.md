@@ -23,9 +23,9 @@
   outgoing records are fixed climate-start frames, not a qualified
   standalone fan-speed command.
 
-- Done: confirm offline that Home's apparent front-blower sender has no
-  caller or metaobject entry in this build; the direct `0x34/0x10` pair remains
-  physically unverified.
+- Done: correct Home's front-blower sender route: it has no direct caller or
+  dedicated metaobject entry, but generic Qt action `0x23` reaches it. The
+  direct `0x34/0x10` pair remains physically unverified.
 - To do: qualify a receive-only CAN link setup and restoration, then capture
   a genuine fan-button press with independent blower readback.
 
@@ -174,8 +174,8 @@
 - [x] Decode the stock climate widget's front blower display readback from
   record byte 2 (levels 0–8) using verified live binaries.
 - [ ] Find a callable fan-step route and verify it against independent
-  before/after climate status; the internal Home sender is currently
-  unreachable from the recovered UI/API surface.
+  before/after climate status; generic Qt action `0x23` reaches Home's
+  internal sender, but its two frames did not change the attended display.
 - [ ] Recover a confirmed cabin blower level API and independent readback;
   the stock factory fan-enable node does not establish cabin control.
 - [x] Reconstruct the stock 11-byte fan command variants and qualify one

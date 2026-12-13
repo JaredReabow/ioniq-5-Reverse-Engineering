@@ -7646,3 +7646,8 @@ The private repository holds the exact frame hashes and bounded traces.
 
 - One further bounded `/rc` Unlock/Lock pair changed fresh status locked → unlocked → locked. Stock `0x315` and `0x318` receive decoder logs changed their door unlock fields `0 → 1 → 0` in the same order. This establishes received CAN-status correlation, while mechanical latch motion and the camera indicator conflict remain unresolved.
 - Final fresh status was locked; root remained read-only, AppNavi/Home stayed running, and no SSH route or stock binary changed.
+
+## 2026-12-13 — Fan dispatcher correction and current stack check
+
+- Corrected the earlier no-caller inference: Home generic Qt `setCANValueControl` action `0x23` reaches `setCanFrontBlowerUpDown`. It emits the same two records that did not change the attended fan display; no new vehicle command was sent.
+- The current-boot 16-point stack checker passed, SCOURGE bootstrap reported 6/6 stages, Wi-Fi was associated with Juicy Interwebs and reached the Internet, Global SSH carried the checks, Connect 0.76.26 reported relay online, and AppNavi/Home remained running. The current compositor Climate page rendered fan level 1; this was a display baseline, not a commanded change.

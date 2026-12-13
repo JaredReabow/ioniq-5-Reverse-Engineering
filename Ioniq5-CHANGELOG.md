@@ -5,6 +5,9 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Stock door alias and physical verification boundary — 2026-12-13
 
+- Correct the fan route review: Home's generic Qt action `0x23` reaches
+  `setCanFrontBlowerUpDown`, but the resulting frames did not change the
+  attended fan display. Physical cabin actuation remains unqualified.
 - Confirm `/rc/door/on|off` reaches the stock door-to-MICOM sender and produces four fresh `doorLock:true -> false -> true` software status sequences. During a false window the camera lock light remained lit, so physical door actuation is unverified.
 - Correct the `normal start` field from an ignition mirror to a one-way boot latch; no process memory patch or root remount was used.
 - Record that faceplate key 316 opens Climate and that the recovered remote-climate route does not offer a standalone fan-speed command.
@@ -17,8 +20,9 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Trace the stock MQTT queue producer, remote app dispatcher and MICOM UART
   method offline. Record why a D-Bus return is not a controller acknowledgement
   and why a verified local stock door request cannot yet be built.
-- Record the offline finding that Home's apparent front-blower sender is
-  unreachable in this build; keep the direct fan frames unqualified.
+- Record the earlier direct-call search for Home's front-blower sender; a
+  later generic Qt dispatcher finding corrects the reachability conclusion.
+  Keep the direct fan frames physically unqualified.
 - Record the stock remote-climate `airCtrl` trace and its fan-only no-go.
 - Bound the synthetic CAN receiver link-up and exact rollback gap without
   changing a live interface.

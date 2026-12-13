@@ -306,7 +306,11 @@
   boot, including visible Home, Map and Connect checks.
 - [x] Install Connect 0.76.32 only after its pinned package, storage plan and
   rollback transaction pass; retain the previous release and receipt.
-- [ ] Qualify the new relay climate path with a separate observed command.
+- [x] Qualify signed fan-up/down dispatch across the 0.76.32 relay and
+  head-unit journal with separate live terminal results.
+- [ ] Observe a physical blower change for a signed 0.76.32 request and
+  qualify vehicle-off climate start. The current relay has no independent
+  public WAN ingress.
 - [x] Qualify automatic Global SSH owner-marker recovery on a later reboot.
 - [ ] Investigate the unexplained extra boot ID during that controlled
   reboot; retain the two-boot timeline until its cause is evidenced.

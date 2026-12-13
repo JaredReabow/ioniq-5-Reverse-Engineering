@@ -7857,3 +7857,14 @@ The private repository holds the exact frame hashes and bounded traces.
   the remote service stays online, both wired routes authenticate, WiFi
   reaches the Internet and the stack checker passes 16/16. See
   `docs/GSC-OWNER-PREFLIGHT-LIVE-RECEIPT-20261214.md`.
+
+## 2026-12-14 - Connect 0.76.32 signed climate dispatch
+
+- Build and install a version-matched M1 relay with the original agent
+  identity and one scoped client, retaining the prior binary and private
+  state for rollback. The head-unit agent reconnects without changing
+  Home, Australian AppNavi, wired SSH or read-only root.
+- Record one signed live fan-up and one fan-down terminal result across
+  the relay and head-unit journal. Physical blower readback and vehicle-off
+  climate start remain open. See
+  `docs/CONNECT-07632-SIGNED-CLIMATE-DISPATCH-20261214.md`.

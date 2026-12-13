@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — Connect 0.76.32 signed climate dispatch — 2026-12-14
+
+- Record the version-matched M1 relay upgrade, copied-state preflight,
+  private rollback inputs, scoped client and two completed signed fan
+  commands. Keep physical blower feedback and vehicle-off climate start
+  distinct from command completion.
+
 ## Unreleased — automatic Global SSH owner recovery — 2026-12-14
 
 - Record the guarded versioned owner-marker preflight, exact root and wired

@@ -20,6 +20,15 @@ been installed, started, or tested against a window. Its existing stock
 signature cannot authorize the changed executable on the normal startup
 path; a reversible on-demand canary is required before any live trial.
 
+The English JINIE `PROGRAM.ENG.DB` also has an **offline-only** five-character
+candidate in `LpProc.CheckSupportedCommand`. It accepts the observed window
+capability values and tailgate-close support value without modifying AppVH.
+The candidate retains the stock 544,576-byte length, with SHA-256
+`27454fa23c9e4e4e79fbef93879869d917bf5f0b666e36e711c988d80e471219`.
+Its parser tests pass. A reversible `/run` file-bind helper is prepared, but
+neither the bind nor a voice-service reload has been qualified on the head
+unit. Accepting an intent does not establish hardware actuation.
+
 The owner confirmed that stock voice **Open tailgate** physically worked.
 The capture shows a single MICOM passthrough for CAN `0x04A1`, DLC 8,
 payload `FF FD FF FF FF FF FF FF`, followed by open-state feedback. Stock
@@ -27,6 +36,13 @@ voice **Close tailgate** was recognised but returned unsupported before a
 vehicle request. No stock close frame has been captured. The owner closed
 the tailgate with its normal control. The close action remains unavailable
 pending a genuine request capture and physical verification.
+
+Read-only AppVH disassembly identified a separate close route,
+`SendCANSignal(13, 2, 1)`, adjacent to open's `(13, 1, 1)`. The tailgate
+conversion function handles commands 1 and 2, but the traced close path does
+not establish the final CAN byte vector. `FF FE FF FF FF FF FF FF` is a
+protocol-derived **candidate**, not a captured or physically verified close
+frame. It has not been transmitted for this investigation.
 
 Other recognised voice families include climate, seats, steering heat,
 defrost and charge-door controls. Their model-specific support flags and

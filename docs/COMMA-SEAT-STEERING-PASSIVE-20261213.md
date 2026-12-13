@@ -74,3 +74,20 @@ at 09:49:17.763. Its proposed state field therefore did not track the
 observed transition and is not qualified as live feedback for this car.
 Segments 147/148 do not contain an exact later stock On/Off bracket. The next
 capture still needs two isolated stock cycles with exact press timestamps.
+
+## Stock steering dispatcher and receive-only capture status
+
+Static analysis of a retained stock AppHomeScreen binary found the steering
+button's QML calls `setCANValueControl(E_SETTING_STEERING_WHEEL_HEATING, 1)`
+on press and the same setting with `0` on release or cancel. A 200 ms fallback
+release exists. The display reads `steeringWheelHeat2StepSta`. The numeric enum
+and the resulting MICOM request bytes remain unverified.
+
+Live interface introspection placed `com.lge.car.micom.can` at `/Can`; the
+similar `/com/lge/car/micom` object did not expose the CAN interface. A bounded
+30-second, receive-only monitor using the corrected `/Can` filter completed
+with no targeted method calls during a quiet window. This proves the recorder
+can run with a fixed budget, not that it will observe a genuine button press.
+No frame or method was transmitted. The next step is one synchronized stock
+On/Off press with passive MICOM and comma E-CAN captures, followed by physical
+indicator confirmation. Until then, the steering control is unqualified.

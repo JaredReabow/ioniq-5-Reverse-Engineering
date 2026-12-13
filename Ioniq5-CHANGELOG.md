@@ -3,6 +3,12 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — Attended CAN-path qualification — 2026-12-13
+
+- Record owner-attended fan and Lock negative actuation results and compare
+  the observed head-unit behaviour with published Gen5W_L D-Bus/MICOM
+  research. The controls remain unqualified as physical actuators.
+
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 
 Record the repeat 16-point read-only head-unit pass and direct `wlan0`

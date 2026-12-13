@@ -7554,3 +7554,13 @@ was associated with `Juicy Interwebs`; external IPv4 routing, one ping reply,
 and DNS resolution worked through `wlan0`. The staged checker was removed.
 No root remount, reboot, Home trigger or vehicle command occurred. Physical
 fan, door and charge-port transitions remain unverified.
+
+## 2026-12-13 — Owner-attended CAN-path qualification
+
+The ordinary fan control moved the displayed level 7→8 and the ordinary
+door control changed the fresh lock state. The direct MICOM fan and Lock
+records returned at D-Bus but produced no owner-observed movement or fresh
+status transition. A bounded passive capture during the fan press saw no
+methods or signals on the monitored MICOM CAN D-Bus interface. The public
+Gen5W_L research route and limits of applying it to this unit are recorded
+in `docs/STOCK-DELTA.md`.

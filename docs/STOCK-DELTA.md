@@ -6,6 +6,29 @@ operator credentials, network identifiers, raw device images, vendor payloads
 or private recovery manifests. The privately retained repository holds the
 exact install receipts, pins, preimages and rollback procedures.
 
+## Attended CAN-path result — 2026-12-13
+
+An owner-attended parked-vehicle test distinguished D-Bus delivery from
+physical action. Two direct fan records returned from the MICOM D-Bus method
+but did not change the displayed level from 4. Two exact stock-family Lock
+HIGH/release pairs, sent from fresh reported unlocked states, also returned
+from D-Bus but neither moved the locks nor changed fresh stock status. The
+owner's normal lock control subsequently changed the reported state to
+locked; the normal fan-up control changed displayed level 7→8. A bounded
+20-second passive monitor saw no methods or signals on the filtered MICOM
+CAN D-Bus interface during that fan press.
+
+Costantino et al. describe Gen5W_L applications using D-Bus, `TmsRemoteApp`
+constructing 11-byte CAN records, and `com.lge.car.micom.can.SetCANMicomRecv`
+as a path to the multimedia CAN network. Their example unit is an IONIQ
+Electric, so its frame examples do not qualify IONIQ 5 commands. The
+attended results show that a D-Bus method return does not prove downstream
+MICOM, gateway, or actuator acceptance. A genuine stock remote transaction
+or the actual local HVAC panel route remains to be captured before the
+Connect vehicle controls can be called physically working.
+
+Source: https://d-nb.info/1336067063/34, section 11.1.
+
 ## How to read this inventory
 
 “Boot verified” means the component worked after a distinct controlled boot.

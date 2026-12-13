@@ -5,6 +5,12 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Install backup SSH boot service v1.1.5 and qualify both wired root routes
+  across one attended reboot. The combined checker passed 16/16; Wi-Fi
+  Internet/DNS and owner-checked Home, Connect, Map, WiFi, Battery and Tweaks
+  worked. Owner-reported Connect charge-flap Open/Close worked and ended
+  closed. Door manual-control regression and fan actuation remain open.
+
 - Owner-attended physical Unlock through the stock queue sender and Lock
   through installed Connect 0.76.27 both succeeded. Fresh status followed
   both transitions and ended locked; no camera was used for this trial.

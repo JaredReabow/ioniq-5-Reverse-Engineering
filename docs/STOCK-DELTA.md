@@ -1051,3 +1051,25 @@ vehicle body-control or alarm lifecycle state; no such state was captured,
 so the cause remains a hypothesis. A passive comparison of body/alarm and
 per-door status frames across a failed interior press and the recovery is
 the next evidence-changing test.
+
+## Attended combined cold boot and charge flap, 2026-12-13
+
+After a guarded upgrade of the backup SSH boot service to v1.1.5, one
+owner-attended head-unit reboot changed the boot ID. Root SSH on both
+ports 22 and 2222 authenticated again; the new backup service reported
+success and root remained read-only. The pinned combined-stack checker
+1.4.9 passed all 16 checks for SCOURGE, Wi-Fi, Home, Australian AppNavi,
+both wired SSH routes, Global SSH, and Connect 0.76.27. On the new boot,
+Wi-Fi reached the Internet through `wlan0` and DNS resolved. The owner
+confirmed Home, Connect, Map, WiFi, Battery and Tweaks opened normally.
+The private repository retains the exact boot IDs, checker hash, commands
+and service result in `POSTBOOT_ACCEPTED_20261213.md`.
+
+The owner also reported using the Connect page to physically open and
+close the charge flap; it ended closed. We did not repeat the commands.
+The daemon's read-only status was idle and allowed further charge-door
+requests, but its `door_known:false` sensor field cannot independently
+confirm flap position. The owner's observation establishes physical
+movement, while exact earlier request IDs and timestamps are unavailable.
+This result does not resolve the interior Unlock regression after Connect
+Lock or establish cabin fan actuation.

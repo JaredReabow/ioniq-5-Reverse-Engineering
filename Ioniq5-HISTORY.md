@@ -7669,3 +7669,8 @@ The private repository holds the exact frame hashes and bounded traces.
 
 - A pinned stock queue request physically unlocked the parked car, and installed Connect 0.76.27 physically locked it again. Fresh stock status followed true → false → true, and the owner confirmed both movements. The head unit lacked `curl`; staged BusyBox `wget` sent the successful Connect Lock POST. No camera was used. The private live receipt contains the exact spent IDs, hashes, commands and timing.
 - After the pair, the interior Lock button still actuated but interior Unlock did nothing while the vehicle was on. The owner restored normal interior Unlock by switching off, using the key, and switching on. No more remote request was sent. Physical actuation is proven, but routine use is not qualified.
+
+## 2026-12-13 — Attended combined cold boot
+
+- Backup SSH v1.1.5 was installed without stopping current listeners. A distinct attended boot brought both wired root routes back; the pinned checker passed 16/16 and root stayed read-only. Internet and DNS worked over Wi-Fi. The owner verified Home, Connect, Map, WiFi, Battery and Tweaks. The private receipt has hashes and exact boot IDs.
+- The owner reported prior physical Connect charge-flap Open/Close success, ending closed. No repeat command was sent. Cabin fan and the interior-Unlock regression remain open.

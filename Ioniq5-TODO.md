@@ -7,7 +7,8 @@
 - Done: qualify physical Unlock and Connect Lock movement by owner observation at the parked vehicle; fresh stock status followed both transitions and ended locked.
 - To do: fix the manual interior Unlock regression after the remote pair; an off/key/on cycle restored it, but routine remote-door use is not qualified.
 - To do: expose Unlock in a new Connect agent and immutable UI generation after the manual-control regression is fixed; current 0.76.27/r5 filters and rejects it in four layers.
-- To do: verify the combined stack after a distinct, attended cold boot.
+- Done: verify the combined stack after one distinct, attended cold boot; checker 1.4.9 passed 16/16 and owner checked Home, Connect, Map, WiFi, Battery and Tweaks.
+- Done: owner-confirmed Connect charge-flap Open and Close, ending closed; exact request IDs were not retained and daemon sensor position remains unknown.
 
 - Done: route stock door requests via `/rc/door/on|off` through the existing queue and observe four fresh software `true -> false -> true` sequences.
 - To do: resolve why the orange camera lock indicator remained lit during a fresh `doorLock:false` interval; verify actual latch movement or independent BCM state before calling door actuation complete.

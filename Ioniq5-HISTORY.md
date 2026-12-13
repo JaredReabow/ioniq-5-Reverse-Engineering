@@ -7725,3 +7725,13 @@ The private repository holds the exact frame hashes and bounded traces.
   privately. `0x4A0`, `0x41D`, and `0x49F` pulses aligned with the
   early controls. The corrected run did not yield a reliable one-to-one
   map for all six directions. No command was transmitted.
+
+## 2026-12-13 — Passive stock temperature sweep
+
+- The owner changed the stock Climate setpoint 17→27→22°C. Comma
+  source 5 logged `0x49F` Up/Down pulses and separate `0x380`
+  half-degree setpoint readback. Nine Up and ten Down pulses were
+  visible; an 8.791-second boundary gap hid 11 inferred Up steps.
+- Original segments 108–109 were SHA-verified and retained privately.
+  No CAN command or head-unit modification was made. Details are in
+  `docs/COMMA-TEMPERATURE-PASSIVE-20261213.md`.

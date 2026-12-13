@@ -13,6 +13,8 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
   provisional.
 - Record stock Climate-button pulses and the corrected vent run,
   retaining unresolved direction mapping and original-log hashes.
+- Record stock temperature button pulses and 0.5°C setpoint feedback
+  across the owner's 17→27→22°C sweep, including the log gap.
 
 - Correct the stock remote-climate note: `airCtrl` is not encoded by
   either inspected emitter, while a separate climate field may populate

@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: capture `0x49F` temperature Up/Down pulses and independent
+  `0x380` half-degree setpoint feedback for 17→27→22°C; see
+  `docs/COMMA-TEMPERATURE-PASSIVE-20261213.md`.
+- To do: qualify head-unit bus/transmit access and fresh state readback
+  before adding live Connect temperature adjustment.
+
 - Done: receive-only capture of stock Sync, Heat, A/C, Driver Only,
   Climate Off, Auto, and corrected vent-direction actions; see
   `docs/COMMA-CLIMATE-BUTTONS-PASSIVE-20261213.md`.

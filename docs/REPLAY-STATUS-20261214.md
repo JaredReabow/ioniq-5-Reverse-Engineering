@@ -1,0 +1,53 @@
+# Gen5W replay status — 2026-12-14
+
+This is a sanitized status record for the privately owned bench unit. The
+private repository retains exact inputs, hashes, receipts, backups, rollback
+commands and device-specific identifiers. A running installation is separate
+from a repeatable installation from stock-but-rooted firmware.
+
+## Running unit
+
+The latest bounded live acceptance passed 16 of 16 read-only checks after a
+controlled reboot and again after a signed Connect fan-up/fan-down dispatch.
+The root filesystem was read-only; SCOURGE 1.1.9 reported all six stages;
+the Wi-Fi station had an address and internet reachability; primary and backup
+wired root SSH, Node Global SSH, Connect agent 0.76.32-r1, one HomeScreen and
+one Australian AppNavi process at country 12 were present. The owner had
+previously confirmed Home, Map route guidance, Connect, Wi-Fi, Battery and
+Tweaks on the physical display. A later captured Home frame rendered normally.
+The current boot's Map route was not re-tested by an observer.
+
+The M1 relay was upgraded to 0.76.32 without changing its private wired
+address or pinned TLS identity. A signed fan-up and fan-down request each
+reached the head-unit journal with a terminal `completed` result. This proves
+dispatch, not a measured blower change on this build. Earlier attended
+tests qualified the relative fan adapter on a prior build. The relay is not
+exposed as an independent public WAN service, and vehicle-off climate start
+is not implemented. See [Connect dispatch](CONNECT-07632-SIGNED-CLIMATE-DISPATCH-20261214.md).
+
+The Global SSH owner preflight recovered a provably stale marker on a later
+boot; the enrolled client returned root, with both wired SSH listeners still
+working. An unexplained additional boot ID was observed during the controlled
+reboot, so its cause remains open. See [Global SSH receipt](GSC-OWNER-PREFLIGHT-LIVE-RECEIPT-20261214.md).
+
+## Repeat-install boundary
+
+The stock-but-rooted Wi-Fi wrapper's file pins were refreshed against the
+checked-in station package and now cover all ten copied files. Hash checks
+still fail closed. The targeted suite passed 18 tests, the combined suite
+passed 124 with one expected skip, and the owner Wi-Fi suites passed 56.
+This is a host qualification; the wrapper was not run on a fresh head unit.
+
+SCOURGE, Wi-Fi and Connect have host-tested package transactions, and the
+Australian slot transaction has a zero-prune guard. They have not been run
+end to end from a clean stock-but-rooted state. Node Global SSH has an
+inventory planner and live service checks, but its same-unit restore
+transaction is still under development. Available root space does not fit a
+full static client copy plus full-tree preimages; any restore must calculate
+an exact delta, preserve both wired SSH routes and return root to read-only.
+
+There is no full partition image of the unit. The retained backups are
+file-level and cannot reconstruct eMMC boot areas, partition metadata or
+RPMB. A byte-identical whole-device restoration is therefore not yet
+qualified. The earlier [replay audit](REPLAY-AUTOMATION-STATUS.md) contains
+the phase-by-phase limitations and historical evidence.

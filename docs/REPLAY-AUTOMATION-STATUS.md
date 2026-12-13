@@ -1,6 +1,8 @@
 # Replay and automation status: Gen5W bench unit
 
-Status: sanitized public summary, 2026-12-12. This page describes the
+Status: historical sanitized public summary, 2026-12-12. For the later
+live stack and replay status, read [the 2026-12-14 update](REPLAY-STATUS-20261214.md).
+This page describes the
 privately owned EU 260128 Standard Gen5W bench unit reported in
 [`STOCK-DELTA.md`](STOCK-DELTA.md). Detailed runbooks, install receipts,
 artifact pins and rollback material remain in the private repository.

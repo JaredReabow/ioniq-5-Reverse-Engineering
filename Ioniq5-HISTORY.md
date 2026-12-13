@@ -7641,3 +7641,8 @@ The private repository holds the exact frame hashes and bounded traces.
 - The recognized `/rc` door aliases bypassed the one-URI `normal start` refusal. The stock handler emitted `SetCANMicomRecv` and three bounded trials returned fresh software status `true -> false -> true`.
 - A camera screenshot during fresh `doorLock:false` showed the orange lock light lit. Physical door movement is not established; the final fresh status was locked. Root remained read-only and Home/AppNavi stayed running.
 - The stock boot latch was corrected in the analysis; ignition-off alone does not clear it. The local Climate launch key and remote climate start do not qualify as a physical front-blower step.
+
+## 2026-12-13 — Live door CAN receive-status correlation
+
+- One further bounded `/rc` Unlock/Lock pair changed fresh status locked → unlocked → locked. Stock `0x315` and `0x318` receive decoder logs changed their door unlock fields `0 → 1 → 0` in the same order. This establishes received CAN-status correlation, while mechanical latch motion and the camera indicator conflict remain unresolved.
+- Final fresh status was locked; root remained read-only, AppNavi/Home stayed running, and no SSH route or stock binary changed.

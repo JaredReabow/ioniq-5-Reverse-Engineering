@@ -5,7 +5,7 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Stock door alias and physical verification boundary — 2026-12-13
 
-- Confirm `/rc/door/on|off` reaches the stock door-to-MICOM sender and produces three fresh `doorLock:true -> false -> true` software status sequences. During a false window the camera lock light remained lit, so physical door actuation is unverified.
+- Confirm `/rc/door/on|off` reaches the stock door-to-MICOM sender and produces four fresh `doorLock:true -> false -> true` software status sequences. During a false window the camera lock light remained lit, so physical door actuation is unverified.
 - Correct the `normal start` field from an ignition mirror to a one-way boot latch; no process memory patch or root remount was used.
 - Record that faceplate key 316 opens Climate and that the recovered remote-climate route does not offer a standalone fan-speed command.
 

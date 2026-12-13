@@ -921,6 +921,15 @@ not prove those cache fields were freshly received. Raw synchronized CAN
 feedback or direct latch observation is still needed to resolve the
 camera/status conflict.
 
+A later bounded trace captured the stock `0x315` and `0x318` receive
+decoder logs across one `/rc` Unlock/Lock pair. Their door unlock fields
+changed `0 -> 1 -> 0`, and the stock `doorLock` JSON changed
+`true -> false -> true` in the same order. This establishes a received CAN
+status transition rather than a static cached value or direct command echo.
+The upstream CAN source and mechanical latch movement remain unverified;
+the earlier camera indicator discrepancy remains open. The final fresh
+status was locked and no stock software or SSH path was changed.
+
 The local faceplate key 316 only opens the Climate UI. The sole recovered
 front-blower command builder has no caller in this Home build. The stock
 remote-climate `airCtrl` value is cached but is not encoded as an absolute

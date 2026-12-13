@@ -5,6 +5,10 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Record two receive-only comma captures of owner-operated fan sequences.
+  ID `0x49F` distinguished Up/Down pulses and ID `0x384` followed
+  displayed levels 1–3. No remote fan actuation is claimed.
+
 - Install backup SSH boot service v1.1.5 and qualify both wired root routes
   across one attended reboot. The combined checker passed 16/16; Wi-Fi
   Internet/DNS and owner-checked Home, Connect, Map, WiFi, Battery and Tweaks

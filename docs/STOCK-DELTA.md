@@ -1086,3 +1086,10 @@ dispatch. The remaining climate, charge, window, power, lights, heating,
 defrost and preconditioning actions are simulations. A simulated completion
 must not be reported as vehicle actuation. The local capability wording
 that implies fan is live is a source defect to correct.
+
+An owner-attended, receive-only comma capture later identified a separate
+factory fan button pulse on CAN source 5 at ID `0x49F` and matching
+fan-level feedback at ID `0x384` across two physical sequences. Full
+payloads, UTC times and raw-log hashes are in
+`docs/COMMA-FAN-PASSIVE-20261213.md`. This does not provide a qualified
+head-unit transmit route or change the current non-dispatching fan adapter.

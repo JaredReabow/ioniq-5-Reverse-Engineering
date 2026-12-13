@@ -7674,3 +7674,13 @@ The private repository holds the exact frame hashes and bounded traces.
 
 - Backup SSH v1.1.5 was installed without stopping current listeners. A distinct attended boot brought both wired root routes back; the pinned checker passed 16/16 and root stayed read-only. Internet and DNS worked over Wi-Fi. The owner verified Home, Connect, Map, WiFi, Battery and Tweaks. The private receipt has hashes and exact boot IDs.
 - The owner reported prior physical Connect charge-flap Open/Close success, ending closed. No repeat command was sent. Cabin fan and the interior-Unlock regression remain open.
+
+## 2026-12-13 — Receive-only factory fan capture
+
+- The owner-operated fan sequences 1 → 2 → 1 and 1 → 2 → 3 were captured
+  on comma CAN source 5. ID `0x49F` carried distinct short Up/Down
+  pulses and ID `0x384` tracked the displayed levels. The candidate
+  `0x47F` stayed constant, and an apparent `0x4A3` match did not repeat.
+  `docs/COMMA-FAN-PASSIVE-20261213.md` retains selected bytes, UTC times
+  and hashes of original logs. No command was transmitted; cabin fan
+  actuation and the head-unit transmit route remain open.

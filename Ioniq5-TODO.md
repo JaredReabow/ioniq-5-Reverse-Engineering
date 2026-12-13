@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: capture two factory fan sequences on comma CAN source 5; ID
+  `0x49F` distinguished Up/Down pulses and ID `0x384` tracked levels
+  1–3. Exact frames and hashes are in `docs/COMMA-FAN-PASSIVE-20261213.md`.
+- To do: prove a bounded bus-5 transmit path and a head-unit actuator
+  route before reporting Connect fan control as live.
+
 - To do: replace Connect's non-dispatching fan placeholder with a proven stock actuator and displayed-level readback.
 - To do: correct Connect's live/simulation wording; only Lock and charge-port Open/Close dispatch hardware requests in 0.76.27, while 30 other visible actions do not.
 

@@ -1,0 +1,43 @@
+# Passive IONIQ 5 fan-button capture — 2026-12-13
+
+The owner operated the factory fan controls in a parked vehicle while a
+comma 3 recorded CAN traffic. No CAN command was transmitted from the
+comma, ELM327, or head unit. The displayed fan sequences were **1 → 2 → 1**
+and **1 → 2 → 3**.
+
+On comma CAN source/bus **5**, ID `0x49F` carried a short 8-byte payload
+with final byte `07` during Up, `0B` during Down, and `0F` after release.
+ID `0x384`'s fourth data byte followed the displayed level plus one
+over levels 1–3 in both trials:
+
+| UTC | Physical press | `0x49F` data | `0x384` fourth byte after press |
+| --- | --- | --- | --- |
+| 08:27:50.364 | Up, 1 → 2 | `f0f000f0fccc0f07` | `03` at 08:27:50.374 |
+| 08:27:51.043 | Down, 2 → 1 | `f0f000f0fccc0f0b` | `02` at 08:27:51.043 |
+| 08:33:09.901 | Up, 1 → 2 | `f0f000f0fccc0f07` | `03` at 08:33:09.908 |
+| 08:33:12.487 | Up, 2 → 3 | `f0f000f0fccc0f07` | `04` at 08:33:12.501 |
+
+The release data was `f0f000f0fccc0f0f`. The other `0x384` bytes
+changed but are not decoded. ID `0x47F`, whose generic DBC labels name
+HVAC touch buttons, stayed constant during these physical presses; an
+earlier apparent ID `0x4A3` level match failed to repeat. Neither is a
+qualified fan signal from these trials.
+
+Two original compressed `rlog.zst` segments were preserved outside Git
+on the owner's M1 and checked against comma-side SHA-256:
+
+| Route segment | SHA-256 |
+| --- | --- |
+| `0000055a--77d36d691c--9` | `eb0ae7be57f81f0ad7d072e66d6ce7cd187f87ecbc14cd49f0a8b7c2089261e7` |
+| `0000055a--77d36d691c--14` | `7c99845e98859964965861da2f6b416b69933e65ba11dc52651ecac90a7c9861` |
+
+The owner's switched USB ELM327 could passively see diagnostic CAN ID
+`0x738` in HS/500 kbit/s mode, but focused `0x56A` and `0x4A3`
+monitors saw no frames. It did not capture these comma bus-5 fan signals.
+
+This is a **repeatable passive observation**, not a demonstrated remote
+fan actuator. The installed Connect 0.76.27 fan adapter does not dispatch
+vehicle commands. A head-unit route to transmit `0x49F` on the relevant
+bus remains unproven. Any later actuator test needs separate bus routing
+and transmit safety review, a short attended Up pulse, and independent
+`0x384` level confirmation.

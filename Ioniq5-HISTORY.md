@@ -7580,3 +7580,13 @@ guessed queue message was sent during this trace.
 One further stock-family Unlock HIGH/release pair was sent on the owner's
 request from a fresh locked baseline. Both calls exited zero; fresh status
 and the camera indicator remained locked. No Lock pulse was needed.
+
+## 2026-12-13 — Front blower route review
+
+An isolated offline trace found no caller, pointer reference or metaobject
+entry for Home's apparent `setCanFrontBlowerUpDown(int)` sender. The earlier
+direct type-`0x34`, ID-`0x10` records remain physically unverified. The
+other named stock paths concern head-unit cooling, factory enable or remote
+climate start. A passive capture of a real front-blower button transition
+remains the next evidence-changing step, once a receive-only CAN link can be
+configured and restored safely. No live command was sent in this review.

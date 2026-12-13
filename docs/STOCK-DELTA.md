@@ -813,3 +813,15 @@ controller acknowledgement. The two successful D-Bus returns therefore do
 not prove BCM reception or door actuation. No guessed MOF message was
 deployed or sent. These traces are documented in detail in the private
 repository; the four DLT slices from the failed trial remain private.
+
+An isolated offline review of the stock Home binary found that its apparent
+`setCanFrontBlowerUpDown(int)` sender has no direct call site, pointer
+reference, relocation or metaobject entry. It is unreachable in this build.
+The two reconstructed `0x34/0x10` records are byte-exact but still have no
+demonstrated vehicle effect. Other named stock interfaces concern head-unit
+cooling, factory enable, or remote climate start rather than an ordinary
+front-blower step. The candidate `0x56A` front-blower readback is unavailable
+on the current boot because the CAN netdevs are down without a configured
+bitrate. The next useful observation is a passive capture across a genuine
+fan-button press once the receive-only CAN route has a qualified link setup
+and restoration procedure.

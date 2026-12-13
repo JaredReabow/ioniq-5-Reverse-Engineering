@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: confirm offline that Home's apparent front-blower sender has no
+  caller or metaobject entry in this build; the direct `0x34/0x10` pair remains
+  physically unverified.
+- To do: qualify a receive-only CAN link setup and restoration, then capture
+  a genuine fan-button press with independent blower readback.
+
 - Done: integrate three bounded offline traces of the stock remote-door
   producer, queue/dispatcher and MICOM UART path after two attended Lock
   commands returned without a reported or observed door transition.

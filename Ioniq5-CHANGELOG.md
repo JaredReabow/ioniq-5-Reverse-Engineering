@@ -11,6 +11,8 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Trace the stock MQTT queue producer, remote app dispatcher and MICOM UART
   method offline. Record why a D-Bus return is not a controller acknowledgement
   and why a verified local stock door request cannot yet be built.
+- Record the offline finding that Home's apparent front-blower sender is
+  unreachable in this build; keep the direct fan frames unqualified.
 
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 

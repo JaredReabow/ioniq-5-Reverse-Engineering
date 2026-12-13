@@ -7766,3 +7766,14 @@ The private repository holds the exact frame hashes and bounded traces.
   climate response was established. The WiFi radio was associated to its
   hotspot but had lost its IPv4 lease and default route; WAN reachability was
   not inferred from the application's relay status.
+
+## 2026-12-13 — WiFi and Global SSH restored
+
+- A single reassociation through the existing WiFi station owner completed
+  a fresh WPA handshake. The running DHCP client subsequently rebound the
+  prior hotspot IPv4 lease. No static address was added; the attempted
+  temporary address test found the DHCP address already present and exited.
+- The WiFi default route, one public ping, DNS resolution and an outbound
+  TCP connection succeeded. The Global SSH roster then showed the head unit
+  online, and an MCP SSH command returned root UID 0. Wired SSH and the
+  read-only root mount were preserved.

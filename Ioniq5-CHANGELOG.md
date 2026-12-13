@@ -3,6 +3,13 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — WiFi and Global SSH recovery — 2026-12-13
+
+- Record one reassociation through the existing WiFi station owner, after
+  which its running DHCP client rebound the previous hotspot lease.
+- Verify WLAN route, public ICMP, DNS and TCP connectivity and an actual
+  Global SSH MCP root command, while preserving the wired SSH paths.
+
 ## Unreleased — Connect 0.76.29 vent controls — 2026-12-13
 
 - Publish the 0.76.29 source actions for all six previously qualified vent

@@ -221,3 +221,14 @@ snapshot. Stock status showed ACC and engine on. The WiFi radio remained
 associated to its hotspot, while `wlan0` had no IPv4 address or default route
 after a lost DHCP lease. Neither off-vehicle availability nor WAN climate
 start is established by this field update.
+
+### WiFi recovery observation
+
+One reassociation through the existing station owner completed a fresh WPA
+handshake. The running single DHCP client later rebound its prior hotspot
+IPv4 lease. A temporary address test made no change because DHCP had
+already installed the address. The default route selected `wlan0`; one
+public ping, DNS resolution and one outbound TCP connection succeeded.
+Global SSH Connect then listed the head unit online and completed an MCP
+SSH command as root. This establishes WiFi Internet and Global SSH on this
+boot. It does not establish their availability with the vehicle off.

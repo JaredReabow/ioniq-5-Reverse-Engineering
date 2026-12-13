@@ -268,9 +268,11 @@
 
 - [x] Install and live-load Connect 0.76.29 with six named vent actions;
   observe Face selection and Windshield + Feet restoration on the display.
-- [ ] Restore hotspot DHCP/IPv4 and verify WiFi route, DNS and one outbound
+- [x] Restore hotspot DHCP/IPv4 and verify WiFi route, DNS and one outbound
   connection before claiming WAN access on this boot.
 - [ ] Observe head-unit and WiFi availability with the car intentionally off;
   the current on-state snapshot does not answer that question.
 - [ ] Capture a genuine remote climate START transaction and physical result
   before claiming cabin climate activation from WiFi WAN with the car off.
+- [x] Verify the Global SSH head-unit route with a live MCP root command
+  after WiFi's DHCP lease returned.

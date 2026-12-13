@@ -1062,6 +1062,10 @@ success and root remained read-only. The pinned combined-stack checker
 both wired SSH routes, Global SSH, and Connect 0.76.27. On the new boot,
 Wi-Fi reached the Internet through `wlan0` and DNS resolved. The owner
 confirmed Home, Connect, Map, WiFi, Battery and Tweaks opened normally.
+While parked, the owner selected a nearby Australian destination and
+confirmed Map calculated a route and displayed guidance. No driven route
+was tested.
+
 The private repository retains the exact boot IDs, checker hash, commands
 and service result in `POSTBOOT_ACCEPTED_20261213.md`.
 
@@ -1073,3 +1077,12 @@ confirm flap position. The owner's observation establishes physical
 movement, while exact earlier request IDs and timestamps are unavailable.
 This result does not resolve the interior Unlock regression after Connect
 Lock or establish cabin fan actuation.
+
+Connect 0.76.27 exposes 33 on-device catalogue actions, but source review
+found live dispatch adapters for only `door.lock`, `charge.port.open`, and
+`charge.port.close`. The 34th shared-catalogue action, `door.unlock`, is
+filtered out. Visible fan controls return `FAN_LIVE_UNSUPPORTED` without
+dispatch. The remaining climate, charge, window, power, lights, heating,
+defrost and preconditioning actions are simulations. A simulated completion
+must not be reported as vehicle actuation. The local capability wording
+that implies fan is live is a source defect to correct.

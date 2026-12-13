@@ -1,6 +1,7 @@
 # IONIQ 5 public research status
 
 - To do: replace Connect's non-dispatching fan placeholder with a proven stock actuator and displayed-level readback.
+- To do: correct Connect's live/simulation wording; only Lock and charge-port Open/Close dispatch hardware requests in 0.76.27, while 30 other visible actions do not.
 
 - Done: deploy Connect's stock queue Lock route and verify local acceptance.
 - Done: observe matching camera lock-indicator and fresh stock-status transitions in a stock Unlock to Connect Lock pair.
@@ -8,6 +9,7 @@
 - To do: fix the manual interior Unlock regression after the remote pair; an off/key/on cycle restored it, but routine remote-door use is not qualified.
 - To do: expose Unlock in a new Connect agent and immutable UI generation after the manual-control regression is fixed; current 0.76.27/r5 filters and rejects it in four layers.
 - Done: verify the combined stack after one distinct, attended cold boot; checker 1.4.9 passed 16/16 and owner checked Home, Connect, Map, WiFi, Battery and Tweaks.
+- Done: owner-confirmed Australian Map route calculation and visible guidance while parked after the attended boot; no driven route was tested.
 - Done: owner-confirmed Connect charge-flap Open and Close, ending closed; exact request IDs were not retained and daemon sensor position remains unknown.
 
 - Done: route stock door requests via `/rc/door/on|off` through the existing queue and observe four fresh software `true -> false -> true` sequences.

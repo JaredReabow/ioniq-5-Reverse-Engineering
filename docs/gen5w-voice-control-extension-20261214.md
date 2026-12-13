@@ -26,8 +26,10 @@ capability values and tailgate-close support value without modifying AppVH.
 The candidate retains the stock 544,576-byte length, with SHA-256
 `27454fa23c9e4e4e79fbef93879869d917bf5f0b666e36e711c988d80e471219`.
 Its parser tests pass. A reversible `/run` file-bind helper is prepared, but
-neither the bind nor a voice-service reload has been qualified on the head
-unit. Accepting an intent does not establish hardware actuation.
+its first live preflight refused because the head unit's read-only `/vr`
+mount is shared. No file bind or voice-service reload occurred. The helper
+needs a separately tested, reversible private mount layer before activation.
+Accepting an intent does not establish hardware actuation.
 
 The owner confirmed that stock voice **Open tailgate** physically worked.
 The capture shows a single MICOM passthrough for CAN `0x04A1`, DLC 8,
@@ -36,6 +38,14 @@ voice **Close tailgate** was recognised but returned unsupported before a
 vehicle request. No stock close frame has been captured. The owner closed
 the tailgate with its normal control. The close action remains unavailable
 pending a genuine request capture and physical verification.
+
+In a later attended test, a brief press of the normal tailgate button did
+not move it; about a one-second hold opened it. Another hold closed and
+latched it. Two 60-second receive-only Comma 3 logs covering these actions
+were preserved privately with hashes. The Comma-visible CAN buses did not
+contain the known head-unit tailgate-open request ID `0x4A1` or candidate
+tailgate status ID `0x318`. This confirms normal-button operation but does
+not reveal the close request on the required head-unit/body-CAN segment.
 
 Read-only AppVH disassembly identified a separate close route,
 `SendCANSignal(13, 2, 1)`, adjacent to open's `(13, 1, 1)`. The tailgate

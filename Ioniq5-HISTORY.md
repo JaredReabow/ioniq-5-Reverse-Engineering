@@ -7777,3 +7777,11 @@ The private repository holds the exact frame hashes and bounded traces.
   TCP connection succeeded. The Global SSH roster then showed the head unit
   online, and an MCP SSH command returned root UID 0. Wired SSH and the
   read-only root mount were preserved.
+
+## 2026-12-13 — stock remote-climate request audit
+
+- Reconstruct the inbound climate request discriminator, client IDs and JSON
+  nesting from retained stock binaries. Publish a corrected unsent Connect
+  0.76.30 builder; leave the verified head-unit installation at 0.76.29.
+- Record that the vehicle remains on and no genuine factory climate-start
+  transaction or vehicle-off response has been observed.

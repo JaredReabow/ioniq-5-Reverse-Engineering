@@ -17337,3 +17337,9 @@ The following entries describe a parallel research branch and its own version nu
   physical lock transition occurred.
 - Record the confirmed synthetic CAN bitrate limitation and the fan
   readback path; physical fan actuation remains unverified.
+
+## 2026-12-13 — remote-climate request structure
+
+- Document stock `/evc/startFATC` request framing and separate seat command
+  JSON nesting. Distinguish the corrected Connect source from the installed
+  0.76.29 agent and the still-unverified off-car WAN behavior.

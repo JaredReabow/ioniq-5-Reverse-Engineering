@@ -276,3 +276,10 @@
   before claiming cabin climate activation from WiFi WAN with the car off.
 - [x] Verify the Global SSH head-unit route with a live MCP root command
   after WiFi's DHCP lease returned.
+
+## Remote-climate request audit — 2026-12-13
+
+- [x] Reconstruct and document the stock inbound climate frame and JSON
+  structure; publish the corrected, unsent Connect 0.76.30 source builder.
+- [ ] Capture a genuine factory request and vehicle-off behavior before
+  installing or claiming working off-car WAN climate control.

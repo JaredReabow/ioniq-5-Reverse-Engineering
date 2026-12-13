@@ -232,3 +232,17 @@ public ping, DNS resolution and one outbound TCP connection succeeded.
 Global SSH Connect then listed the head unit online and completed an MCP
 SSH command as root. This establishes WiFi Internet and Global SSH on this
 boot. It does not establish their availability with the vehicle off.
+
+## Stock remote-climate request audit, 2026-12-13
+
+Static analysis of retained TmsRemoteApp and MOFManager binaries found that
+`/evc/startFATC` uses a 0x430-byte inbound request frame with discriminator
+`0x0b`, client `0x26b` for start and `0x26c` for stop. The JSON dispatcher
+expects `uri` and an object `body`; the seat heater states are in
+`seatHeaterVentInfo`, while seat commands are in a distinct `seatHeaterVentCMD`
+object. Connect 0.76.30 corrects its local, unsent frame builder for those
+structural findings. Its agent was **not** installed on the vehicle during this
+audit; the live installation remains 0.76.29. No genuine factory remote-climate
+request or vehicle-off actuation has been captured. The owner has left the
+vehicle on, so WiFi availability after shutdown and off-car WAN climate remain
+unverified.

@@ -63,3 +63,12 @@ also marks vehicle-control availability as model dependent.
 This note reports observed recognition, static binary analysis and the
 offline candidate separately. It does not claim working window or
 tailgate-close actuation.
+
+On 2026-12-14 the updated 1.2.0 ephemeral LPTE helper passed live read-only
+`preflight` and `plan`. It verified the stock and candidate file hashes,
+AppVH, AppSDS, AppNavi and BusyBox, and found the original read-only `/vr`
+mount with `shared:22` propagation and no candidate bind. Its proposed
+transaction creates a private self-bind layer before mounting the candidate
+file, with mount-ID-checked rollback. The helper and candidate are staged;
+no `/vr` mount, voice process or voice behavior was changed. The physical
+voice-command test remains open.

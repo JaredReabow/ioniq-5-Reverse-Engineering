@@ -25,6 +25,11 @@ tests qualified the relative fan adapter on a prior build. The relay is not
 exposed as an independent public WAN service, and vehicle-off climate start
 is not implemented. See [Connect dispatch](CONNECT-07632-SIGNED-CLIMATE-DISPATCH-20261214.md).
 
+Connect source version 0.76.34 corrects the optional web client's mixed
+live/simulation labels, with full Go and focused browser tests passing.
+It is source-only: the installed head-unit agent and M1 relay remain 0.76.32,
+and no new vehicle command or physical effect was tested for this UI change.
+
 The Global SSH owner preflight recovered a provably stale marker on a later
 boot; the enrolled client returned root, with both wired SSH listeners still
 working. An unexplained additional boot ID was observed during the controlled

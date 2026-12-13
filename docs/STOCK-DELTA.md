@@ -1008,3 +1008,34 @@ records already returned from D-Bus without a displayed level change.
 No new fan command was sent. A synchronized passive capture of one stock
 fan-up and fan-down transition, with displayed levels and external CAN
 status, is needed before replaying a candidate.
+
+## Owner-confirmed physical door actuation, 2026-12-13
+
+An owner-attended trial at the parked, powered-on car established physical
+door movement. Two wired root SSH routes authenticated before testing; the
+head-unit root remained read-only and Home plus country-12 AppNavi were
+running. A pinned sender placed one `/rc/door/on` Unlock request into the
+existing MOFManager queue. Fresh stock `doorLock` changed from true to
+false, and the owner confirmed the physical locks unlocked. The installed
+Connect 0.76.27 local endpoint then placed one `/rc/door/off` Lock request
+through its stock queue adapter. Fresh stock `doorLock` returned true, and
+the owner confirmed the physical locks locked. The final observed state
+was locked; no camera was used in this trial.
+
+The successful Lock POST used staged BusyBox `wget`; an earlier `curl`
+attempt exited before sending because `curl` is absent from this head unit.
+The private live receipt retains the exact one-time request IDs, sender
+hashes, frame hash, command lines, timestamps and responses. The queue
+record uses stock type `0x0b` and status `0xc8`; local Connect completion
+means dispatch, while physical effect was established independently by
+the owner's observation. This trial qualifies this door pair on the
+current boot, not fan actuation, unattended control, or cold-boot recovery.
+
+The trial also exposed a manual-control regression. While the car remained
+on, its interior Lock button still actuated audibly, but interior Unlock
+did nothing. Fresh stock status still reported locked. The owner turned
+the car off, used the physical key, turned it on again, and confirmed the
+interior Unlock button worked again. No further remote door command was
+sent. The physical remote transitions are proven for this trial, but
+normal-control coexistence is not; the door feature is not operationally
+qualified until this lifecycle issue is traced and corrected.

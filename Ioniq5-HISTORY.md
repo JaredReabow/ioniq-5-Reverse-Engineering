@@ -7664,3 +7664,8 @@ The private repository holds the exact frame hashes and bounded traces.
 ## 2026-12-13 — Fan adapter evidence boundary
 
 - The current Climate page showed fan level 1. Connect 0.76.27's fan adapter was inspected and returns `FAN_LIVE_UNSUPPORTED` without dispatching a vehicle command; no redundant live request was sent. A byte-backed actuator and independent level readback remain necessary.
+
+## 2026-12-13 — Owner-confirmed physical door pair
+
+- A pinned stock queue request physically unlocked the parked car, and installed Connect 0.76.27 physically locked it again. Fresh stock status followed true → false → true, and the owner confirmed both movements. The head unit lacked `curl`; staged BusyBox `wget` sent the successful Connect Lock POST. No camera was used. The private live receipt contains the exact spent IDs, hashes, commands and timing.
+- After the pair, the interior Lock button still actuated but interior Unlock did nothing while the vehicle was on. The owner restored normal interior Unlock by switching off, using the key, and switching on. No more remote request was sent. Physical actuation is proven, but routine use is not qualified.

@@ -5,6 +5,13 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Owner-attended physical Unlock through the stock queue sender and Lock
+  through installed Connect 0.76.27 both succeeded. Fresh status followed
+  both transitions and ended locked; no camera was used for this trial.
+  Interior Unlock then stopped responding while the car was on and was
+  restored by an off/key/on cycle. Door control remains unqualified for
+  routine use.
+
 - Confirm the 0.76.27 fan adapter is a non-dispatching placeholder; no
   live cabin fan actuation is claimed.
 

@@ -7813,3 +7813,10 @@ The private repository holds the exact frame hashes and bounded traces.
   Its Hyundai map identifies source 5 as logical E-CAN on the second Panda.
   Preserve the separate unknowns of physical wiring, sender and first-byte
   generation; do not infer a working steering control from the bus label.
+
+## 2026-12-13 - Test 0x418 steering readback lead
+
+- Compare a third-party DBC's `0x418` steering heat state byte against the
+  retained stock On/Off bracket. The byte stayed `01` and the full frame was
+  unchanged across the Off press, so do not use this label as confirmed
+  steering heat feedback on this vehicle.

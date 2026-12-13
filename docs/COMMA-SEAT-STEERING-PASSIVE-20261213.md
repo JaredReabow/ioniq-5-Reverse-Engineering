@@ -62,3 +62,15 @@ local bus 1, called E-CAN by this installed openpilot configuration. This
 names the logical observed bus; it does not prove the physical harness
 conductor, sender, checksum or suitability of transmitting there. No CAN
 frame was sent for this check.
+
+## Rejected third-party 0x418 state label
+
+The [Sterlingarcher2525 IONIQ 5 DBC](https://github.com/Sterlingarcher2525/ioniq5-can/blob/main/dbc/I5_with_torque_pids.dbc)
+labels decimal ID 1048 (`0x418`) byte 2 as a steering heat On/Off state.
+The retained comma segments 89, 90, 147 and 148 show `0x418` only on source 5,
+with byte 2 fixed at `01`. In segment 90, the full payload was unchanged from
+09:49:05.633 through 09:49:25.614 UTC, spanning the documented stock Off press
+at 09:49:17.763. Its proposed state field therefore did not track the
+observed transition and is not qualified as live feedback for this car.
+Segments 147/148 do not contain an exact later stock On/Off bracket. The next
+capture still needs two isolated stock cycles with exact press timestamps.

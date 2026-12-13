@@ -842,3 +842,10 @@ an exact way to return a configured interface to its prior unconfigured
 state. No bitrate was guessed and no live interface change was made in this
 review. The next bounded decision is an offline trace of the driver's CAN
 registration and restoration behavior.
+
+At a further read-only check on 2026-12-13, the pinned 1.4.8 software
+acceptance script again passed all 16 installed checks. `wlan0` remained
+the external route; one bound IPv4 ping received a reply and DNS resolved.
+Home and country-12 AppNavi were running, root was read-only, and both wired
+SSH listeners remained present. This was no physical screen or actuator
+test; no vehicle command, reboot, remount or SSH change was made.

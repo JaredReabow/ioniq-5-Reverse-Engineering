@@ -34,5 +34,7 @@ a restart loop because its persisted core-owner marker referenced a dead
 process. With the service stopped and no client process present, the marker
 was preserved by atomic rename and the existing service started once. The
 head unit returned online and accepted an authenticated command. A guarded
-boot-time repair and another reboot test are required before claiming
-automatic Global SSH persistence.
+boot-time repair and another reboot test were still required at the time
+of this receipt. They are now documented separately in
+`GSC-OWNER-PREFLIGHT-LIVE-RECEIPT-20261214.md`: the later boot did
+automatically preserve a stale marker and restore authenticated access.

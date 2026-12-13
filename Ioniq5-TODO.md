@@ -307,4 +307,6 @@
 - [x] Install Connect 0.76.32 only after its pinned package, storage plan and
   rollback transaction pass; retain the previous release and receipt.
 - [ ] Qualify the new relay climate path with a separate observed command.
-- [ ] Qualify automatic Global SSH owner-marker recovery on a later reboot.
+- [x] Qualify automatic Global SSH owner-marker recovery on a later reboot.
+- [ ] Investigate the unexplained extra boot ID during that controlled
+  reboot; retain the two-boot timeline until its cause is evidenced.

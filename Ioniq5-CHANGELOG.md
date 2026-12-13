@@ -3,6 +3,12 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — automatic Global SSH owner recovery — 2026-12-14
+
+- Record the guarded versioned owner-marker preflight, exact root and wired
+  route gates, service-only restart, automatic stale-marker preservation on
+  reboot, and the unexplained extra boot event.
+
 ## Unreleased — WiFi and Global SSH recovery — 2026-12-13
 
 - Record one reassociation through the existing WiFi station owner, after

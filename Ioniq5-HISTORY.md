@@ -7843,3 +7843,17 @@ The private repository holds the exact frame hashes and bounded traces.
   Australian AppNavi and Home returned. Global SSH required a guarded manual
   stale-owner-marker recovery; automatic recovery is still open. Record the
   exact evidence boundary in `docs/CONNECT-07632-LIVE-RECEIPT-20261214.md`.
+
+## 2026-12-14 - Global SSH automatic owner recovery installed
+
+- Correct the installer for the firmware's `/dev/root` alias and exact
+  `179:5` ext4 root mapping; verify systemd 225 drop-in syntax. Seven
+  fake-root tests and the corrected live read-only plan pass.
+- Install one additive preflight and systemd drop-in, retaining wired SSH,
+  Home and AU AppNavi and restoring root read-only. A service-only restart
+  returns authenticated remote root access.
+- After a controlled reboot, record an unexpected additional boot. On the
+  later boot, the preflight automatically preserves a newly stale marker,
+  the remote service stays online, both wired routes authenticate, WiFi
+  reaches the Internet and the stack checker passes 16/16. See
+  `docs/GSC-OWNER-PREFLIGHT-LIVE-RECEIPT-20261214.md`.

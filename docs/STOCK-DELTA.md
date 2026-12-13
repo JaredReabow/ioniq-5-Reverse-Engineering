@@ -832,3 +832,13 @@ caches that value and emits two fixed `SetCCANMicomRecv(ay)` records for
 the broader climate-start operation. Neither outgoing record encodes the
 requested blower level. This path cannot be treated as a standalone,
 verified fan-speed command; no live remote-climate request was sent.
+
+An offline kernel review bounded the passive SocketCAN capture route.
+`can0` through `can2` are synthetic MICOM bridge netdevs. Their `ndo_open`
+requires configured bit timing, and a previous live `ip link set can0 up`
+returned `EINVAL` with no bitrate set. The retained evidence does not pin
+whether this bridge exposes bit-timing constants or a default bitrate, nor
+an exact way to return a configured interface to its prior unconfigured
+state. No bitrate was guessed and no live interface change was made in this
+review. The next bounded decision is an offline trace of the driver's CAN
+registration and restoration behavior.

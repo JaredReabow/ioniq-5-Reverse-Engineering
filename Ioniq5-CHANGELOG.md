@@ -14,6 +14,8 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Record the offline finding that Home's apparent front-blower sender is
   unreachable in this build; keep the direct fan frames unqualified.
 - Record the stock remote-climate `airCtrl` trace and its fan-only no-go.
+- Bound the synthetic CAN receiver link-up and exact rollback gap without
+  changing a live interface.
 
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 

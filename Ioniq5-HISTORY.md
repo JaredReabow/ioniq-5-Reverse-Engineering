@@ -7598,3 +7598,13 @@ request shape. The field is cached, while the traced branch emits fixed
 climate-start records that do not encode the requested level. This is a
 broader remote climate operation and not a verified standalone fan-speed
 control. No live request or vehicle command was sent for this lead.
+
+## 2026-12-13 — Passive CAN capture boundary
+
+An isolated offline review found the CAN netdevs are synthetic MICOM bridge
+receivers. Their open path requires bit timing, but the retained evidence
+does not establish the bridge's accepted bitrate inputs or an exact way to
+restore a configured interface to its prior unconfigured state. The prior
+live link-up attempt had returned `EINVAL`; no bitrate or live interface
+change was made in this review. The kernel registration remains the next
+bounded offline decision before a passive fan-button capture.

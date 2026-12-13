@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: bound the passive `can0` route to a synthetic MICOM netdev that
+  requires bit timing before link-up; no exact restore-to-unconfigured
+  procedure is proven.
+- To do: trace the kernel CAN registration and restoration behavior offline
+  before changing the live interface for a fan-button capture.
+
 - Done: trace stock `/evc/startFATC` `airCtrl` offline; the recovered
   outgoing records are fixed climate-start frames, not a qualified
   standalone fan-speed command.

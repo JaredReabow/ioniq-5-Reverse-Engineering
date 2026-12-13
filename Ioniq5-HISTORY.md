@@ -7792,3 +7792,10 @@ The private repository holds the exact frame hashes and bounded traces.
   including current SCOURGE 6/6, Home/AppNavi, WiFi, SSH and Connect pins.
 - Record the associated-without-lease WiFi failure and the single
   reassociation that restored the existing DHCP client's WAN route.
+
+## 2026-12-13 - Additive owner WiFi lease recovery
+
+- Install a separate, rate-limited WiFi lease watchdog timer on the physical
+  unit after 57 local synthetic tests passed. The existing owner station and
+  wired SSH were preserved; the lease and root read-only state remained intact.
+- Record that real stall recovery and post-reboot behavior remain unverified.

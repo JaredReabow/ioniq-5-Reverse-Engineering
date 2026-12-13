@@ -288,5 +288,13 @@
 
 - [x] Run the updated Connect 0.76.29 current-state checker on the head unit;
   all 16 read-only checks passed.
-- [ ] Qualify a bounded WiFi no-lease recovery watchdog before installing it;
-  the hotspot-side cause remains unknown.
+- [x] Qualify the bounded WiFi no-lease recovery policy in synthetic tests and
+  install its additive timer; the hotspot-side cause remains unknown.
+
+## Owner WiFi recovery follow-up - 2026-12-13
+
+- [x] Install a separately timed, rate-limited lease watchdog without changing
+  the existing station or wired SSH.
+- [x] Confirm two scheduled timer runs preserve WiFi, wired SSH and root RO.
+- [ ] Qualify a naturally occurring lease-stall recovery and post-reboot timer
+  operation on the physical unit.

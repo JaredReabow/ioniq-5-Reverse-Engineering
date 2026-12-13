@@ -264,3 +264,14 @@ allowed the existing client to obtain a lease again; WiFi routing, DNS and
 Global SSH then worked. The precise hotspot-side failure is unproven. A
 bounded recovery watchdog is being developed offline and is not part of the
 installed release.
+
+### Later WiFi recovery update
+
+The private Ioniq-5 branch now contains a tested, single-flight lease
+watchdog. A small, additive systemd timer was installed on the head unit
+without replacing its existing WiFi owner or changing wired SSH. At
+installation, the timer was active and enabled, two one-shot runs exited
+successfully, the Juicy Interwebs DHCP lease remained present, and root was
+returned read-only. A naturally occurring lease stall and cold-boot recovery
+are not yet qualified. Exact transfer hashes, command and rollback are kept
+in the private `docs/firmware/WIFI_LEASE_RECOVERY_AUDIT_20261213.md`.

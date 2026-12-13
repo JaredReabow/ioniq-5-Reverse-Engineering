@@ -17348,3 +17348,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Document 16/16 live read-only checks and a normal stock Climate compositor
   frame after Connect 0.76.29, plus the observed WiFi lease recovery boundary.
+
+## WiFi lease watchdog installed - 2026-12-13
+
+- Document the additive owner WiFi recovery timer and its verification scope.

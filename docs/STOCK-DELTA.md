@@ -886,9 +886,11 @@ One live type-`0x0b` Lock request reached the stock
 door status remained locked. The same bounded trace reported `ACC=1` and
 `IGN=1`. The deciding value is an internal normal-start flag, with no
 exported local setter. No lock or fan hardware actuation has been proved.
-An ignition-off test needs a period in which the head unit remains powered
-and reachable, plus fresh status and camera verification. The head unit
-was left running with root read-only and Home/AppNavi intact.
+Later byte-level review corrected the ignition interpretation: the deciding
+field is a one-way boot latch, so switching ignition off does not clear it
+within the process lifetime. The recognized `/rc/door/off` alias bypasses
+this one URI-specific refusal without a memory patch. The head unit was
+left running with root read-only and Home/AppNavi intact.
 
 An independent fan readback trace found that the stock Home consumes its
 blower level from the synthetic SocketCAN interface. The recovered kernel
@@ -896,3 +898,24 @@ driver has no valid bitrate setup path, so that interface cannot be used
 for passive capture on this build. The ordinary remote-climate start path
 does not encode an absolute blower level in its traced outbound records.
 An external passive CAN capture is the next evidence-changing fan step.
+
+## Stock door aliases and camera discrepancy, 2026-12-13
+
+The `0x0b` stock queue accepted `/rc/door/on` (client `0x259`) and
+`/rc/door/off` (client `0x25a`). A bounded trace observed `TmsRemoteApp`
+dispatch to `RemoteDoorLockUnlockCommand` and a stock `SetCANMicomRecv`
+`0x04A2` pulse. Three bounded Unlock/Lock trials produced fresh TMS
+`doorLock:true -> false -> true` status sequences. The third trial kept a
+15-second observation window; during its fresh `doorLock:false` interval,
+the MacBook Air camera still showed the orange lock indicator lit. Thus the
+queue and stock-to-CAN command path is established, but physical lock
+actuation is **not verified**. The indicator/status discrepancy remains open.
+The final fresh status was `doorLock:true`; root stayed read-only and
+AppNavi/Home remained running. Detailed transaction IDs, hashes, and
+timings are retained in the private live receipt.
+
+The local faceplate key 316 only opens the Climate UI. The sole recovered
+front-blower command builder has no caller in this Home build. The stock
+remote-climate `airCtrl` value is cached but is not encoded as an absolute
+fan level in the traced outbound records. No physical fan-speed transition
+has been verified.

@@ -7635,3 +7635,9 @@ under its internal `normal start` state. Fresh stock status and the camera
 showed the vehicle remained locked. No physical door or fan actuation was
 demonstrated; the head unit's Home and AU navigation processes remained up.
 The private repository holds the exact frame hashes and bounded traces.
+
+## 2026-12-13 — Stock door alias live qualification
+
+- The recognized `/rc` door aliases bypassed the one-URI `normal start` refusal. The stock handler emitted `SetCANMicomRecv` and three bounded trials returned fresh software status `true -> false -> true`.
+- A camera screenshot during fresh `doorLock:false` showed the orange lock light lit. Physical door movement is not established; the final fresh status was locked. Root remained read-only and Home/AppNavi stayed running.
+- The stock boot latch was corrected in the analysis; ignition-off alone does not clear it. The local Climate launch key and remote climate start do not qualify as a physical front-blower step.

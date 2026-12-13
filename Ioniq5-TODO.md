@@ -1,5 +1,10 @@
 # IONIQ 5 public research status
 
+- Done: route stock door requests via `/rc/door/on|off` through the existing queue and observe three fresh software `true -> false -> true` sequences.
+- To do: resolve why the orange camera lock indicator remained lit during a fresh `doorLock:false` interval; verify actual latch movement or independent BCM state before calling door actuation complete.
+- To do: obtain a qualified cabin blower actuator and independent fan-level readback; key 316 only opens Climate and the remote-climate `airCtrl` path is not a standalone fan command.
+
+
 - Done: recover the exact stock kernel offline and confirm the synthetic
   CAN netdevs cannot be brought up with `ip` because they have no bit-timing
   configuration path.

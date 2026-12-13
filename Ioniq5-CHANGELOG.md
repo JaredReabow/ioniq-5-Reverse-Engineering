@@ -11,6 +11,8 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Record the stock front-seat heat/ventilation pulse mapping from an
   attended, receive-only comma capture; keep steering heat attribution
   provisional.
+- Record stock Climate-button pulses and the corrected vent run,
+  retaining unresolved direction mapping and original-log hashes.
 
 - Correct the stock remote-climate note: `airCtrl` is not encoded by
   either inspected emitter, while a separate climate field may populate

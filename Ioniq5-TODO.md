@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: receive-only capture of stock Sync, Heat, A/C, Driver Only,
+  Climate Off, Auto, and corrected vent-direction actions; see
+  `docs/COMMA-CLIMATE-BUTTONS-PASSIVE-20261213.md`.
+- To do: independently identify six vent states and the actuator-side
+  bus before making the observed pulses into live Connect controls.
+
 - Done: capture all 16 stock front-seat heat and ventilation taps as
   ordered `0x4A2` pulses. Two `0x4BF` pulses are provisional steering
   heat candidates; see `docs/COMMA-SEAT-STEERING-PASSIVE-20261213.md`.

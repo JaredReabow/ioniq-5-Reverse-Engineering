@@ -7715,3 +7715,13 @@ The private repository holds the exact frame hashes and bounded traces.
   No CAN command was sent and no independent seat-state feedback was
   qualified. Exact payload mapping is in
   `docs/COMMA-SEAT-STEERING-PASSIVE-20261213.md`.
+
+## 2026-12-13 — Passive stock Climate button capture
+
+- The owner pressed Sync, Heat, A/C, Driver Only, Climate Off, Auto,
+  and vent directions; the first vent section was excluded because of
+  a mistaken press. A corrected vent run was logged separately.
+- Receive-only comma segments 98–100 were SHA-verified and retained
+  privately. `0x4A0`, `0x41D`, and `0x49F` pulses aligned with the
+  early controls. The corrected run did not yield a reliable one-to-one
+  map for all six directions. No command was transmitted.

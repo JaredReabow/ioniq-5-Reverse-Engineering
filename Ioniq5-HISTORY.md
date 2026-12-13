@@ -7735,3 +7735,19 @@ The private repository holds the exact frame hashes and bounded traces.
 - Original segments 108–109 were SHA-verified and retained privately.
   No CAN command or head-unit modification was made. Details are in
   `docs/COMMA-TEMPERATURE-PASSIVE-20261213.md`.
+
+## 2026-12-13 — Live climate actuation from the head unit
+
+- The owner watched the physical vehicle during head-unit commands that
+  passed through the stock MICOM receive service. Fan and temperature
+  stepping, both front seats' heat and ventilation, Sync, Heat, A/C,
+  Driver Only, Climate Off, Auto, and all six vent directions produced the
+  reported display or indicator changes. Connect 0.76.28 carried the fan
+  and temperature steps over its local HTTP surface, and comma source 5
+  independently read the level and setpoint changes back.
+- The owner confirmed the final dashboard at fan level 3 and 22 °C after
+  the restoration commands, matching comma segment 200. A steering-wheel
+  heat command returned locally but never changed the indicator, so that
+  control remains unqualified. No off-vehicle or WAN climate control was
+  established. Raw capture segments stay outside Git; the published record
+  is `docs/LIVE-CLIMATE-ACTUATION-20261213.md`.

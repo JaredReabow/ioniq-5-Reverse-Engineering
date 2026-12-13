@@ -3,6 +3,22 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — Live climate actuation — 2026-12-13
+
+- Publish `docs/LIVE-CLIMATE-ACTUATION-20261213.md`: the proven MICOM
+  `0x049F` assert/release form, the four relative fan and temperature
+  records, and all six vent direction mode bytes.
+- Record owner-confirmed physical transitions for front-seat heat and
+  ventilation, Sync, Heat, A/C, Driver Only, Climate Off, Auto and every
+  vent direction from the head-unit command path.
+- Record Connect 0.76.28 fan and temperature stepping as physical results
+  with independent CAN readback: fan 3→4→3, temperature 22.5→23→22 °C,
+  restored to level 3 and 22 °C, with comma segment 200 matching.
+- Record the steering-wheel heat command as a local success and a physical
+  failure; the `0x4BF` candidate path remains unqualified.
+- State that off-vehicle Wi-Fi/WAN climate control is unresolved; the stock
+  remote `airCtrl` field is not shown to reach an outbound blower record.
+
 ## Unreleased — Connect stock queue route — 2026-12-13
 
 - Extend passive fan capture to the stock Climate slider and the full

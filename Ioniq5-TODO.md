@@ -246,3 +246,20 @@
   verify one physical door transition through fresh status and camera.
 - [ ] Obtain a passive external CAN blower capture or another verified
   level readback, then identify and verify a fan actuation command.
+
+## Live climate actuation — 2026-12-13
+
+- [x] Qualify relative fan and temperature stepping through the live
+  head-unit command path with owner-observed display changes and independent
+  `0x384`/`0x380` CAN readback; restore fan 3 and 22 °C.
+- [x] Qualify all six vent directions from the head-unit command path.
+- [x] Qualify front-seat heat and ventilation, both seats, on and off.
+- [x] Qualify Sync, Heat, A/C, Driver Only, Climate Off and Auto from the
+  head-unit command path.
+- [ ] Isolate and qualify steering-wheel heat; the `0x4BF` candidate path
+  returned locally and did not change the indicator.
+- [ ] Capture a genuine attended remote-climate START transaction with a
+  known `airCtrl` value before claiming off-vehicle climate control over
+  Wi-Fi or WAN.
+- [ ] Re-test one fan and one temperature pair after a distinct boot and
+  record the ignition state with the result.

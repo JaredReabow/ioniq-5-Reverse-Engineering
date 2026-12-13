@@ -46,6 +46,13 @@ transaction is still under development. Available root space does not fit a
 full static client copy plus full-tree preimages; any restore must calculate
 an exact delta, preserve both wired SSH routes and return root to read-only.
 
+An isolated private branch now contains a read-only exact-delta and capacity
+planner plus a **fake-root-only** apply/rollback test core. The combined
+Global SSH module suite passed 43 tests. The core rejects the real root;
+live capacity receipts, durable crash recovery and a target-side installer
+are still required before any Global SSH restore can be attempted on this
+unit. The existing enrolled service remains the recovery route.
+
 There is no full partition image of the unit. The retained backups are
 file-level and cannot reconstruct eMMC boot areas, partition metadata or
 RPMB. A byte-identical whole-device restoration is therefore not yet

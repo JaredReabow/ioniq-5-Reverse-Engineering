@@ -49,3 +49,12 @@ adapter remains unwired. The private
 `docs/firmware/CONNECT_07632_M1_RELAY_WAN_DISPATCH_20261214.md` retains
 the exact backup, hashes, request IDs, verification and rollback sequence
 without publishing credentials.
+
+An offline audit of retained stock `TmsRemoteApp` and `MOFManager` binaries
+identifies the `/evc/startFATC` queue route and a body parser that checks
+individual keys before applying defaults. The request header's `+0x40`
+word passes its static check as `0xc8` or `0xcc`; the producer copies this
+word from its caller. No retained factory climate-start request supplies
+the actual header value or payload. Public cloud API examples cannot
+validate that in-unit frame. Vehicle-off climate start therefore remains
+unimplemented pending a genuine request capture and matched response.

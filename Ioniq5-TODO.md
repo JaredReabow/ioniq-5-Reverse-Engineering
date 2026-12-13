@@ -1,5 +1,14 @@
 # IONIQ 5 public research status
 
+- Done: integrate three bounded offline traces of the stock remote-door
+  producer, queue/dispatcher and MICOM UART path after two attended Lock
+  commands returned without a reported or observed door transition.
+- To do: obtain a genuine stock door request body from a legitimate producer
+  if one becomes available; the official app is currently unavailable.
+- To do: test a distinct confirmed-unlocked condition with the car off,
+  camera and fresh status readback; the failed Lock trials occurred while
+  the car was on.
+
 - Done: Connect agent 0.76.18 reports successful status delivery to the M1
   relay. A managed Mac service and a hash-pinned head-unit launcher now
   restore the narrow relay firewall rules on service start. Both root SSH

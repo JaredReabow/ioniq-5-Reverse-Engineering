@@ -7564,3 +7564,19 @@ status transition. A bounded passive capture during the fan press saw no
 methods or signals on the monitored MICOM CAN D-Bus interface. The public
 Gen5W_L research route and limits of applying it to this unit are recorded
 in `docs/STOCK-DELTA.md`.
+
+## 2026-12-13 — Stock Lock path boundary
+
+Three bounded offline traces identified the MQTT callback as the recovered
+MOF queue producer and found no exported local stock door method. The
+door-specific request body remains unavailable. The live MICOM service owns
+the controller UART, but its `SetCANMicomRecv(ay)` D-Bus method returns
+without a controller acknowledgement. Two attended Lock pairs returned
+without a fresh status or owner-observed lock transition. The owner later
+recalled the car was on during those trials. A subsequent camera view of
+the lit lock indicator matched fresh `doorLock:true` stock status. No
+guessed queue message was sent during this trace.
+
+One further stock-family Unlock HIGH/release pair was sent on the owner's
+request from a fresh locked baseline. Both calls exited zero; fresh status
+and the camera indicator remained locked. No Lock pulse was needed.

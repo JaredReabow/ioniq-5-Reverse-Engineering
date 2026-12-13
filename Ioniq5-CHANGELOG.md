@@ -8,6 +8,9 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 - Record owner-attended fan and Lock negative actuation results and compare
   the observed head-unit behaviour with published Gen5W_L D-Bus/MICOM
   research. The controls remain unqualified as physical actuators.
+- Trace the stock MQTT queue producer, remote app dispatcher and MICOM UART
+  method offline. Record why a D-Bus return is not a controller acknowledgement
+  and why a verified local stock door request cannot yet be built.
 
 ## 5.67.23 — Final software and Wi-Fi reachability check — 2026-12-13
 

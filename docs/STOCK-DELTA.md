@@ -782,3 +782,34 @@ Interwebs` at -39 dBm, routed external IPv4 traffic through that interface,
 received one external ping reply, and resolved DNS. The temporary checker
 copy was removed. These are point-in-time Wi-Fi and software observations;
 fan, door and charge-port physical transitions remain unverified.
+
+In an attended Lock trial, the owner manually unlocked the vehicle and a
+fresh stock status probe reported `doorLock:false`. The recovered selector
+`0x22` HIGH and release records were sent twice through the stock MICOM
+D-Bus method, once initially and once at the owner's request. Both calls
+returned, but status remained unlocked and the owner observed no movement.
+The owner then locked the vehicle normally. A later camera view showed the
+lock indicator lit, matching a fresh `doorLock:true` stock report. The
+vehicle conditions during the two failed direct trials (door closure, key
+position and vehicle power) have not been established, so a distinct
+exterior-state trial may still be informative.
+
+The owner subsequently recalled that the car was on without a key during
+those Lock trials, while describing the doors as locked. That retrospective
+description conflicts with the contemporaneous fresh `doorLock:false`
+readback; both observations are retained. A further requested Unlock pair
+from a fresh locked baseline returned twice at D-Bus, but fresh status and
+the camera indicator remained locked. No Lock pulse was needed.
+
+Three bounded offline traces of the stock binaries narrowed the failure
+boundary. The MQTT callback is the sole recovered producer of the MOF
+remote-control queue; its root request carries `uri`, `PID`, `tid` and an
+opaque `properties` body, while the downstream remote app dispatches
+`Driver`, `TID`, `uri` and `body`. No genuine door-specific body is retained,
+and the official producer is unavailable for a passive capture. No stock
+local D-Bus or socket door command was found. The live MICOM service owns
+the UART to the controller, but `SetCANMicomRecv(ay)` returns before any
+controller acknowledgement. The two successful D-Bus returns therefore do
+not prove BCM reception or door actuation. No guessed MOF message was
+deployed or sent. These traces are documented in detail in the private
+repository; the four DLT slices from the failed trial remain private.

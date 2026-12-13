@@ -983,3 +983,28 @@ Climate page rendering fan level 1 and both temperatures at 22.5°C; no fan
 command was sent. This check does not establish a later cold boot, physical
 tile taps, map guidance, or cabin/door hardware actuation. The private
 receipt records the exact checker and screenshot hashes.
+
+## Subsequent Connect and fan evidence, 2026-12-13
+
+Connect agent 0.76.27-r1 replaced its direct door pulse with one stock
+MOFManager door queue request. A bounded Unlock test changed fresh stock
+`doorLock` from true to false while the MacBook Air camera's orange locked
+indicator went dark. One Connect Lock request returned queue acceptance;
+fresh stock `doorLock` returned true and the camera indicator lit. The
+vehicle was left reporting locked. The mechanical latch was outside the
+camera frame, so this qualifies the visible indicator and received status
+transition, not direct observation of latch movement. The combined stack
+passed the pinned 16-point same-boot checker after installation. A new
+cold boot remains unverified, and the backup SSH boot unit is still the
+older one-shot version; the stronger unit is staged but not installed.
+
+Read-only tracing of the stock Home QML found a separate front-blower
+slider path: the buttons use the already-tested
+`setCANValueControl(E_SETTING_FAN_FRONT_UPDOWN, direction)`, while slider
+release calls `addTempSettings(E_SETTING_FAN_FRONT_DRAG, blowerDisp)` for
+levels 2 through 9. The latter stores a setting pair, but its path to a
+concrete outbound MICOM/CAN record has not been recovered. The button
+records already returned from D-Bus without a displayed level change.
+No new fan command was sent. A synchronized passive capture of one stock
+fan-up and fan-down transition, with displayed levels and external CAN
+status, is needed before replaying a candidate.

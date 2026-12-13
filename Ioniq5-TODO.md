@@ -6,6 +6,7 @@
 - Done: observe matching camera lock-indicator and fresh stock-status transitions in a stock Unlock to Connect Lock pair.
 - Done: qualify physical Unlock and Connect Lock movement by owner observation at the parked vehicle; fresh stock status followed both transitions and ended locked.
 - To do: fix the manual interior Unlock regression after the remote pair; an off/key/on cycle restored it, but routine remote-door use is not qualified.
+- To do: expose Unlock in a new Connect agent and immutable UI generation after the manual-control regression is fixed; current 0.76.27/r5 filters and rejects it in four layers.
 - To do: verify the combined stack after a distinct, attended cold boot.
 
 - Done: route stock door requests via `/rc/door/on|off` through the existing queue and observe four fresh software `true -> false -> true` sequences.

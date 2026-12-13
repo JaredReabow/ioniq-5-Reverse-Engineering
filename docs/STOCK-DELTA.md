@@ -1039,3 +1039,15 @@ interior Unlock button worked again. No further remote door command was
 sent. The physical remote transitions are proven for this trial, but
 normal-control coexistence is not; the door feature is not operationally
 qualified until this lifecycle issue is traced and corrected.
+
+The Connect app shows `Lock doors` in its `Doors` category, as the owner
+confirmed. It does not show Unlock because both the local capability
+response and QML page filter it, while the live allowlist and door adapter
+also reject it. The stock Unlock in the attended test came from a separate
+pinned sender. A QML-only change would not make Unlock work. The owner
+reported that the visible Connect Lock button actuates but again leaves
+interior Unlock unresponsive until off/key/on. Static review suggests a
+vehicle body-control or alarm lifecycle state; no such state was captured,
+so the cause remains a hypothesis. A passive comparison of body/alarm and
+per-door status frames across a failed interior press and the recovery is
+the next evidence-changing test.

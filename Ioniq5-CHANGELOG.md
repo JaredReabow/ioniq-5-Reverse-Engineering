@@ -5,6 +5,10 @@ belongs to the parallel Kona programme and is not modified by IONIQ work.
 
 ## Unreleased — Connect stock queue route — 2026-12-13
 
+- Correct the stock remote-climate note: `airCtrl` is not encoded by
+  either inspected emitter, while a separate climate field may populate
+  their zero-initialized `0x0587`/`0x039B` records.
+
 - Record two receive-only comma captures of owner-operated fan sequences.
   ID `0x49F` distinguished Up/Down pulses and ID `0x384` followed
   displayed levels 1–3. No remote fan actuation is claimed.

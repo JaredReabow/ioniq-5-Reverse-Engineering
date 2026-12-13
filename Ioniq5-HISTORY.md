@@ -7684,3 +7684,12 @@ The private repository holds the exact frame hashes and bounded traces.
   `docs/COMMA-FAN-PASSIVE-20261213.md` retains selected bytes, UTC times
   and hashes of original logs. No command was transmitted; cabin fan
   actuation and the head-unit transmit route remain open.
+
+## 2026-12-13 — Deeper stock remote-climate review
+
+- Read-only disassembly found `airCtrl` stored in the stock
+  `/evc/startFATC` climate block and used for logging/branching, but
+  not encoded by either inspected MICOM emitter. The earlier statement
+  that the transmitted `0x0587`/`0x039B` records are always all-zero
+  was corrected: another cached climate field can populate them.
+  No climate transaction or fan command was sent.

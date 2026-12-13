@@ -860,10 +860,13 @@ and restoration procedure.
 
 A second isolated trace checked the stock remote-climate start path. Its
 `/evc/startFATC` body includes an integer `airCtrl`, but the traced branch
-caches that value and emits two fixed `SetCCANMicomRecv(ay)` records for
-the broader climate-start operation. Neither outgoing record encodes the
-requested blower level. This path cannot be treated as a standalone,
-verified fan-speed command; no live remote-climate request was sent.
+caches that value and builds two zero-initialized `SetCCANMicomRecv(ay)`
+records for the broader climate-start operation. Later disassembly showed
+that another request-block field can populate those records, so their
+transmitted bytes are not necessarily all-zero. Neither inspected emitter
+encodes the requested blower level. This path cannot be treated as a
+standalone, verified fan-speed command; no live remote-climate request
+was sent.
 
 An offline kernel review bounded the passive SocketCAN capture route.
 `can0` through `can2` are synthetic MICOM bridge netdevs. Their `ndo_open`
@@ -967,8 +970,8 @@ front-blower command builder is reachable via Home's generic
 `setCANValueControl(action=0x23,value)` Qt dispatcher. It emits the same
 two frames that returned from D-Bus without changing the attended fan display.
 The stock remote-climate `airCtrl` value is cached but is not encoded as an absolute
-fan level in the traced outbound records. No physical fan-speed transition
-has been verified.
+fan level in the traced outbound records. No **remotely commanded**
+physical fan-speed transition has been verified.
 
 ## Integrated stack same-boot check, 2026-12-13
 

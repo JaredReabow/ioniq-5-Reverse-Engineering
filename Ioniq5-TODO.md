@@ -1,5 +1,11 @@
 # IONIQ 5 public research status
 
+- Done: trace `airCtrl` through two stock remote-climate emitters; neither
+  encodes its value in the recovered MICOM records. Correct the earlier
+  claim that their transmitted bytes are always all-zero.
+- To do: capture a genuine climate-start MICOM argument stream with a
+  known `airCtrl` if the stock producer becomes available.
+
 - Done: capture two factory fan sequences on comma CAN source 5; ID
   `0x49F` distinguished Up/Down pulses and ID `0x384` tracked levels
   1–3. Exact frames and hashes are in `docs/COMMA-FAN-PASSIVE-20261213.md`.

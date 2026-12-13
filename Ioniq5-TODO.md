@@ -189,3 +189,9 @@
   level; the one bounded status-refresh signal produced no observed CAN read.
 - [ ] Resolve nine failures from the 2026-12-13 full private local suite
   before treating it as a release gate.
+- [x] Qualify the stock door request route: type `0x0b`, status `0xc8`, JSON
+  `uri`, and the internal `normal start` NACK status 514 are now pinned.
+- [ ] Qualify a vehicle-off period with powered, reachable head unit and
+  verify one physical door transition through fresh status and camera.
+- [ ] Obtain a passive external CAN blower capture or another verified
+  level readback, then identify and verify a fan actuation command.

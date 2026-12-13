@@ -869,3 +869,30 @@ the external route; one bound IPv4 ping received a reply and DNS resolved.
 Home and country-12 AppNavi were running, root was read-only, and both wired
 SSH listeners remained present. This was no physical screen or actuator
 test; no vehicle command, reboot, remount or SSH change was made.
+
+## Door request queue and stock ignition gate, 2026-12-13
+
+The earlier note about a JSON `uri` gate described only part of the
+request frame. Subsequent static and live tracing found that type `0x11`
+is the MQTT response route, while type `0x0b` is the stock door request
+route. The request also needs status `0xc8` and a top-level `uri` in its
+NUL-terminated JSON body. A local process could reopen the existing
+MOFManager queue descriptor even though `mq_open` by name returned EACCES;
+this did not change a security policy, stock binary, or root mount.
+
+One live type-`0x0b` Lock request reached the stock
+`RemoteDoorLockUnlockCommand` handler. The handler rejected it with
+`Door Lock failure due to normal start` and NACK status 514; fresh stock
+door status remained locked. The same bounded trace reported `ACC=1` and
+`IGN=1`. The deciding value is an internal normal-start flag, with no
+exported local setter. No lock or fan hardware actuation has been proved.
+An ignition-off test needs a period in which the head unit remains powered
+and reachable, plus fresh status and camera verification. The head unit
+was left running with root read-only and Home/AppNavi intact.
+
+An independent fan readback trace found that the stock Home consumes its
+blower level from the synthetic SocketCAN interface. The recovered kernel
+driver has no valid bitrate setup path, so that interface cannot be used
+for passive capture on this build. The ordinary remote-climate start path
+does not encode an absolute blower level in its traced outbound records.
+An external passive CAN capture is the next evidence-changing fan step.

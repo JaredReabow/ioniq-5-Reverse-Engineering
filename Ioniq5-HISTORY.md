@@ -7625,3 +7625,13 @@ header. A prior VM candidate may have lacked that body field, explaining
 its consumed queue entry with no MICOM call. The exact VM input bytes were
 unavailable here, so that explanation remains conditional. No live actuator
 command or head-unit configuration change occurred in these reviews.
+
+On a later 2026-12-13 live qualification, the existing stock remote queue
+was accessed through MOFManager's open descriptor without changing the
+head unit's root mount or security policy. Type `0x11` frames were received
+as MQTT responses and had no actuator effect. A corrected type `0x0b`
+Lock frame reached the stock remote-door handler, which NACKed status 514
+under its internal `normal start` state. Fresh stock status and the camera
+showed the vehicle remained locked. No physical door or fan actuation was
+demonstrated; the head unit's Home and AU navigation processes remained up.
+The private repository holds the exact frame hashes and bounded traces.

@@ -17245,3 +17245,8 @@ The following entries describe a parallel research branch and its own version nu
   pending qualifications; publish no private journal or recovery copy.
 - Record the black r2 display trial, exact r1 rollback, corrected 0.76.21
   page in r3, visible Home capture and 15 passing live state checks.
+- Document the stock door request discriminator and the live `normal start`
+  NACK boundary. The corrected request reached the stock handler, but no
+  physical lock transition occurred.
+- Record the confirmed synthetic CAN bitrate limitation and the fan
+  readback path; physical fan actuation remains unverified.

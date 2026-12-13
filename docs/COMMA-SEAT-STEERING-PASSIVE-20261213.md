@@ -50,3 +50,15 @@ test. Attribution, target bus, frame construction and state readback remain
 unqualified. The next capture must synchronize a stock steering heat On/Off
 pair with exact press times, comma CAN, and the head unit's originating
 request. Do not treat a local command acknowledgement as actuation.
+
+## Installed comma bus map
+
+A read-only check of the installed comma 3 (`/data/openpilot` revision
+`4a553da`) decoded current `CarParams` as `HYUNDAI_IONIQ_5`, two safety
+configurations and flags `10241`. The installed Hyundai `CanBus(cp)` returned
+`ACAN=4`, `ECAN=5`, `CAM=6`; pandad adds four to the per-Panda local bus index.
+The retained `CanData.src=5` `0x4BF` frames are thus on the second Panda's
+local bus 1, called E-CAN by this installed openpilot configuration. This
+names the logical observed bus; it does not prove the physical harness
+conductor, sender, checksum or suitability of transmitting there. No CAN
+frame was sent for this check.

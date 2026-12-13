@@ -7806,3 +7806,10 @@ The private repository holds the exact frame hashes and bounded traces.
   steering heat and was absent from a later isolated capture. The capture has
   counter and checksum-like changes, so the target bus and command construction
   remain to be qualified before another transmission.
+
+## 2026-12-13 - Logical bus mapping for steering capture
+
+- Read the installed comma 3 openpilot revision and current IONIQ 5 CarParams.
+  Its Hyundai map identifies source 5 as logical E-CAN on the second Panda.
+  Preserve the separate unknowns of physical wiring, sender and first-byte
+  generation; do not infer a working steering control from the bus label.

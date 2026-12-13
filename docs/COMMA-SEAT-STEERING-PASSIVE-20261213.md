@@ -38,3 +38,15 @@ owner's M1 and their SHA-256 values matched the comma originals:
 No CAN command was sent during this capture. A later actuator design
 needs target-bus and frame-format qualification plus independent
 physical-state feedback before these bytes can be used as commands.
+
+## Steering heat follow-up after the failed control test
+
+The later isolated steering capture did not contain the static payload
+attempted from the earlier mixed segment. Observed `0x4BF` traffic repeated
+with a changing last-byte counter and a changing first byte resembling a
+checksum. Connect's steering-heat endpoint was only a simulation
+acknowledgement, and the physical indicator stayed Off during the candidate
+test. Attribution, target bus, frame construction and state readback remain
+unqualified. The next capture must synchronize a stock steering heat On/Off
+pair with exact press times, comma CAN, and the head unit's originating
+request. Do not treat a local command acknowledgement as actuation.

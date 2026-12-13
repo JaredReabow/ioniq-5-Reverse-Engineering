@@ -7799,3 +7799,10 @@ The private repository holds the exact frame hashes and bounded traces.
   unit after 57 local synthetic tests passed. The existing owner station and
   wired SSH were preserved; the lease and root read-only state remained intact.
 - Record that real stall recovery and post-reboot behavior remain unverified.
+
+## 2026-12-13 - Steering heat candidate review
+
+- Record that the earlier static `0x4BF` candidate did not physically actuate
+  steering heat and was absent from a later isolated capture. The capture has
+  counter and checksum-like changes, so the target bus and command construction
+  remain to be qualified before another transmission.

@@ -914,6 +914,13 @@ The final fresh status was `doorLock:true`; root stayed read-only and
 AppNavi/Home remained running. Detailed transaction IDs, hashes, and
 timings are retained in the private live receipt.
 
+Offline tracing of the stock status builder found `doorLock` is computed
+from four CAN receive-cache fields decoded from `0x315` and `0x318`; it is
+not a direct echo from the door command handler. Publication freshness does
+not prove those cache fields were freshly received. Raw synchronized CAN
+feedback or direct latch observation is still needed to resolve the
+camera/status conflict.
+
 The local faceplate key 316 only opens the Climate UI. The sole recovered
 front-blower command builder has no caller in this Home build. The stock
 remote-climate `airCtrl` value is cached but is not encoded as an absolute

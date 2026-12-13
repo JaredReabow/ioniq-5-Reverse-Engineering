@@ -7751,3 +7751,18 @@ The private repository holds the exact frame hashes and bounded traces.
   control remains unqualified. No off-vehicle or WAN climate control was
   established. Raw capture segments stay outside Git; the published record
   is `docs/LIVE-CLIMATE-ACTUATION-20261213.md`.
+
+## 2026-12-13 — Connect 0.76.29 vent control installation
+
+- Version 0.76.29 added six named live vent actions over the previously
+  owner-qualified MICOM mode bytes. The installation retained Home and
+  AppNavi, read-only root, and both wired SSH paths.
+- A camera view of the stock Climate page showed Face airflow after one new
+  Connect action and the previous Windshield + Feet airflow after one
+  restoration action. The HTTP completion receipts alone were not treated as
+  physical evidence. The other four vent actions were source-tested but not
+  re-pressed unattended on the new release.
+- The car was deliberately left on, so no off-vehicle service availability or
+  climate response was established. The WiFi radio was associated to its
+  hotspot but had lost its IPv4 lease and default route; WAN reachability was
+  not inferred from the application's relay status.

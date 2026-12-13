@@ -3,6 +3,16 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — Connect 0.76.29 vent controls — 2026-12-13
+
+- Publish the 0.76.29 source actions for all six previously qualified vent
+  directions, using the established 120 ms MICOM assert/release adapter.
+- Record the installed version and camera-visible Face selection followed by
+  restoration to Windshield + Feet, while keeping local dispatch and physical
+  display observations distinct.
+- Record the current WiFi association without IPv4 after a lost DHCP lease,
+  and keep off-vehicle WAN climate unqualified while the vehicle stays on.
+
 ## Unreleased — Live climate actuation — 2026-12-13
 
 - Publish `docs/LIVE-CLIMATE-ACTUATION-20261213.md`: the proven MICOM

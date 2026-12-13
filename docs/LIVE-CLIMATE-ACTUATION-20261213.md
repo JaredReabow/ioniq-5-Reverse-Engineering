@@ -202,3 +202,22 @@ outside Git. Only the frame mappings and digests above are published.
 - `COMMA-SEAT-STEERING-PASSIVE-20261213.md`
 - `COMMA-CLIMATE-BUTTONS-PASSIVE-20261213.md`
 - `COMMA-TEMPERATURE-PASSIVE-20261213.md`
+
+## Connect 0.76.29 field update
+
+Connect 0.76.29 adds six named live actions for the six vent mode bytes in
+the table above. Its package was installed over 0.76.28 without changing
+Home, AppNavi, root mount mode or wired SSH. In a camera view of the stock
+Climate screen, one `climate.vent_face` action changed the airflow graphic
+to Face, and one `climate.vent_windshield_feet` action returned it to the
+previous Windshield + Feet graphic. Both actions had local HTTP completion
+receipts, which are recorded separately from the visible screen changes.
+The other four new actions have exact-record source tests and earlier
+owner-attended direct-MICOM physical qualifications, but were not re-pressed
+unattended on this build.
+
+The owner intentionally kept the vehicle on during a read-only service
+snapshot. Stock status showed ACC and engine on. The WiFi radio remained
+associated to its hotspot, while `wlan0` had no IPv4 address or default route
+after a lost DHCP lease. Neither off-vehicle availability nor WAN climate
+start is established by this field update.

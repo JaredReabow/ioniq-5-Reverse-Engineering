@@ -142,6 +142,14 @@ files when the unit still boots, but they cannot reconstruct eMMC boot areas,
 partition metadata or replay-protected storage. There is no retained full
 partition image and no qualified byte-identical device restore.
 
+A later read-only media check found a mounted 256 GB USB stick with about
+154 GB free, enough by nominal byte count for one 127.3 GB eMMC user-area
+image. The stick already contains earlier file-level backup directories.
+No image was made: the head unit is running from that eMMC, and its writable
+partitions cannot form a byte-consistent whole-device image while live.
+An independently verified offline reader or rescue environment is still
+needed before a full clone can be qualified.
+
 ## Receipts
 
 - [Running-unit and repeat-install status](REPLAY-STATUS-20261214.md)

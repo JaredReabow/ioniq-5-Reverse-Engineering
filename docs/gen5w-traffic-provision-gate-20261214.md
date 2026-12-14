@@ -79,3 +79,10 @@ That historical capture describes encrypted traffic on those carriers;
 current TMC groups and decoder entitlement remain unverified. The saved
 current station is ABC NEWS 90.9 MHz. No tuning was attempted because
 the stock radio Set payload has not yet been recovered.
+
+The stock `AppEURadio` binary was copied read-only (2,750,920 bytes,
+SHA-256 `3aa948f1deba3c0e159c7d0508992b87ddbe24dab7c49c6269e2ca88876a4c46`)
+and its D-Bus call sites inspected offline. They did not reveal the byte
+array for `SetRadioBandFreqChange`. A reversible 104.1 MHz test therefore
+needs a passive capture of a normal station change to 104.1 and back to
+90.9 before any remote tune attempt. No guessed payload was sent.

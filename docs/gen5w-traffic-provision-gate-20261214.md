@@ -70,3 +70,12 @@ monitor observed no TMC signal. The active radio band and station PI were
 not established, so these results do not distinguish absent FM reception,
 regional settings, and an unanswered method. No tuning or MICOM setting
 was changed.
+
+A later 20-second passive capture found 66 FM station-list signals and
+one live RDS RadioText signal, but no TMC event. The live scan included
+104.1 MHz / PI `0x2041` and 106.5 MHz / PI `0x2A1A`, matching a
+[2016 Sydney TMC carrier capture](https://goughlui.com/2016/10/09/experiment-sydney-wfm-broadcast-rds-tmc-rt-acs-audio/).
+That historical capture describes encrypted traffic on those carriers;
+current TMC groups and decoder entitlement remain unverified. The saved
+current station is ABC NEWS 90.9 MHz. No tuning was attempted because
+the stock radio Set payload has not yet been recovered.

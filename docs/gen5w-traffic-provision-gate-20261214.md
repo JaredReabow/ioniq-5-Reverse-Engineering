@@ -34,13 +34,16 @@ An offline fixture reproduces the 37-boolean provision body with only
 ingress model: AppNavi builds that JSON internally from its local
 provision map and passes it to the navigation engine. No external D-Bus
 method accepting the body was found. The known `TMS_SERVICE_TABLE`
-shared-memory keys omit TIS; the `ProvStatus` integer's bit layout is
-still unknown. A dry-run injector prints the proposed change but refuses
-execution. The combined offline fixture suite has 31 passing tests.
+shared-memory keys omit TIS. In the traced AppNavi code, `ProvStatus` is
+stored and logged without a TIS bit test; the actual TIS source remains
+unidentified. A dry-run injector prints the proposed change but refuses
+execution. The combined offline fixture suite has 40 passing tests.
 
 The live `/app/data/provisionInformation.dat` is a 1,276-byte binary blob
 with a byte-identical backup. AppNavi's identified file readers parse
 UTF-8 JSON, so rewriting that file as a provision map is not a supported
 route. The fixture has not been injected into the live unit. Even a proven
 TIS change would only clear one gate; actual traffic still needs an
-authenticated data source. No real token or vehicle identifier was sent.
+authenticated data source. A simple file or shared-memory spoof has no
+identified TIS field to change on this build. No real token or vehicle
+identifier was sent.

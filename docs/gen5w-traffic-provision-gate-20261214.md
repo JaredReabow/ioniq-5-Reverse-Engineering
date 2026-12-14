@@ -56,3 +56,17 @@ resolve on tested public DNS. The token lifecycle does not select the
 head unit's WiFi route. A locally generated synthetic JWT therefore
 cannot stand in for an issued stock token. The remaining useful check is
 passive observation on a boot where the modem data connection is up.
+
+## Australian broadcast traffic path
+
+Hyundai's [Australian IONIQ 5 specification](https://www.hyundai.com/content/dam/hyundai/au/en/ecomm/ioniq5/IONIQ5_Specification_Guide.pdf)
+lists RDS-TMC live traffic.
+The installed AppNavi binary contains an RDS-TMC decoder and traffic cache
+that do not use the MOF token path. This is a separate possible route to
+traffic data, delivered over FM radio rather than WiFi. It has not produced
+live traffic on this unit. The live MICOM `/Tmc` `AskRDSOptionSetting`
+method timed out at both four and eight seconds; a 12-second read-only bus
+monitor observed no TMC signal. The active radio band and station PI were
+not established, so these results do not distinguish absent FM reception,
+regional settings, and an unanswered method. No tuning or MICOM setting
+was changed.

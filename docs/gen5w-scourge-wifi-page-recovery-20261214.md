@@ -15,3 +15,7 @@ Version 1.0.8 failed at the first Home reload: Qt 5.4 rejected seven semicolons 
 The corrected 1.0.9 Home reload displayed a normal dashboard; AppNavi kept running; root stayed read only; both wired SSH ports returned root UID 0. The loopback adapter answered health as 1.0.9 and returned a nearby WiFi network and saved profile from a bounded scan. The focused WiFi suite passed 38 tests.
 
 The new WiFi page was not opened on the physical display in this transaction. Visual layout, touch entry, speech audio, and a new credential connection remain to be directly accepted. A working scan response or normal Home screenshot does not prove those interactions. The private installation record holds the exact stage paths and screenshot hashes; no credentials or audio data are published here.
+
+## One-shot page-open trial
+
+A temporary Advanced Home QML bind with a six-second `wifiPage.open()` timer reloaded successfully, but the compositor screenshot still showed the normal dashboard, not WiFi. The file bind was removed, the original QML hash restored, and Home reloaded again. A second 1920×720 screenshot showed the normal dashboard. AppNavi, both wired root SSH listeners, read-only root and WiFi internet remained working. The WiFi page's physical visual/touch qualification is still open; the private record includes exact candidate, journal and screenshot hashes.

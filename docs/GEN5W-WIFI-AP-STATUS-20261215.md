@@ -29,3 +29,11 @@ reported five failures due to stale test fixtures: an old 1.0.11 UI version
 expectation and a missing static BusyBox timeout fixture. After test-only
 corrections, all 48 tests passed. This is local software verification, not
 physical AP qualification.
+
+An offline-tested exact-owner cleanup watchdog now exists in the private AP
+module (version 0.1.2). Its fake-root tests cover timeout, loss of the trial
+parent, reused PIDs, and mismatched interface identity; the existing 24 WiFi
+module tests also pass. It never starts an AP. A separate owner transaction
+must still create and label the virtual interface, record process identity,
+arm the watchdog, and verify real client and recovery behavior before the
+hotspot mode can be enabled.

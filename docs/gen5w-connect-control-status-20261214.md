@@ -1,0 +1,46 @@
+# Gen5W Connect control status, 2026-12-14
+
+The tested head unit runs Connect agent `0.76.37-r1` with Home UI generation
+`20261214-r6`. The live QML and agent hashes match the packaged release.
+This was a read-only audit of the installed catalogue and retained physical
+test receipts. A completed endpoint request records local dispatch; it is
+not, by itself, a vehicle-state confirmation.
+
+The installed QML sends a live action on one press, without a second
+confirmation. It shows live controls with a blue accent and explicit
+`LIVE · ONE TAP · JOURNALED` text. Unavailable controls have muted grey
+styling and a disabled button. Fifteen UI harness tests pass. The pinned
+screen capture shows the live Doors controls; unavailable styling was
+verified from the live QML and harness, not a physical screen tap.
+
+| Control area | Evidence status |
+| --- | --- |
+| Door lock and unlock | Physically observed, but remote Lock can temporarily impair the interior Unlock button until the car is switched off and the key is used. |
+| Cabin fan, temperature, six vent modes, seat heating/ventilation, Sync, Heat, A/C, Driver Only, Climate Off and Auto levels | Physically observed during attended tests; displayed settings were restored afterward. |
+| Charge flap open and close | Both movements reported in an attended session; the retained journal records dispatch rather than sensor readback. |
+| Tailgate open | A direct MICOM command physically opened it; a separate Connect-tile tap receipt was not found. |
+| Tailgate close | Visible but inactive. Two candidate values were physically tried without closing it. |
+| Steering-wheel heat, remote climate start/stop, defrost and mirror/rear-window heat | Visible but unqualified or inactive. |
+| Windows, flash lights, horn/lights | Visible but live-disabled; no vehicle movement is qualified. |
+| Headlights and high beam | Separate actions are absent from the installed catalogue. |
+
+The open work is to recover genuine stock command paths for the inactive
+controls, test them physically with state readback, and keep Home/AppNavi
+and both SSH routes working during any deployment. The detailed private
+matrix and source hashes are in `docs/firmware/CONNECT_CONTROL_AUDIT_20261214.md`
+on the private `codex/replay-runbook-20261214` branch.
+
+## 2026-12-15 source and installed-overlay check
+
+The boot-restored V4R4 Home overlay uses a 0.76.42 Connect page label while
+the active Go agent remains 0.76.37. The 0.76.42 source builds a friendly
+one-tap grid from the capability catalogue and gives explicit button labels
+to all 33 locally live-allowlisted actions. Unavailable actions are visible
+with muted styling and disabled taps. This is a source and overlay inventory,
+not a movement-linked test of every 0.76.42 tile.
+
+The packaged overlay page is not byte-equivalent to the 0.76.42 source page:
+it removes three checks that close or deny Connect while another app is
+active. This lifecycle difference is being reviewed before another Home
+change. Tailgate Close, windows, exterior lights, off-vehicle climate and
+other simulation-only entries still lack a verified live actuator path.

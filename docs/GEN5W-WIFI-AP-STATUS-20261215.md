@@ -24,6 +24,8 @@ read-only root mount. The private repository contains the dry-run script,
 saved evidence, tests, and full rollback sequence under
 `tools/uk_fw/wifi_display_controls/ap_trial/`.
 
-The AP preflight contract test passed. A broader WiFi suite on the current
-integration branch reported five frontend/scan expectation failures, so it
-must not be described as passing until those failures are resolved.
+The AP preflight contract test passed. The broader WiFi display suite first
+reported five failures due to stale test fixtures: an old 1.0.11 UI version
+expectation and a missing static BusyBox timeout fixture. After test-only
+corrections, all 48 tests passed. This is local software verification, not
+physical AP qualification.

@@ -56,3 +56,17 @@ the physical close and then a stable closed-state payload. Neither segment
 contains the previously considered `0x4A1` or `0x318` frames. This is
 feedback, not an identified Close request; the Connect Close tile remains
 inactive until a genuine command path is recovered and physically tested.
+
+An additional read-only pass screened the retained physical Close log on
+Comma bus 5 in two bounded ranges: IDs `0x300–0x3FF` (37 groups, 3200
+frames) and `0x400–0x7FF` (43 groups, 3122 frames). Neither scoped pass
+omitted a group. Several IDs changed near the lid-status transition, but
+timing alone cannot distinguish request direction, counters, or state
+feedback. The Close command is still unidentified; no tailgate or other
+vehicle action was sent in this review. The private runbook contains the
+script hashes, memory gate, exact capture receipt, and repeat command.
+
+The stock embedded voice path has an internal recognition notification for
+tailgate Open. The retained research has not identified an externally
+subscribable recognition API for an add-on, so new voice-to-Connect actions
+remain unimplemented pending that interface and a proven actuator.

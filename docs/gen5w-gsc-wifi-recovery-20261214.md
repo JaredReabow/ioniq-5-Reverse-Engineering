@@ -42,3 +42,15 @@ free; the revised watchdog source passed 21 fixture tests and read-only
 target preflight but still needed a bounded receipt log and scheduler before
 activation. Its source and detailed procedure are on the private
 `codex/wifi-watchdog-20261214` branch.
+
+The corrected watchdog scheduler 1.0.1 was subsequently installed and its
+five-minute timer started. Manual preflight and the first scheduled run
+succeeded; the latter reported a healthy gateway and no DHCP signal. Root
+remained read-only, AppNavi and Home kept running, and both wired SSH ports
+remained available. The scheduler caps its receipts to two 256 KiB files.
+Boot persistence and a real DHCP-renewal event still need observation.
+
+A separate GSC command request continued to time out. Restarting only the
+head-unit GSC agent left SSH, WiFi, and the applications intact, but the
+agent was still connecting and the roster was offline at the immediate
+follow-up. Global SSH's remote command path remains unqualified.

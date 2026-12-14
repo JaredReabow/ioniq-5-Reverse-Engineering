@@ -1,0 +1,24 @@
+# Gen5W Connect control status, 2026-12-14
+
+The tested head unit runs Connect agent `0.76.37-r1` with Home UI generation
+`20261214-r6`. The live QML and agent hashes match the packaged release.
+This was a read-only audit of the installed catalogue and retained physical
+test receipts. A completed endpoint request records local dispatch; it is
+not, by itself, a vehicle-state confirmation.
+
+| Control area | Evidence status |
+| --- | --- |
+| Door lock and unlock | Physically observed, but remote Lock can temporarily impair the interior Unlock button until the car is switched off and the key is used. |
+| Cabin fan, temperature, six vent modes, seat heating/ventilation, Sync, Heat, A/C, Driver Only, Climate Off and Auto levels | Physically observed during attended tests; displayed settings were restored afterward. |
+| Charge flap open and close | Both movements reported in an attended session; the retained journal records dispatch rather than sensor readback. |
+| Tailgate open | A direct MICOM command physically opened it; a separate Connect-tile tap receipt was not found. |
+| Tailgate close | Visible but inactive. Two candidate values were physically tried without closing it. |
+| Steering-wheel heat, remote climate start/stop, defrost and mirror/rear-window heat | Visible but unqualified or inactive. |
+| Windows, flash lights, horn/lights | Visible but live-disabled; no vehicle movement is qualified. |
+| Headlights and high beam | Separate actions are absent from the installed catalogue. |
+
+The open work is to recover genuine stock command paths for the inactive
+controls, test them physically with state readback, and keep Home/AppNavi
+and both SSH routes working during any deployment. The detailed private
+matrix and source hashes are in `docs/firmware/CONNECT_CONTROL_AUDIT_20261214.md`
+on the private `codex/replay-runbook-20261214` branch.

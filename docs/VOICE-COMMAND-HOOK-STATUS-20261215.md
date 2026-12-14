@@ -28,3 +28,12 @@ The saved binary has no literal `38157`/`38158` instruction operand and the
 retained logs have no matching charging-door event. This narrows the stock
 path but still does not identify its physical payload or establish a call
 into Connect's local charge-port backend. No live command was sent.
+
+The private implementation now includes a version 1.0.0, receive-only
+session-bus metadata probe for a future ordinary stock utterance. Its
+synthetic parser and shell checks passed. It records timestamp, sender,
+destination, path, interface and member only; the D-Bus profile printer does
+not expose a signature, so that field is reported as unavailable. The probe
+has a 20–30 second duration, 256 KiB output limit, low-priority processes and
+an independent stop timer. It has **not** been run on the head unit. No new
+voice command or online voice service is verified by this source change.

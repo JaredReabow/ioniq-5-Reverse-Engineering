@@ -1,0 +1,11 @@
+# Gen5W SCOURGE public NSW traffic, 2026-12-14
+
+The stock AppNavi connected-traffic path was not restored. The tested unit's MOF state reports `TIS=false` with an invalid token sentinel, and the Australian map configuration leaves its traffic endpoint empty. There is no demonstrated safe way for a public feed to enter stock AppNavi.
+
+A separate SCOURGE traffic service is now implemented in the private Ioniq-5 repository. It reads the Transport for NSW public incident GeoJSON feed through HTTPS, sanitizes up to 100 incidents, caches a successful response for 120 seconds, and serves a compact JSON result on head-unit loopback `127.0.0.1:48767`. It sends no vehicle commands. Failures return HTTP 503 and `stale=true`. The companion Qt Quick page is source-only and has **not** been mounted into Home or qualified on the display.
+
+The official [Live Traffic developer guide](https://opendata.transport.nsw.gov.au/sites/default/files/2025-08/Live%20Traffic%20NSW%20Developer%20Guide%202023-10%20v1.9_opendata_AUG25.pdf) describes the feed. Its newer `api.transport.nsw.gov.au` endpoint rejected an unauthenticated request during this test. The legacy public `data.livetraffic.com` host returned a current document; its continued availability should be monitored. No Hyundai credential or API key is embedded in SCOURGE.
+
+On the physical head unit, the 0.1.2 binary ran from `/rw_data/scourge-live-traffic/0.1.2` with root still read-only. A loopback request returned HTTP 200, 54 incidents, `stale=false`, and publication timestamp `2026-12-14T09:34:32Z`. The service was using the Mac's temporary USB internet route because the `Juicy Interwebs` SSID was absent from the head-unit scan. This was a current-boot manual process; boot persistence and the UI have not yet been installed.
+
+Home's existing Connect overlay and its boot generation pin complete directory trees and exact hashes. A second bind mount over HomeScreen could break that working display. Traffic UI integration requires one coordinated overlay generation, full hash receipts, a reversible transaction, a physical screenshot, and Home → Map → Home verification. The existing SSH ports 22 and 2222 and AppNavi are to be checked before and after that transaction.

@@ -7152,3 +7152,7 @@ The following entries describe a parallel research branch and its own version nu
 ## 2026-12-15 — AP and cellular registration evidence
 
 - Published the bounded AP driver and filtered oFono registration decisions in `docs/gen5w-ap-cellular-boundaries-20261215.md`. No device configuration was changed.
+
+## 2026-12-15 — OEM and Connect evidence decisions
+
+- Record the stock Weather trigger and remaining Connect-control evidence boundaries in `docs/gen5w-oem-and-control-decisions-20261215.md`. No device command was sent.

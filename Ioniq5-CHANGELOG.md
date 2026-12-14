@@ -16952,3 +16952,7 @@ The following entries describe a parallel research branch and its own version nu
 ## Unreleased — AP and cellular registration evidence — 2026-12-15
 
 - Clarify that AP creation is not repeatably qualified and the OEM LTE registration cause is unknown.
+
+## Unreleased — OEM and Connect evidence decisions — 2026-12-15
+
+- Distinguish working public traffic from unqualified OEM Weather/voice and retain unavailable styling for controls without proven actuation.

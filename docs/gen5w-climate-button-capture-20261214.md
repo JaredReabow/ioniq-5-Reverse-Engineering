@@ -1,0 +1,9 @@
+# Gen5W climate button capture helper (2026-12-14)
+
+The private Ioniq-5 repository branch `codex/climate-button-capture-20261214` contains `tools/uk_fw/climate_button_capture/capture.sh` version 0.1.1 and a local fake-monitor test harness.
+
+The helper is receive-only. It records system D-Bus method calls addressed to `/Can` for a caller-selected 1–180 seconds, writes a private bundle under an already-mounted head-unit USB path, and verifies SHA-256 hashes. It sends no D-Bus or CAN message and does not restart services. Its single monitor PID is stopped and reaped at the deadline or on exit.
+
+Local validation: shell syntax, three unit tests (bounded capture and hash, early monitor exit, unmounted output refusal), and Git diff whitespace check passed. No physical head-unit capture has been run with this tool. A successful capture alone would not prove physical actuation; front defrost and rear defog still need synchronized stock-button D-Bus and E-CAN traces with physical readback before their command payloads can be implemented.
+
+The archive and capacity recovery procedure is recorded separately in [the public capacity recovery note](gen5w-rw-data-capacity-recovery-20261214.md). Raw USB capture bundles stay out of this public repository.

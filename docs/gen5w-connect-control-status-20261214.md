@@ -6,6 +6,13 @@ This was a read-only audit of the installed catalogue and retained physical
 test receipts. A completed endpoint request records local dispatch; it is
 not, by itself, a vehicle-state confirmation.
 
+The installed QML sends a live action on one press, without a second
+confirmation. It shows live controls with a blue accent and explicit
+`LIVE · ONE TAP · JOURNALED` text. Unavailable controls have muted grey
+styling and a disabled button. Fifteen UI harness tests pass. The pinned
+screen capture shows the live Doors controls; unavailable styling was
+verified from the live QML and harness, not a physical screen tap.
+
 | Control area | Evidence status |
 | --- | --- |
 | Door lock and unlock | Physically observed, but remote Lock can temporarily impair the interior Unlock button until the car is switched off and the key is used. |

@@ -115,3 +115,18 @@ Connect, WiFi Scan/Advanced, Map, and Map → Home. Root stayed read only. The
 private repository retains the exact receipts, hashes, backup pair, and
 rollback procedure. Future archives made on macOS must use
 `COPYFILE_DISABLE=1` and a full extracted-member check before boot promotion.
+
+The WiFi loopback controller was subsequently upgraded from 1.0.11 to 1.0.13
+without restarting the station, Home, or SSH. The exact-hash transaction saved
+the 1.0.11 handler on `/rw_data` for rollback. Live `/health` returned 1.0.13;
+`/scan` returned a pending scan and `/scan?poll=1` completed with four nearby
+networks. `Juicy Interwebs`, AppHomeScreen, AppNavi, wired SSH listeners on
+ports 22/2222, and root read-only state remained intact. This supersedes the
+earlier source-only status for the controller. A new WiFi credential connection,
+audible speech prompt, and AP mode remain unverified or unavailable.
+
+A separate read-only stock voice review found a configured Hyundai WebSocket
+endpoint in DLT, but no captured DNS/TCP/TLS/authentication success for the
+request. It does not establish online voice availability over WiFi. The private
+repository contains a bounded live diagnostic procedure for the next voice
+request; no DNS or stock voice binary was changed for this review.

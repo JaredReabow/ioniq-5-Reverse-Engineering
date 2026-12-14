@@ -27,3 +27,12 @@ sent no request to a local `/vars_onecloud` WebSocket listener. The stock
 AppVH process normally supplies the server URL and port; AppSDS alone does
 not dial. TLS trust and the response schema remain untested, and no DNS or
 voice-service change was installed in the vehicle.
+
+Retained stock traces confirm the runtime chain: encrypted regional server
+configuration in MOFManager → AppVH `SERVERINFO` LP variables → AppSDS's
+`wss://…:8004/vars_onecloud` connection. AppVH and AppSDS exchange this
+information through SysV shared memory and semaphores. The retained trace
+does not expose the setter's numeric message ID or shared-memory payload
+layout, so the isolated client cannot yet be given a faithful notification.
+The private `SERVERINFO_EXCHANGE.md` records the field set and a bounded
+capture method for the next natural head-unit startup.

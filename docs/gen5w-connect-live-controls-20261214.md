@@ -13,3 +13,7 @@ The visible steering-wheel heat row is a dry-run candidate in Connect 0.76.37, w
 ## Steering heat stock sender, 2026-12-14
 
 A retained stock AppHomeScreen binary shows `AppClimateModel::ClimateAskCANMMCANMicomReq(QByteArray)` calling `com.lge.car.micom.can.AskCANMMCANMicomReq(ay)` at `/Can` for the stock climate path. The QML steering control makes an assert/release pair through `setCANValueControl(E_SETTING_STEERING_WHEEL_HEATING, 1/0)`. The enum name is string-table entry 40. A runtime value of 40 (`0x28`) is only a sequential-value candidate because the parallel Qt metadata value array was not confirmed; an earlier estimate of 39 was an off-by-one count and must not be used. The exact press and release byte arrays remain unknown. Connect 0.76.37 has no live steering dispatcher and previously returned only a local acknowledgement for this row. Keep it unavailable until a stock `/Can` capture and physical indicator response establish the two payloads.
+
+## Charging controls, 2026-12-14
+
+Connect 0.76.37 does not have live charging Start, Stop or target SoC commands. Its matching action names are implemented only by a simulation adapter, and its stock battery-status adapter is read-only. Charge-flap Open/Close is a separate working function. Retained captures do not establish a charging request payload and state readback, so these rows remain visibly unavailable rather than returning a simulated success.

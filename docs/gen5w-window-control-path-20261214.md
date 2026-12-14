@@ -18,3 +18,11 @@ binary `SDS_MESSAGE_ST` fixture. The detailed binary hashes, offsets and
 replay receipt are in `docs/firmware/WINDOW_CONTROL_PATH_20261214.md` on
 private branch `codex/window-path-20261214`. No live vehicle command,
 head-unit patch or SSH change was made for this analysis.
+
+A targeted audit of the retained USB and recovery archives found no
+complete `/app/lib` runtime and no binary `SDS_MESSAGE_ST` recognition
+buffer. Five vendor libraries used by AppVH are missing from those
+archives. `BaseScreen.qml` itself is embedded in the stock binary. An
+offline replay cannot be completed from the retained backup alone; the
+missing inputs must be acquired before retrying. The 39 GiB navigation
+payload was outside this targeted audit.

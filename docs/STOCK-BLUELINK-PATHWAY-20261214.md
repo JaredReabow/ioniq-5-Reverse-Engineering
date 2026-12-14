@@ -104,3 +104,10 @@ refreshed. Those are product requirements, not evidence that a WiFi default
 route alone provisions this EU unit with an authorized Australian service
 identity. The retained Weather DLT reaches stock MOF dispatch and then fails
 DNS before TCP/TLS; OEM registration and backend acceptance remain untested.
+
+The 2026-12-15 remote-trigger audit found no proven AppNavi Weather UI method
+or mapped remote key that reproduces the ordinary Weather request. An older
+stock request is captured in DLT, but its initiating UI event was not. The
+next meaningful test is an ordinary Weather selection observed alongside
+bounded UI/input and MOF metadata; replaying an internal MOF call would not
+prove the stock user path.

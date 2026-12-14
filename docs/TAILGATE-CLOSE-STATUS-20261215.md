@@ -30,3 +30,11 @@ each button marker. Both scans completed without truncation and each covered
 presses; no distinctive Close request appeared, and `0x3A6` had no recorded
 delta in either marker band. This narrows the bus-5 evidence but does not rule
 out a command upstream on the body/PTGM bus. No frame was transmitted.
+
+The existing MICOM D-Bus observer and OBD-side Comma/ELM327 captures are not
+qualified to see the physical Close request. A receive-only capture upstream
+of the gateway is the next target, but the saved material does not identify
+an authoritative connector or pinout. No harness should be attached from a
+guessed wire location. The useful observation is one normal Close press,
+hold and release through confirmed latch, paired with request direction and
+payload plus synchronized PTGM status.

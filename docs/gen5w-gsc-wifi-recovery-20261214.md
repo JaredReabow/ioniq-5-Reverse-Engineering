@@ -61,5 +61,15 @@ and occasional multi-second gateway and TLS delays. A temporary
 `iw dev wlan0 set power_save off` experiment reverted to on automatically
 within about 30 seconds, before GSC recovered; causation is unproven.
 Three scheduled watchdog runs were healthy with no DHCP signal. Root,
-AppNavi, Home and both wired SSH paths remained intact. Sustained GSC
-command reliability and watchdog behavior after reboot remain to verify.
+AppNavi, Home and both wired SSH paths remained intact. At that point,
+post-reboot behavior had not yet been checked; the check below followed.
+
+An attended head-unit reboot then confirmed the watchdog timer starts
+enabled and active. The head unit associated to the other same-name AP
+with a stale DHCP lease, leaving its gateway unreachable. Three guarded
+manual watchdog runs recorded failures 1 and 2, then signalled the
+validated DHCP client once. A correct lease and internet reachability
+followed; GSC returned online and a remote UID 0 check succeeded. Root
+remained read-only, AppNavi/Home ran, and both wired SSH routes stayed
+available. The natural five-minute automatic recovery timing still needs
+observation; the real failure was resolved promptly with manual invocations.

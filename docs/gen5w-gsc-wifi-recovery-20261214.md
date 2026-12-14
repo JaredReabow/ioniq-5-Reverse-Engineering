@@ -30,3 +30,14 @@ hook, one `USR1` lease-renewal signal obtained the second AP's correct
 address and gateway. Internet and GSC recovered again; wired SSH,
 AppNavi and Home were unaffected. A watchdog pinned to the first subnet
 would miss this failure and is being revised before deployment.
+
+Subsequent testing found the GSC command path intermittent: the roster
+showed online/ready and one `uptime` completed, but a later `true` command
+timed out waiting for the relay stream. Direct wired SSH remained healthy.
+The backup listener on port 2222 was reachable but this Mac's configured
+identity could not authenticate to it, so port 22 is the verified recovery
+route from this Mac. The head unit's writable partition had only 9.7 MB
+free; the revised watchdog source passed 21 fixture tests and read-only
+target preflight but still needed a bounded receipt log and scheduler before
+activation. Its source and detailed procedure are on the private
+`codex/wifi-watchdog-20261214` branch.

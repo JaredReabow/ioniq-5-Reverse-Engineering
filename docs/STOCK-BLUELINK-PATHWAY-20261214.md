@@ -35,6 +35,11 @@ configuration pair. This is a bounded inventory, not proof that an initialized
 AU profile cannot exist elsewhere. No configuration values or credentials
 were read or published. Authentic AU provisioning or a compatible private
 service route remains the input needed to qualify OEM connected services.
+The retained official AU package index names AU map and generic voice assets
+but no distinct MOF/CCS/GIS profile; it also lists an opaque rwdata envelope
+whose contents are not exposed by the index. The original package payload is
+not in the current Mac workspace, so this index check cannot rule out data
+inside that envelope.
 
 Live descriptors show MOF holding the GIS, remote-control, weather, OTA,
 provisioning, alert, notice and other named queues. `TmsRemoteApp` holds the

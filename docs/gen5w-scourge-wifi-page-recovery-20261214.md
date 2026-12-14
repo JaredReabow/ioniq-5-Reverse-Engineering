@@ -1,0 +1,17 @@
+# Gen5W SCOURGE WiFi page replay and recovery (2026-12-14)
+
+The rooted Gen5W test unit already ran SCOURGE's WiFi station, AppHomeScreen, country-12 AppNavi, and wired root SSH on ports 22 and 2222. The root filesystem was read only before and after the documented work.
+
+## Version 1.0.9
+
+The WiFi page has a Basic screen for current connection, nearby network scan, network selection and an on-screen masked password keyboard. Advanced shows mode, IP address, radio, hotspot status and SSH status. The adapter uses the existing station supplicant for explicit saved, open, or WPA network connection; it does not start a second supplicant. Local AAC speech clips cover scanning, connected, connection lost and hotspot activated. The page does not speak the SSID or credential. Hotspot switching remains unavailable until an AP transaction is qualified.
+
+The installer pins the retained original WifiPage source by SHA-256, compares the original overlay and Home ownership block byte for byte, and records every target preimage in a rollback manifest. Stage the module on writable data, run its read-only `plan`, then run `install` from PID 1's mount namespace. Record the exact `backup=` stage path and restore it with `install.sh rollback --stage STAGE` if Home fails. Root is remounted writable only for the install transaction and returned to its previous read-only mode. The ordinary SSH mount namespace can see a different QML overlay; verify the installed page from PID 1's mount namespace.
+
+Version 1.0.8 failed at the first Home reload: Qt 5.4 rejected seven semicolons between QML child objects, producing a white Home display. The explicit rollback restored the previous page and normal Home. Version 1.0.9 removed those separators and declared a missing Home sequence property. Static tests now catch both. AppLauncher terminate and launch calls require `dbus-send --session --type=method_call`; without the type argument a send can return without restarting Home.
+
+## Evidence and limit
+
+The corrected 1.0.9 Home reload displayed a normal dashboard; AppNavi kept running; root stayed read only; both wired SSH ports returned root UID 0. The loopback adapter answered health as 1.0.9 and returned a nearby WiFi network and saved profile from a bounded scan. The focused WiFi suite passed 38 tests.
+
+The new WiFi page was not opened on the physical display in this transaction. Visual layout, touch entry, speech audio, and a new credential connection remain to be directly accepted. A working scan response or normal Home screenshot does not prove those interactions. The private installation record holds the exact stage paths and screenshot hashes; no credentials or audio data are published here.

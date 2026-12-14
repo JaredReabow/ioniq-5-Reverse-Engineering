@@ -33,3 +33,7 @@ The complete source tree for the installed Connect 0.76.37-r1 binary is preserve
 ## Tailgate Close evidence boundary
 
 The saved voice Close attempt stopped at the stock support check and did not transmit. The Connect Close capture likewise has no command frame. Frames `0x3A6` and `0x318` seen during a successful physical press-and-hold are received tailgate status, not a close actuator. The proven `0x04A1` payload is Open-only. Close remains unavailable until a synchronized stock-only capture identifies a transmitted command and final latched state; replaying status frames would be unsupported.
+
+## Vehicle-off climate wake boundary
+
+A bounded offline review of the stock `TmsRemoteApp` binary found the shared send primitive, two fixed three-byte wake-frame prefixes (`05 87 08` and `03 9B 08`), and the `SetCCANMicomRecv` call site. The remaining request bytes are built from live fields, state and time values; the prefixes are not complete commands. No genuine accepted `/evc/startFATC` request, response acknowledgement or vehicle-off climate transition has been captured. The clone therefore does not claim vehicle-off climate actuation. Exact offsets and the missing capture fields are in the private `STARTFATC_REMOTE_CLIMATE_GATE_20261214.md` receipt.

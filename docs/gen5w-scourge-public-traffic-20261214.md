@@ -45,3 +45,25 @@ A V3R1-specific helper 1.2.2 and exact generation pointer were installed with a 
 After that reboot, compositor screenshots showed the Home dashboard and open WiFi, Connect, Battery, and SCOURGE Traffic pages. Traffic completed a fresh request and displayed 54 current NSW incidents published at `2026-12-14T12:14:32Z`. The stock Map opened, and its Home button returned to the normal app grid. The head unit independently re-associated with `Juicy Interwebs`; its default internet route selected `wlan0`. Wired root SSH worked on ports 22 and 2222, Global SSH reported the head unit ready, and root remained read-only. A fresh stock vehicle-status probe at 12:18:14 UTC reported the doors locked; no door command was sent during promotion or reboot testing.
 
 This validates persistence of the separate SCOURGE Traffic page and the existing Connect/WiFi/Battery pages. It does not establish Hyundai OEM AppNavi traffic, cloud voice, or the rest of the requested vehicle controls. The private repository holds the installer, exact hashes, backup path, rollback command, and screen receipts.
+
+## WiFi page integration trial
+
+The pinned Traffic generation retained an older three-tab WiFi page. A new
+offline candidate combined the previously tested SCOURGE WiFi 1.0.11
+Basic/Advanced page with the working Traffic, Connect and Battery generation.
+Only the WiFi QML page and generation metadata differ from the pinned version.
+All 23 overlay tests passed. The complete candidate was checksum-verified on
+the head unit and switched into the running Home application through a
+reversible bind-mount trial; the boot pointer still selects the known working
+Traffic generation.
+
+Physical 1920×720 captures showed the normal Home grid, WiFi Basic status,
+a scan result for the associated hotspot, Advanced status, the stock map
+canvas, and a successful Map → Home return. The station remained associated,
+its internet route stayed on WiFi, AppNavi continued running, wired root SSH
+on both ports remained available, and root stayed read-only. The UI trial
+found two text layout issues at the bottom of the 720 px screen. The next
+revision is correcting those and showing approximate signal percentage
+instead of raw dBm before boot promotion. Speech playback has returned a
+successful controller response, but audibility at the vehicle speakers is
+still unverified.

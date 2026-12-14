@@ -7,3 +7,5 @@ The helper is receive-only. It records system D-Bus method calls addressed to `/
 Local validation: shell syntax, three unit tests (bounded capture and hash, early monitor exit, unmounted output refusal), and Git diff whitespace check passed. No physical head-unit capture has been run with this tool. A successful capture alone would not prove physical actuation; front defrost and rear defog still need synchronized stock-button D-Bus and E-CAN traces with physical readback before their command payloads can be implemented.
 
 The archive and capacity recovery procedure is recorded separately in [the public capacity recovery note](gen5w-rw-data-capacity-recovery-20261214.md). Raw USB capture bundles stay out of this public repository.
+
+Staging receipt: version 0.1.1 was copied to the mounted head-unit USB under `CLIMATE-CAPTURES/capture.sh`; the local and saved-file SHA-256 matched (`7220edf61efdb7bb69720b68851e80255c2cf30abe657fe275ee8c5d05725a3b`). Head-unit shell syntax and version checks passed. No live capture was run during staging. The head-unit Home, AppNavi and Connect processes remained running, with 179 MB free on `/rw_data`.

@@ -61,3 +61,12 @@ conflict. Afterward, the station route, read-only root, AppHomeScreen,
 AppNavi, and both wired SSH listeners remained present. No AP interface was
 created. A future concurrent AP would have to follow the station's current
 channel.
+
+A subsequent two-second physical driver probe created a separate
+non-beaconing `gen5wap` interface (type AP, ifindex 15), then removed it with
+its exit trap. No authenticator, DHCP, address or route was started. The
+station stayed associated with `Juicy Interwebs`; afterward, `gen5wap` was
+absent, the WAN route and both wired SSH logins remained, root was read-only,
+and Home/AppNavi were running. This establishes virtual-interface creation
+on the current boot, but still does not establish a WPA2 beacon, client join,
+DHCP, or AP mode persistence.

@@ -14,9 +14,19 @@ returned online/ready, and a GSC `uptime` command exited 0. No DHCP
 signal, GSC restart, SSH change, head-unit reboot, or mount change was
 needed. Root remained read-only; AppNavi and Home stayed running.
 
-For a recurrence, check the wired recovery route and gateway first.
-Reassociate once only when WiFi reports connected but the gateway does
-not respond, then verify both routes and a harmless GSC command. The
+For a recurrence, check the wired recovery route, current BSSID, lease
+and gateway first. If the BSSID changed under the same WiFi name, verify
+the exact `wlan0` DHCP client and request one lease renewal before trying
+reassociation; then verify both routes and a harmless GSC command. The
 private runbook records the exact before/after receipts and process
 cleanup: `docs/firmware/GSC_WIFI_RECOVERY_20261214.md` on branch
 `codex/replay-runbook-20261214`.
+
+The first recovery was temporary. The head unit roamed between two APs
+using the same WiFi name but different IP subnets, kept the old DHCP
+lease, and again lost its gateway while reporting association complete.
+After verifying the exact running `udhcpc` process and its `wlan0`
+hook, one `USR1` lease-renewal signal obtained the second AP's correct
+address and gateway. Internet and GSC recovered again; wired SSH,
+AppNavi and Home were unaffected. A watchdog pinned to the first subnet
+would miss this failure and is being revised before deployment.

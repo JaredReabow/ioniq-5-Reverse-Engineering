@@ -31,6 +31,8 @@ traces the stock BlueLink URI through its service gates and model-selected
 MICOM handoff, with an isolated VM UART observation. It records why this is
 still short of physically verified vehicle-off conditioning and why the
 selected EU backend is not yet reachable through Wi-Fi.
+It also separates Linux-mediated command handling from the still-unidentified
+parked-car wake source; a dark display does not establish that Linux is off.
 
 ## VM research
 

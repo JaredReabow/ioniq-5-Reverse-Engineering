@@ -7887,3 +7887,14 @@ The private repository holds the exact frame hashes and bounded traces.
   input `PEVC=1`, but the passive parked/off preflight failed. Send no live
   climate request. Note that generic Wi-Fi WAN works while the selected EU
   BlueLink token hostname still returns no DNS answer.
+
+## 2026-12-14 - BlueLink parked-car wake evidence boundary
+
+- Inspect stock `remote.path`, `remote.service`, `mof.service`, `ofono.path`
+  and the MICOM D-Bus service. The recovered handler is a Linux process;
+  marker-triggered service startup does not establish the electrical wake
+  source or identify the producer of `/tmp/no_isa`.
+- Separate MICOM sleep-block, TMU control, remote CAN wake and modem mode/
+  shutdown calls made by running Linux from a hypothetical pre-Linux wake.
+  No authentic parked-car remote command with Linux boot/resume telemetry was
+  captured, and no autonomous MICOM command bypass was proven.

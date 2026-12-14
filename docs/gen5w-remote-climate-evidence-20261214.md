@@ -80,6 +80,37 @@ the head unit also returned no address. Thus a local modem-shaped bearer
 exists, but stock EU BlueLink is not yet online. Backend DNS/private routing,
 TLS, identity and accepted command delivery are separate qualifications.
 
+## Parked-car wake and power boundary
+
+The stock systemd units establish that `TmsRemoteApp` is a Linux service,
+`remote.service`, activated by `remote.path` when `/tmp/no_isa` exists.
+`remote.service` requires the MICOM D-Bus service and is ordered after MOF,
+oFono and CryptoService. `MOFManager` likewise runs as a Linux service and
+requires D-Bus/MICOM; oFono has its own marker-triggered path unit. The
+`After=` entries describe startup ordering, not hard dependencies.
+
+Static inspection also finds a `/wakeup` URI in MOFManager's received-SMS
+parser and an in-process wakeup handler reached after an oFono modem Online
+state transition. The latter callback target is unresolved, so these labels
+do not establish an electrical wake. `TmsRemoteApp` logs that its WakeUpManager
+started during its own `main`, after Linux has launched the service.
+
+The traced remote start/stop handler calls `SetTMUServiceControl`, asks MICOM
+to block sleep, starts TMU control and toggles remote CAN wake **after**
+`TmsRemoteApp` is already executing. A retry/result path also sets a modem
+operating mode and requests TMU shutdown. These calls explain how the running
+software can wake or hold downstream modules. They do not identify what first
+wakes Linux when the car has been parked with its display dark.
+
+No authentic parked-car BlueLink transaction with before/after Linux power
+telemetry has been captured. A dark screen is compatible with Linux still
+running, suspended, or being booted later. The recovered stock command path
+uses Linux userspace; an autonomous MICOM command path that bypasses it has
+not been demonstrated. A discriminating physical observation would compare
+Linux boot identity, uptime, boot/resume logs and modem/MICOM activity across
+one genuine remote command while the vehicle is parked and the screen dark.
+That observation is pending, so the initial hardware wake source is unknown.
+
 ## Completion boundary
 
 The traced chain establishes a plausible stock software route from a remote

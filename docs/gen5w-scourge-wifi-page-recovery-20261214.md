@@ -19,3 +19,5 @@ The new WiFi page was not opened on the physical display in this transaction. Vi
 ## One-shot page-open trial
 
 A temporary Advanced Home QML bind with a six-second `wifiPage.open()` timer reloaded successfully, but the compositor screenshot still showed the normal dashboard, not WiFi. The file bind was removed, the original QML hash restored, and Home reloaded again. A second 1920×720 screenshot showed the normal dashboard. AppNavi, both wired root SSH listeners, read-only root and WiFi internet remained working. The WiFi page's physical visual/touch qualification is still open; the private record includes exact candidate, journal and screenshot hashes.
+
+The follow-up review found that Advanced Home is created only after entering that screen; its timer cannot run while the dashboard is shown. Existing D-Bus methods have no qualified page-specific route to the app grid, so no unverified event values were sent. An attended app-grid input or another proven navigation route is needed for the physical WiFi-page screenshot.

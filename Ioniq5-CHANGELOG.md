@@ -3,6 +3,26 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## Unreleased — BlueLink parked-car wake boundary — 2026-12-14
+
+- Confirm from stock systemd units that the recovered remote-command handler,
+  MOF manager and modem service run in Linux. Separate handler-issued MICOM
+  sleep-block, TMU control and CAN wake calls from the unknown initial wake
+  source. No autonomous MICOM bypass or full-off wake was demonstrated.
+
+## Unreleased — remote conditioning and Wi-Fi evidence reconciliation — 2026-12-14
+
+- Correct the stock climate queue discriminator to `0x0b`, record the
+  correlated isolated-VM `0x203` support rejection, and identify the
+  model-selected FATC-to-MICOM method sequence without claiming vehicle
+  actuation.
+- Record one separate no-network VM proof that pinned MicomManager serialized
+  a synthetic fixed-field request onto an emulated UART. Keep the raw capture
+  in the private research repository and distinguish it from a genuine
+  BlueLink-triggered request.
+- Record that generic Wi-Fi WAN and synthetic oFono context work while the
+  selected EU token hostname fails DNS in the bounded physical trace.
+
 ## Unreleased — Connect 0.76.32 signed climate dispatch — 2026-12-14
 
 - Record the version-matched M1 relay upgrade, copied-state preflight,

@@ -47,3 +47,12 @@ TIS change would only clear one gate; actual traffic still needs an
 authenticated data source. A simple file or shared-memory spoof has no
 identified TIS field to change on this build. No real token or vehicle
 identifier was sent.
+
+The stock token provider was also traced read-only. In the retained
+capture it remained idle: its data-connection check failed 74 times and
+seven token reads returned the built-in `0000000000` placeholder. The
+modem reported no data connection, and the configured OAuth host did not
+resolve on tested public DNS. The token lifecycle does not select the
+head unit's WiFi route. A locally generated synthetic JWT therefore
+cannot stand in for an issued stock token. The remaining useful check is
+passive observation on a boot where the modem data connection is up.

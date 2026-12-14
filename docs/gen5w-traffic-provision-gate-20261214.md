@@ -19,3 +19,12 @@ are being traced offline. No provision map, AppNavi binary, stock route,
 WiFi setting, or traffic service was changed on the head unit. The private
 Ioniq-5 repository records the binary hash, offsets, log chain and
 remaining test in `docs/firmware/TRAFFIC_PROVISION_GATE_20261214.md`.
+
+Offline AppNavi analysis also found a Bearer-JWT request builder for the
+public `serviceInformation` endpoint. In the retained live trace, seven
+attempts to obtain the vehicle's JWT reported an invalid token; no
+successful request to that host was observed. The unauthenticated HTTP
+401 response is therefore a reachability result, not a working provision
+response. A local `TIS=true` fixture can test the UI gate, but actual live
+traffic still requires a working data source. No real token or vehicle
+identifier was transmitted for this analysis.

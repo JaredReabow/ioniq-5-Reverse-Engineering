@@ -143,3 +143,13 @@ establish whether a provisioned vehicle network has private DNS. Hyundai's
 describes activation and modem state as service prerequisites; neither was
 altered in this check. A compiled AU hostname without an initialized AU
 service profile is not a verified replacement.
+
+The latest control audit found no captured actuator transaction for windows,
+exterior lights, or tailgate Close. A stock window voice request was recognized
+but rejected as unsupported; the saved light/paddle D-Bus monitor contained
+only its own startup record. Connect retains those unverified vehicle actions
+as visibly unavailable. The private repository now includes a timed,
+receive-only `/Can` D-Bus capture helper for an attended stock tailgate Close
+press. It uses the same observation surface as the inconclusive earlier
+capture and explicitly labels every result as lacking physical proof; it does
+not issue a vehicle command or establish a Close payload.

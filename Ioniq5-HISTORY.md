@@ -7868,3 +7868,22 @@ The private repository holds the exact frame hashes and bounded traces.
   the relay and head-unit journal. Physical blower readback and vehicle-off
   climate start remain open. See
   `docs/CONNECT-07632-SIGNED-CLIMATE-DISPATCH-20261214.md`.
+
+## 2026-12-14 - stock remote conditioning research update
+
+- Reconcile the pinned EU 260128 MOF/TmsRemoteApp queue branch: type `0x0b`
+  can reach the inline JSON climate URI path after its status/client checks;
+  type `0x11` is the MQTT response path. Earlier public text that treated
+  `0x11` as an inbound climate request is superseded.
+- Record one no-network VM request consumed by stock TmsRemoteApp and answered
+  with correlated `0x203` unsupported-service status before any MICOM call.
+  Independently trace the positive FATC branch through its wake-up and
+  model-selected fixed CAN method in the pinned binary.
+- In a separate snapshot VM, run genuine pinned MicomManager against a fake
+  serial port and observe one synthetic fixed-field request serialized to a
+  checksum-valid 16-byte UART frame. This tests the receiver software path
+  only; it is not the result of the rejected remote request or physical CAN.
+- Read-only physical support inputs passed for model `0x22` and provision
+  input `PEVC=1`, but the passive parked/off preflight failed. Send no live
+  climate request. Note that generic Wi-Fi WAN works while the selected EU
+  BlueLink token hostname still returns no DNS answer.

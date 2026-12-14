@@ -1,35 +1,91 @@
-# Remote climate start/stop evidence grade
+# Remote conditioning: BlueLink ingress to MICOM
 
-Read-only static analysis of the EU 260128 Gen5W firmware found a legacy
-remote-climate start/stop route. `MOFManager` recognises
-`/evc/startFATC` and `/evc/startFATC/stop`; the related client IDs are
-`0x26b` and `0x26c`, and the queue frame is 0x430 bytes. The exact frame
-type and downstream actuation path were disputed. A fresh disassembly of the
-pinned `MOFManager` and `TmsRemoteApp` binaries identifies the MOF FATC
-producer's type as `0x0b` at `0x1733a3`. `TmsRemoteApp` checks that type at
-`0x19b476`, the `0xc8` status class at `0x19bb4d`, then calls the URI
-dispatcher at `0x19bbc3`. Type `0x11` enters `RECV_MQTT_RSP` and an adjacent
-response JSON reader. The [no-network VM trace](https://github.com/JaredReabow/gen5w-connect/blob/main/docs/reverse-engineering/CLIMATE_VM_TRACE_2026-12-14.md)
-received a synthetic `0x11`/`0xc8` frame; it did not prove a program
-counter at the dispatcher or handler execution. The static branch and VM
-observations therefore still need an exact frame/PC reconciliation.
+Status: 14 December 2026, Australia/Sydney. This is a sanitized account of
+static analysis, one isolated VM receiver test, and read-only physical checks.
+It is **not** a record of working vehicle-off conditioning.
 
-The [CCAN emitter audit](https://github.com/JaredReabow/gen5w-connect/blob/main/docs/reverse-engineering/CLIMATE_MICOM_EMITTER_2026-12-14.md)
-traces the `0x0587`/`0x039B` `SetCCANMicomRecv` records to the RSC
-start/stop object. A direct FATC-handler call to that emitter was not found.
-Do not treat those records as a proved result of `/evc/startFATC`.
+## Stock software chain
 
-This is **static evidence**, not a working remote-climate receipt. No
-genuine `/evc/startFATC` frame or physically verified vehicle-off start
-was found in retained captures. The exact accepted header/body values and
-resulting MICOM bytes remain unknown. Earlier type-`0x0b` and FATC-to-CCAN
-claims of accepted actuation are not established; neither type should be
-sent to the vehicle based on these notes alone.
+The pinned European 260128 `MOFManager` recognizes `/evc/startFATC` and
+`/evc/startFATC/stop`, using service IDs `0x26b` and `0x26c`. Its bounded
+queue frame is 1,072 bytes. In the pinned `TmsRemoteApp` binary (SHA-256
+`180c434e881fa2ff0170cd31699156fab90fb29c192697f189b90800a0206992`),
+type `0x0b` with no matching sequence can enter the inline JSON path. The
+receiver checks `(status & ~4) == 0xc8`, nonempty data and an allowed client
+mask before calling its URI dispatcher at ELF virtual address `0x19bbc3`.
+Type `0x11` belongs to the MQTT response path; earlier notes that called it
+the inbound JSON climate path were incorrect.
 
-The owner physically confirmed a different local MICOM path for fan,
-temperature, seat heat/ventilation, Sync, Heat, A/C, Driver Only, Climate
-Off, Auto, and vent directions with the car on. Steering-wheel heat did
-not visibly actuate. These results do not prove the remote start/stop path
-or powered-off climate operation. The next test requires a genuine
-remote-climate request and passive queue, CAN, status, and physical-result
-capture in an attended parked vehicle.
+The parser reads the climate request body, including air control, target
+temperature, duration, defrost and heating fields. Seat option commands and
+seat heat states come from different JSON objects. The FATC handler classifies
+start and stop, then checks model support, provisioning, server status, busy
+state and start-specific properties. A rejected request produces a negative
+response; a queued request alone never establishes actuation.
+
+On a positive FATC branch, the static call path is
+`0x1c2490 -> 0x164450 -> 0x163c20`. For the installed unit's mapped model
+`0x22`, it first invokes `SetTMUOBCWakeUp`, then selects
+`SetCANFixedMicomRecv` on the system D-Bus MICOM interface. The latter is a
+fixed-field update for CAN identifier `0x04F1`; the parsed climate body is
+not copied into these immediate method arguments. Other model cases can
+take `SetCANMicomRecv`. The `0x0587`/`0x039B` CCAN records reported in older
+notes belong to a separate RSC family; no direct FATC-to-RSC call was found.
+
+The same-build `micommanager_userspace` (SHA-256
+`e5f040ffc41cc980d49ab4dd607f1ba763e1b57ee7b6d612289b8907bd6d7949`)
+checks the sender executable name before forwarding CAN methods. The
+four-argument fixed method reaches its `0x0400` packet builder. A successful
+D-Bus send by an unlisted process can therefore be dropped before serial
+output. Even a serial write does not prove that the MICOM or climate ECU
+accepted the request.
+
+## Isolated VM observations
+
+One corrected, synthetic type-`0x0b` climate request was consumed by stock
+`TmsRemoteApp` in a no-network, snapshot-mode VM. It produced a correlated
+`/response` with status `515` (`0x203`), the stock
+`EVCServiceNotSupported()` rejection path. No climate MICOM method was
+observed for that request. The precise failing VM prerequisite was not
+captured; the cloned stock CryptoService also reported an unwrap failure.
+
+In a **separate** VM-only experiment, the genuine pinned MICOM daemon owned
+its D-Bus name and handled one synthetic local fixed-field call through a
+fake serial port. A daemon write and an independent QEMU socket capture
+agreed on a 16-byte, checksum-valid `0x0400` frame. That proves
+D-Bus-to-UART serialization for the tested tuple in the offline VM. It does
+not connect the rejected remote request to this write and cannot establish
+physical CAN or cabin behavior. The raw capture, VM disk, firmware binary
+and private partition data remain outside this public repository.
+
+## Physical unit and WAN boundary
+
+Read-only checks on the physical head unit found raw OEM type `0`, car type
+`38`, and the pinned mapper's supported model `0x22`. A guarded read of the
+running, hash-matched `TmsRemoteApp` found its live `PEVC` support input set
+to `1`. These two support inputs pass on that unit; later eligibility and
+vehicle state were not thereby proven.
+
+A separate passive stock-status snapshot reported ACC, IGN3 and engine true,
+while another status source did not establish park. The safe parked/off
+preflight failed, so **no physical remote-climate request was sent**. No
+climate sender was installed or enabled by this research.
+
+The unit already has generic Internet over Wi-Fi and an active synthetic
+oFono Internet context exposing `wlan0`. A natural stock MOF token request
+for the selected EU backend stopped at DNS: the configured Wi-Fi resolver
+returned NXDOMAIN for `prd.eu-mcp.hyundai.com`, and no subsequent TCP
+connection was observed in that bounded trace. A later read-only lookup on
+the head unit also returned no address. Thus a local modem-shaped bearer
+exists, but stock EU BlueLink is not yet online. Backend DNS/private routing,
+TLS, identity and accepted command delivery are separate qualifications.
+
+## Completion boundary
+
+The traced chain establishes a plausible stock software route from a remote
+climate URI to MICOM and qualifies one isolated receiver-to-UART step. Full
+remote conditioning remains open until an eligible request is observed on a
+safe physical vehicle, its MICOM/serial handoff is correlated, and fresh
+independent vehicle-state feedback confirms the requested cabin change.
+The next live test should send at most one uniquely identified request,
+reconcile any ambiguous outcome, and avoid automatic retries.

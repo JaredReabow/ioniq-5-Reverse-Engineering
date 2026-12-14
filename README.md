@@ -26,6 +26,12 @@ The research documents software and subsystem behavior. It does not include
 a tested vehicle modification, update procedure or claim that a community
 method works on the owner's installed build.
 
+The [remote conditioning evidence](docs/gen5w-remote-climate-evidence-20261214.md)
+traces the stock BlueLink URI through its service gates and model-selected
+MICOM handoff, with an isolated VM UART observation. It records why this is
+still short of physically verified vehicle-off conditioning and why the
+selected EU backend is not yet reachable through Wi-Fi.
+
 ## VM research
 
 The [current technical handover](HANDOVER.md) records a VM-adapted boot of the

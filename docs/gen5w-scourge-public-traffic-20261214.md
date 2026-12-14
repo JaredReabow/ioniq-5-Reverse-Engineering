@@ -155,3 +155,9 @@ capture and explicitly labels every result as lacking physical proof; it does
 not issue a vehicle command or establish a Close payload. The helper was staged
 in the head unit's private file-transfer inbox and its read-only `plan` passed
 for the current boot. No capture or tailgate actuation was run during staging.
+
+A separate read-only AP preflight found that the radio advertises concurrent
+station and AP modes, but a live AP start and independent rollback after SSH
+loss remain unqualified. The preflight deliberately returned
+`AP_RUNTIME_UNQUALIFIED` and made no network change; the WiFi page continues
+to show AP mode as unavailable.

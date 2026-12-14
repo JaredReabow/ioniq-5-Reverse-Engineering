@@ -95,6 +95,18 @@ state transition. The latter callback target is unresolved, so these labels
 do not establish an electrical wake. `TmsRemoteApp` logs that its WakeUpManager
 started during its own `main`, after Linux has launched the service.
 
+| Pinned software site | Observed behavior | Boundary |
+|---|---|---|
+| MOFManager `0x1688e0`, `/wakeup` comparison `0x168d07` | Assembles received SMS bytes and checks the pseudo-HTTP URI. | A Linux parser, not a pre-boot interrupt handler. |
+| MOFManager `0x152110` to `0x170440` | A modem Online/state transition calls an in-process one-shot wakeup handler. | Its virtual callback is unresolved; no power-rail effect is shown. |
+| TmsRemoteApp `main` at `0xcfd0` | Logs that WakeUpManager has started during process startup. | The name does not imply it booted Linux. |
+| TmsRemoteApp `0x1585d0` and `0x14acb0` | Builds MICOM sleep-block `05 01`/`05 00` and remote CAN wake `01`/`00` requests. | These are downstream MICOM requests from running Linux. |
+
+The inspected MOFManager is SHA-256
+`84e3fd380feda27a6bd9971b2e24589900d1bef9d7729ce591181373b9323872`.
+Offsets are ELF virtual addresses in that pinned European 260128 image;
+the other TMS sites use the TmsRemoteApp hash stated above.
+
 The traced remote start/stop handler calls `SetTMUServiceControl`, asks MICOM
 to block sleep, starts TMU control and toggles remote CAN wake **after**
 `TmsRemoteApp` is already executing. A retry/result path also sets a modem

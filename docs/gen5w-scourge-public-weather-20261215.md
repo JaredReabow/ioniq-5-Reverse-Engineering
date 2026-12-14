@@ -28,3 +28,17 @@ traffic, online voice or BlueLink service authentication. Those pathways
 still need separate qualification. The Connect controls already physically
 verified on prior attended tests remain distinct from the new forecast page;
 unsupported vehicle controls are not claimed as working here.
+
+## Same-boot correction
+
+Boot review found the first V4R5 overlay metadata still pinned the prior
+component-tree digest even though a Weather tile had been added. The live
+mount was rolled back to V4R4 before correction. The rejected generation was
+kept for evidence. A corrected candidate pins the actual component digest
+`0ca802fff31008002b944eea332a53b0f775df992b8eac9826c32ee7d158f63c`;
+the updated checksum list has digest
+`abf22ec6ebe50f5b8c9d7e570cd1ee8b0b67518797aa8b00fbc9c01318cc76ea`.
+The guarded 0.1.4 live-mount plan and trial passed, and Home and AppNavi
+remained running. A revised boot-helper/pointer package passed a read-only
+physical plan. It was **not applied**; the boot pointer remains V4R4 until
+the Weather page is visibly checked and cold-boot restoration is qualified.

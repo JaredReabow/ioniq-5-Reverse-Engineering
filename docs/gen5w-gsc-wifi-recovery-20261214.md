@@ -54,3 +54,12 @@ A separate GSC command request continued to time out. Restarting only the
 head-unit GSC agent left SSH, WiFi, and the applications intact, but the
 agent was still connecting and the roster was offline at the immediate
 follow-up. Global SSH's remote command path remains unqualified.
+
+After several minutes, GSC returned online and a remote `id -u` request
+completed with UID 0. Read-only diagnosis found repeated WiFi roam timeouts
+and occasional multi-second gateway and TLS delays. A temporary
+`iw dev wlan0 set power_save off` experiment reverted to on automatically
+within about 30 seconds, before GSC recovered; causation is unproven.
+Three scheduled watchdog runs were healthy with no DHCP signal. Root,
+AppNavi, Home and both wired SSH paths remained intact. Sustained GSC
+command reliability and watchdog behavior after reboot remain to verify.

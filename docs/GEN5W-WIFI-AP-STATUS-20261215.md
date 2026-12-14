@@ -52,3 +52,12 @@ the non-atomic gap between interface creation and identity binding, or
 between a process launch and PID binding, produces a blocked receipt and
 preserves the unverified resource. Live AP remains disabled; these tests do
 not establish a crash-safe physical transaction or a working AP driver.
+
+The version 0.1.5 read-only plan was uploaded and run on physical boot
+`e54e59b9-3f09-474f-8dac-a3e41327e6a6`. It exited blocked with
+`writes=none`, and found the live station on 2437 MHz rather than the saved
+fixture's 2462 MHz. It found no existing trial AP interface or DHCP subnet
+conflict. Afterward, the station route, read-only root, AppHomeScreen,
+AppNavi, and both wired SSH listeners remained present. No AP interface was
+created. A future concurrent AP would have to follow the station's current
+channel.

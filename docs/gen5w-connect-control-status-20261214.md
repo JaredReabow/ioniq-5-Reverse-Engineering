@@ -44,3 +44,8 @@ it removes three checks that close or deny Connect while another app is
 active. This lifecycle difference is being reviewed before another Home
 change. Tailgate Close, windows, exterior lights, off-vehicle climate and
 other simulation-only entries still lack a verified live actuator path.
+
+A separate [0.76.43 source draft PR](https://github.com/JaredReabow/gen5w-connect/pull/2)
+reconciles that lifecycle behavior and passes its UI harness and full Go
+suite. It has not been installed on the head unit; the live identities and
+physical-control evidence remain as stated above.

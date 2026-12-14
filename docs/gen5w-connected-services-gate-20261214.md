@@ -15,3 +15,7 @@ See the private replay branch for the device-specific evidence, source offsets, 
 ## AU AppNavi public traffic endpoint
 
 The retained AU AppNavi binary contains the public cpx service-information and traffic paths. Its traffic bootstrap also calls the local MOF D-Bus `getAccessToken` method, and the AU navigation ServerURL JSON leaves TIS URL empty for runtime discovery. An anonymous HTTP 401 from cpx establishes reachability, not an independent working traffic feed. No token or credential was used in this static review. The private replay document records the pinned binary and archive hashes and the relevant offsets.
+
+## Broadcast TMC check
+
+Read-only introspection of the physical head unit's `com.lge.car.micom` `/Tmc` object found RDS/DAB settings and an outgoing `NotifyTMCInfoUpdateEvent` signal. It did not reveal an API for ingesting WiFi-sourced traffic into AppNavi, and no payload schema or AppNavi subscription was proven. No TMC method or signal was invoked. This route remains a broadcast-radio carrier, not a qualified replacement for authenticated internet traffic.

@@ -1,0 +1,21 @@
+# Gen5W live-traffic provisioning evidence
+
+On the tested head unit, AppNavi reported `IsOnline=1` and
+`MCSStatus=1` but `TISStatus=0`. Its traffic manager then set both observed
+traffic values to 0. The `TIS` value came from a runtime
+`ID_PROVISION_SERVICE_STATUS` map containing `"TIS":false`; changing the
+WiFi route alone does not change that gate.
+
+Read-only analysis of the stock AppNavi binary found a direct HTTPS
+`serviceInformation` endpoint on `cpx-global.vehicle.ccs-hmg.net`, but
+the retained log does not show it being used for the captured response.
+Public DNS and head-unit DNS resolve that host, and an unauthenticated
+request returns HTTP 401. Network reachability is present; authenticated
+provisioning and traffic retrieval are not yet proven. No vehicle
+identifier or credential was sent in this check.
+
+A synthetic local provision fixture and the endpoint's request preparation
+are being traced offline. No provision map, AppNavi binary, stock route,
+WiFi setting, or traffic service was changed on the head unit. The private
+Ioniq-5 repository records the binary hash, offsets, log chain and
+remaining test in `docs/firmware/TRAFFIC_PROVISION_GATE_20261214.md`.

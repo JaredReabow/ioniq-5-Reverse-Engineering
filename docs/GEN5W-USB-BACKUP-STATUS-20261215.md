@@ -25,7 +25,8 @@ A later, guarded file-level snapshot captured about 25 MB of the currently
 loaded Connect release, V4R4 Home overlay/boot pointer, WiFi handler and
 Global SSH runtime/configuration to the same USB. Its saved archive hash
 verified, and Home/AppNavi, WiFi, services and both wired SSH listeners
-remained present afterward. The archive includes private Global SSH state;
-it stays on the owner-controlled USB and is not in this repository. This
+remained present afterward. Both wired SSH ports also authenticated with the
+existing owner key after capture. The archive includes private Global SSH
+state; it stays on the owner-controlled USB and is not in this repository. This
 supplements the older live images but still does not prove an atomic or
 bit-identical full-system restore.

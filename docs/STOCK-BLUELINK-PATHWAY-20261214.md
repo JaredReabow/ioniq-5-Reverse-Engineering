@@ -111,3 +111,8 @@ stock request is captured in DLT, but its initiating UI event was not. The
 next meaningful test is an ordinary Weather selection observed alongside
 bounded UI/input and MOF metadata; replaying an internal MOF call would not
 prove the stock user path.
+
+A bounded metadata probe is now staged on the head unit for that future
+ordinary Weather refresh. Its synthetic launcher test and on-unit syntax and
+version checks pass. It has **not** been run; no fresh OEM request, endpoint
+connection, or response has been observed by this staging step.

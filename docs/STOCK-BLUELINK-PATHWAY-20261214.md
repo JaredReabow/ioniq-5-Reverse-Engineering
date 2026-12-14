@@ -116,3 +116,9 @@ A bounded metadata probe is now staged on the head unit for that future
 ordinary Weather refresh. Its synthetic launcher test and on-unit syntax and
 version checks pass. It has **not** been run; no fresh OEM request, endpoint
 connection, or response has been observed by this staging step.
+
+On the same 2026-12-15 head-unit boot, the configured EU Weather/MCP,
+connected-service, voice and GIS names each returned no IPv4 address from
+`getent` (exit 2), while `example.com` resolved and the public route selected
+WiFi. That is a current DNS boundary for those configured names, not proof
+that a different server would accept the unit's identity or requests.

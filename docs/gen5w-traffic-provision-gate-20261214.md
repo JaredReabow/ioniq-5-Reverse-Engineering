@@ -29,9 +29,18 @@ response. A local `TIS=true` fixture can test the UI gate, but actual live
 traffic still requires a working data source. No real token or vehicle
 identifier was transmitted for this analysis.
 
-An offline fixture now reproduces the captured 37-boolean provision body
-with only `TIS` changed to true. Twelve tests pass, including a comparison
-to the retained DLT capture. Binary tracing identifies the AppNavi
-response receiver and traffic manager as its consumers. This may enable
-the traffic poller, but it does not provide a valid Bearer token or traffic
-data. The fixture has not been injected into the live unit.
+An offline fixture reproduces the 37-boolean provision body with only
+`TIS` changed to true. Further binary and DLT analysis corrected the
+ingress model: AppNavi builds that JSON internally from its local
+provision map and passes it to the navigation engine. No external D-Bus
+method accepting the body was found. The known `TMS_SERVICE_TABLE`
+shared-memory keys omit TIS; the `ProvStatus` integer's bit layout is
+still unknown. A dry-run injector prints the proposed change but refuses
+execution. The combined offline fixture suite has 31 passing tests.
+
+The live `/app/data/provisionInformation.dat` is a 1,276-byte binary blob
+with a byte-identical backup. AppNavi's identified file readers parse
+UTF-8 JSON, so rewriting that file as a provision map is not a supported
+route. The fixture has not been injected into the live unit. Even a proven
+TIS change would only clear one gate; actual traffic still needs an
+authenticated data source. No real token or vehicle identifier was sent.

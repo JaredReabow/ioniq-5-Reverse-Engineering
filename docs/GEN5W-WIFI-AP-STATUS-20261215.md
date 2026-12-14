@@ -1,0 +1,29 @@
+# Gen5W WiFi AP mode: current status
+
+Date: 2026-12-15
+
+The head unit's WiFi station is connected to `Juicy Interwebs` and has a
+working WAN route. The stock WiFi interface and the SCOURGE Basic/Advanced
+pages can display station status and scan for networks. **AP mode is not yet
+working or qualified.**
+
+A read-only preflight on the physical unit found that the radio advertises
+concurrent AP and managed interfaces. It returned
+`PLAN=blocked reason=AP_RUNTIME_UNQUALIFIED` and made no changes. The
+subsequent offline-only plan, using saved nonsecret capability and link
+excerpts, proposes a separate `gen5wap` AP at 2462 MHz. It reports AP and
+managed interface limits and exits blocked with `writes=none`. It is a
+planning and rollback contract, not a live hotspot.
+
+Before exposing an AP switch in the UI as operational, a controlled trial
+must prove virtual interface creation, a separate authenticator and DHCP
+binding, client association, and exact-owner cleanup. An independent
+watchdog must remove only the trial AP resources if SSH drops. The rollback
+must preserve `wlan0`, its WAN route, wired SSH on ports 22/2222, and the
+read-only root mount. The private repository contains the dry-run script,
+saved evidence, tests, and full rollback sequence under
+`tools/uk_fw/wifi_display_controls/ap_trial/`.
+
+The AP preflight contract test passed. A broader WiFi suite on the current
+integration branch reported five frontend/scan expectation failures, so it
+must not be described as passing until those failures are resolved.

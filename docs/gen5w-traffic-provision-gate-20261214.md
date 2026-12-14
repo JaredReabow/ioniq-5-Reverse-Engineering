@@ -80,6 +80,11 @@ current TMC groups and decoder entitlement remain unverified. The saved
 current station is ABC NEWS 90.9 MHz. No tuning was attempted because
 the stock radio Set payload has not yet been recovered.
 
+The user later changed the stock radio to 2ST. The saved station became
+FM 91.7 MHz / PI `0x2917`; the recent DLT contained no tune method or
+payload, so this change did not supply a replayable 104.1 MHz command.
+We left 2ST selected and made no further tuning change.
+
 The stock `AppEURadio` binary was copied read-only (2,750,920 bytes,
 SHA-256 `3aa948f1deba3c0e159c7d0508992b87ddbe24dab7c49c6269e2ca88876a4c46`)
 and its D-Bus call sites inspected offline. They did not reveal the byte

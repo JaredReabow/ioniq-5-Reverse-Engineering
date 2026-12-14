@@ -152,4 +152,6 @@ as visibly unavailable. The private repository now includes a timed,
 receive-only `/Can` D-Bus capture helper for an attended stock tailgate Close
 press. It uses the same observation surface as the inconclusive earlier
 capture and explicitly labels every result as lacking physical proof; it does
-not issue a vehicle command or establish a Close payload.
+not issue a vehicle command or establish a Close payload. The helper was staged
+in the head unit's private file-transfer inbox and its read-only `plan` passed
+for the current boot. No capture or tailgate actuation was run during staging.

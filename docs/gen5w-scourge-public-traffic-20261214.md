@@ -136,3 +136,10 @@ hostname did not resolve (`getent` exit 2), while a public control hostname
 did resolve (`getent` exit 0). The head unit retained its WiFi default route
 and wired recovery route. This is a present DNS/provisioning blocker for the
 configured stock endpoint; no DNS override or service patch was applied.
+Separate queries to Cloudflare, Google and Hyundai's authoritative DNS also
+returned NXDOMAIN for that exact EU voice hostname. The public result does not
+establish whether a provisioned vehicle network has private DNS. Hyundai's
+[Gen5W Bluelink manual](https://ownersmanual.hyundai.com/ivi/STD_GEN5W/AVNT/EU/English/beforeusingbluelink.html)
+describes activation and modem state as service prerequisites; neither was
+altered in this check. A compiled AU hostname without an initialized AU
+service profile is not a verified replacement.

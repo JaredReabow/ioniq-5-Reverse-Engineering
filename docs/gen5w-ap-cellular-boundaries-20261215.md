@@ -11,3 +11,5 @@ A filtered read-only oFono checkpoint showed the modem powered and online, SIM p
 The smallest next diagnostic is one current-boot read-only registration event filtered to status and a standardized reject/cause code, excluding SIM, operator, cell, APN, credential, and raw modem payload fields. Without that evidence the cause remains unknown.
 
 These are evidence decisions, not claims that AP mode or OEM connected services are working.
+
+A bounded read-only check of the most recent 500 current-boot oFono journal records found no standardized registration/NAS reject-cause match. This is a limited log result; it does not establish the cause of continued searching. No raw journal lines or identifiers were retained.

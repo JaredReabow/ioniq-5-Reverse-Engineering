@@ -127,3 +127,8 @@ At that check, oFono and MOFManager processes were active, but the route
 snapshot showed no mobile IPv4 interface or route. WiFi carried the public
 default route; the dedicated wired recovery subnet remained separate. This
 does not establish SIM registration or an authenticated OEM session.
+
+The read-only oFono state check further showed a present SIM and a powered,
+online LTE modem, but registration remained `searching` and both internet
+contexts were inactive. It queried no SIM identifiers or credentials and
+changed no context. The reason for the registration state is unresolved.

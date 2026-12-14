@@ -22,3 +22,11 @@ tailgate latches. The private repository has the full trace and input hashes
 in `docs/firmware/TAILGATE_CLOSE_FRAME_TRACE_20261214.md` and the focused
 assessment in `docs/firmware/TAILGATE_CLOSE_OFFLINE_ASSESSMENT_20261215.md`.
 No Close frame should be called working until physical motion is observed.
+
+A later low-priority, receive-only comparison decoded the saved physical
+Open and Close button segments on Comma bus 5, IDs `0x300–0x3FF`, aligned to
+each button marker. Both scans completed without truncation and each covered
+3,162 frames in 36 groups. The same 18 recurring IDs changed around both
+presses; no distinctive Close request appeared, and `0x3A6` had no recorded
+delta in either marker band. This narrows the bus-5 evidence but does not rule
+out a command upstream on the body/PTGM bus. No frame was transmitted.

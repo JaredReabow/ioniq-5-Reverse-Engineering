@@ -42,3 +42,10 @@ The guarded 0.1.4 live-mount plan and trial passed, and Home and AppNavi
 remained running. A revised boot-helper/pointer package passed a read-only
 physical plan. It was **not applied**; the boot pointer remains V4R4 until
 the Weather page is visibly checked and cold-boot restoration is qualified.
+
+The stock Home foreground D-Bus method and documented Home key candidate
+were each tried without changing Map foreground. A second bounded foreground
+call also left Map visible in a fresh compositor capture. The D-Bus return
+value is not a visual success signal. No proven remote touch or Weather-page
+method is exposed on this unit, so the tile and page still need a physical
+Home → Weather interaction for acceptance.

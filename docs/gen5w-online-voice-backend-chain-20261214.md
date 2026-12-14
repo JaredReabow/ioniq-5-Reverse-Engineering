@@ -16,6 +16,14 @@ connected service.
 The exact stock AppSDS x86-64 binary and pinned vendor libraries have now
 been staged on a separate x86-64 Linux machine. Hashes matched the head
 unit and `ldd` reports no missing libraries. The head-unit copy was read
-only, its temporary archives were removed, and AppSDS has not yet been
-started. This prepares an isolated TLS handshake test; it does not change
+only, and its temporary archives were removed. This staging did not change
 the voice or traffic behavior in the vehicle.
+
+In a later isolated run, the exact AppSDS binary loaded its SmartVui library
+and started its worker threads after the test environment supplied its
+legacy loader path, stock library path and DLT FIFO. It then reported
+missing voice resources. Three bounded runs made no socket connections and
+sent no request to a local `/vars_onecloud` WebSocket listener. The stock
+AppVH process normally supplies the server URL and port; AppSDS alone does
+not dial. TLS trust and the response schema remain untested, and no DNS or
+voice-service change was installed in the vehicle.

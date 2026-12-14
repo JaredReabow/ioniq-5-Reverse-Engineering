@@ -12,3 +12,10 @@ connection's self-signed or hostname-check flags. The exact x86-64 client
 could not be run in the existing macOS arm64 environment, so no TLS handshake
 was tested. The hosts override remains a conditional design, not a working
 connected service.
+
+The exact stock AppSDS x86-64 binary and pinned vendor libraries have now
+been staged on a separate x86-64 Linux machine. Hashes matched the head
+unit and `ldd` reports no missing libraries. The head-unit copy was read
+only, its temporary archives were removed, and AppSDS has not yet been
+started. This prepares an isolated TLS handshake test; it does not change
+the voice or traffic behavior in the vehicle.

@@ -45,3 +45,10 @@ ready state. Tests passed for normal cleanup, failures at each setup stage,
 and loss of the owner process. Live activation still needs a proven secured
 AP authenticator/DHCP invocation and a crash-safe handoff before the
 watchdog is armed, followed by physical station/client/SSH qualification.
+
+Version 0.1.4 prearms the simulated watchdog before creating any trial
+resource. Fake-root hard-kill tests pass after each setup stage. A kill in
+the non-atomic gap between interface creation and identity binding, or
+between a process launch and PID binding, produces a blocked receipt and
+preserves the unverified resource. Live AP remains disabled; these tests do
+not establish a crash-safe physical transaction or a working AP driver.

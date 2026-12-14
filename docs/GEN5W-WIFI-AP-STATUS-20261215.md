@@ -37,3 +37,11 @@ module tests also pass. It never starts an AP. A separate owner transaction
 must still create and label the virtual interface, record process identity,
 arm the watchdog, and verify real client and recovery behavior before the
 hotspot mode can be enabled.
+
+The next owner transaction (version 0.1.3) is **simulation-only**. It rejects
+execution against the real root, creates and tears down a fake `gen5wap`,
+records process/interface identity, and arms the watchdog before a simulated
+ready state. Tests passed for normal cleanup, failures at each setup stage,
+and loss of the owner process. Live activation still needs a proven secured
+AP authenticator/DHCP invocation and a crash-safe handoff before the
+watchdog is armed, followed by physical station/client/SSH qualification.

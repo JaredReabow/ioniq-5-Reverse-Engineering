@@ -130,3 +130,9 @@ endpoint in DLT, but no captured DNS/TCP/TLS/authentication success for the
 request. It does not establish online voice availability over WiFi. The private
 repository contains a bounded live diagnostic procedure for the next voice
 request; no DNS or stock voice binary was changed for this review.
+
+A current read-only head-unit check then found the configured stock voice
+hostname did not resolve (`getent` exit 2), while a public control hostname
+did resolve (`getent` exit 0). The head unit retained its WiFi default route
+and wired recovery route. This is a present DNS/provisioning blocker for the
+configured stock endpoint; no DNS override or service patch was applied.

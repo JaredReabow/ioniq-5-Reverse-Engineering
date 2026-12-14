@@ -70,3 +70,17 @@ absent, the WAN route and both wired SSH logins remained, root was read-only,
 and Home/AppNavi were running. This establishes virtual-interface creation
 on the current boot, but still does not establish a WPA2 beacon, client join,
 DHCP, or AP mode persistence.
+
+The first short WPA2 beacon trial on the same boot **failed before an AP was
+created**. The second `iw` virtual-interface creation returned ENODEV (-19),
+and the Broadcom driver logged `Multi p2p not supported` and
+`Failed to get connection idx for p2p interface`. The earlier interface-only
+probe had removed its interface, but the driver may still have held its
+internal P2P slot; this has not been proven. A
+[Broadcom driver source snapshot](https://fuchsia.googlesource.com/third_party/bcmdhd/+/e7ce8d184174f6bcdc02e4b6c8010b8e098e6b10/wl_cfgp2p.c)
+shows that message when a second P2P slot is requested without multi-P2P
+support. The watchdog conservatively recorded a blocked pending-create
+receipt. Independent checks found no trial AP interface or process; station
+Internet, both wired SSH listeners, Home/AppNavi, and read-only root remained
+healthy. No beacon, PSK, client, DHCP, IP address or route was started. We
+stopped AP mutations on this boot and kept the AP switch unavailable.

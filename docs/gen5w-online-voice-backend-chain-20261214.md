@@ -36,3 +36,12 @@ does not expose the setter's numeric message ID or shared-memory payload
 layout, so the isolated client cannot yet be given a faithful notification.
 The private `SERVERINFO_EXCHANGE.md` records the field set and a bounded
 capture method for the next natural head-unit startup.
+
+The VH↔SDS channel is Qt `QSharedMemory` under the stable key name
+`SmartVuiCallHistoryList`. A live key file's device and inode reproduce
+the observed SysV key exactly through `ftok(path, 'Q')`; its numeric key
+changes across boots. Binary analysis pins the six-byte message header
+and body offset, but not the server-information setter's message ID or
+payload layout. Nine offline fixture tests cover the derived header and
+key arithmetic. The retained log ring starts after the relevant boot
+handoff, so no live voice-route change or reboot was made for this result.

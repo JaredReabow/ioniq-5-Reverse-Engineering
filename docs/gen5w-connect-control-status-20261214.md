@@ -49,3 +49,10 @@ A separate [0.76.43 source draft PR](https://github.com/JaredReabow/gen5w-connec
 reconciles that lifecycle behavior and passes its UI harness and full Go
 suite. It has not been installed on the head unit; the live identities and
 physical-control evidence remain as stated above.
+
+The two retained Comma tailgate-Close raw segments were verified by hash and
+decoded in place at low priority. They show bus-5 `0x3A6` state changes during
+the physical close and then a stable closed-state payload. Neither segment
+contains the previously considered `0x4A1` or `0x318` frames. This is
+feedback, not an identified Close request; the Connect Close tile remains
+inactive until a genuine command path is recovered and physically tested.

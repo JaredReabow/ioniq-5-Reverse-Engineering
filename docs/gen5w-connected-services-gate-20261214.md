@@ -8,7 +8,7 @@ The stock online voice client received an invalid MOF session token and produced
 
 Changing the local MOF predicate or the earlier interface-filter branches would not by itself establish an authenticated backend, make a withdrawn/private service endpoint reachable, or switch traffic provision on. The stock binary remains in place. Acceptance for OEM online voice or traffic requires a real service response, not a queued token request or DNS lookup.
 
-A separate public traffic hostname previously returned HTTP 401. Whether AppNavi uses it independently of MOF is still being investigated. No recovered credential has been transmitted or published.
+A separate public traffic hostname previously returned HTTP 401. The later AppNavi trace below shows a MOF token dependency, so that HTTP response is not an independent working feed. No recovered credential has been transmitted or published.
 
 See the private replay branch for the device-specific evidence, source offsets, and repeatable read-only checks.
 

@@ -11,3 +11,7 @@ Changing the local MOF predicate or the earlier interface-filter branches would 
 A separate public traffic hostname previously returned HTTP 401. Whether AppNavi uses it independently of MOF is still being investigated. No recovered credential has been transmitted or published.
 
 See the private replay branch for the device-specific evidence, source offsets, and repeatable read-only checks.
+
+## AU AppNavi public traffic endpoint
+
+The retained AU AppNavi binary contains the public cpx service-information and traffic paths. Its traffic bootstrap also calls the local MOF D-Bus `getAccessToken` method, and the AU navigation ServerURL JSON leaves TIS URL empty for runtime discovery. An anonymous HTTP 401 from cpx establishes reachability, not an independent working traffic feed. No token or credential was used in this static review. The private replay document records the pinned binary and archive hashes and the relevant offsets.

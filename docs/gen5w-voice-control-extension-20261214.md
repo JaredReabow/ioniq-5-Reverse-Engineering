@@ -46,13 +46,18 @@ were preserved privately with hashes. The Comma-visible CAN buses did not
 contain the known head-unit tailgate-open request ID `0x4A1` or candidate
 tailgate status ID `0x318`. This confirms normal-button operation but does
 not reveal the close request on the required head-unit/body-CAN segment.
+An independent [IONIQ 5 CAN topology profile](https://philipkocanda.github.io/canair/profiles/hyundai-ioniq-5-ne-ev/)
+places the diagnostic port behind the ICU gateway and cautions that ordinary
+broadcast frames should not be expected there.
 
 Read-only AppVH disassembly identified a separate close route,
-`SendCANSignal(13, 2, 1)`, adjacent to open's `(13, 1, 1)`. The tailgate
-conversion function handles commands 1 and 2, but the traced close path does
-not establish the final CAN byte vector. `FF FE FF FF FF FF FF FF` is a
-protocol-derived **candidate**, not a captured or physically verified close
-frame. It has not been transmitted for this investigation.
+`SendCANSignal(13, 2, 1)`, adjacent to open's `(13, 1, 1)`. A later exact
+trace of the command conversion and shared bit merger resolves the close
+request as CAN ID `0x4A1`, DLC 8, payload
+`FF FC FF FF FF FF FF FF`. The earlier `FF FE…` candidate was incorrect:
+the close branch supplies value zero, not two, to the two-bit merger. The
+open branch supplies one and reproduces the captured `FF FD…` frame. The
+close request has **not** yet been transmitted or physically verified.
 
 Other recognised voice families include climate, seats, steering heat,
 defrost and charge-door controls. Their model-specific support flags and

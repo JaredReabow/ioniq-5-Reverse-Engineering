@@ -21,3 +21,7 @@ Connect 0.76.37 does not have live charging Start, Stop or target SoC commands. 
 ## Defrost control distinction, 2026-12-14
 
 The stock front defrost button uses a climate-mode state, while `E_SETTING_DEFROST` in retained code refers to scheduled climate. The available rear `setDefoggingLogicOnOff` name describes auto-defog settings, not a proven rear heater command. No retained stock press capture establishes complete front or rear assert/release bytes. Connect keeps these rows unavailable pending a synchronized stock-button D-Bus/CAN capture and physical indicator readback.
+
+## Door Lock interior Unlock caveat
+
+The live door adapter sends a 200 ms HIGH pulse followed by a LOW release through the head-unit MICOM D-Bus path. The retained software receipts show release attempts, but they cannot prove delivery to MICOM or the vehicle body controller. After a clone remote Lock, the owner observed the interior Unlock button fail until an OFF/key cycle. The adapter uses a lower-level route than the full stock remote-door handler, so the cause is unresolved. A same-car stock-versus-clone Lock capture with MICOM/body CAN and interior-button readback is needed before changing the pulse; no guessed release has been installed. The private 0.76.37 coverage record holds the exact bytes and evidence boundary.

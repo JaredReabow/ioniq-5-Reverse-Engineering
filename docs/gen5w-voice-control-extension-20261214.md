@@ -56,8 +56,16 @@ trace of the command conversion and shared bit merger resolves the close
 request as CAN ID `0x4A1`, DLC 8, payload
 `FF FC FF FF FF FF FF FF`. The earlier `FF FE…` candidate was incorrect:
 the close branch supplies value zero, not two, to the two-bit merger. The
-open branch supplies one and reproduces the captured `FF FD…` frame. The
-close request has **not** yet been transmitted or physically verified.
+open branch supplies one and reproduces the captured `FF FD…` frame.
+
+A later parked-vehicle test sent the exact 11-byte open request through the
+stock MICOM D-Bus service. The tailgate opened, and stock `0x318` logged the
+open state. The derived `FF FC…` close request reached MICOM once after the
+tailgate had fully opened, then ten times at roughly 130 ms intervals, but
+the on-site observer saw no closing motion. One exploratory `FF FE…` request
+also reached MICOM without observed motion. The tailgate remained open
+after these tests. The actual hardware close path is still unresolved, and
+neither candidate is a working Connect Close control.
 
 Other recognised voice families include climate, seats, steering heat,
 defrost and charge-door controls. Their model-specific support flags and

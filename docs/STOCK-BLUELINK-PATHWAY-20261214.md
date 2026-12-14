@@ -71,8 +71,9 @@ No credential, VIN or private key is included in the inventory.
 The owner's Connect clone provides separate local controls and a private
 relay. Its local door, climate and charge-flap results do not establish stock
 BlueLink cloud reachability. The clone's published 0.76.32 source adds a
-bounded signed-relay path for relative climate commands, but the installed
-head-unit agent remains 0.76.29.
+bounded signed-relay path for relative climate commands. At the later
+2026-12-15 physical checkpoint, the installed head-unit agent is 0.76.37;
+source 0.76.43 is under review and is not installed.
 
 ## Missing proof
 
@@ -89,3 +90,12 @@ remote controls, vehicle status, live traffic, parking, online voice and OTA
 across its European BlueLink family. Availability varies with model, market
 and subscription; that product list does not certify this firmware's active
 features.
+
+Hyundai's [Gen5W Bluelink manual](https://ownersmanual.hyundai.com/ivi/STD_GEN5W_8/AVNT/USA/English/009_BlueLink_menu.html)
+describes service activation and modem information, and its [Australian
+Bluelink FAQ](https://www.hyundai.com/au/en/owning/bluelink/bluelink-faqs-and-app-questions)
+describes an established vehicle network connection before app status can be
+refreshed. Those are product requirements, not evidence that a WiFi default
+route alone provisions this EU unit with an authorized Australian service
+identity. The retained Weather DLT reaches stock MOF dispatch and then fails
+DNS before TCP/TLS; OEM registration and backend acceptance remain untested.

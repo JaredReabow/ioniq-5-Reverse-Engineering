@@ -28,3 +28,10 @@ successful request to that host was observed. The unauthenticated HTTP
 response. A local `TIS=true` fixture can test the UI gate, but actual live
 traffic still requires a working data source. No real token or vehicle
 identifier was transmitted for this analysis.
+
+An offline fixture now reproduces the captured 37-boolean provision body
+with only `TIS` changed to true. Twelve tests pass, including a comparison
+to the retained DLT capture. Binary tracing identifies the AppNavi
+response receiver and traffic manager as its consumers. This may enable
+the traffic poller, but it does not provide a valid Bearer token or traffic
+data. The fixture has not been injected into the live unit.

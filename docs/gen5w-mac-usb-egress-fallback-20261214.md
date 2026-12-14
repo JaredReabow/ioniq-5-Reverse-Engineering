@@ -36,3 +36,10 @@ the head-unit supplicant remained `SCANNING`. Its saved list contained
 The installed WiFi page version 1.0.11 had already rendered its scan UI and
 nearby networks; this result calls for hotspot availability before another
 association test, not a speculative page rewrite.
+
+A possible hidden hotspot was checked with a runtime-only directed scan:
+the saved supplicant profile's `scan_ssid` was changed from 0 to 1 and a
+reassociation requested. After ten seconds the radio still reported
+`SCANNING`, no link, and no target SSID. The flag was restored to 0; the
+persistent station-config hash and the running Home/AppNavi processes were
+unchanged. This bounded attempt did not establish a target association.

@@ -84,3 +84,9 @@ receipt. Independent checks found no trial AP interface or process; station
 Internet, both wired SSH listeners, Home/AppNavi, and read-only root remained
 healthy. No beacon, PSK, client, DHCP, IP address or route was started. We
 stopped AP mutations on this boot and kept the AP switch unavailable.
+
+The private probe was subsequently advanced to 0.1.7 with an offline-tested
+receipt fix. When interface creation fails, it records complete cleanup only
+after checking twice that no trial interface exists; a partial creation
+remains blocked for inspection. This fixes the probe's reporting, not the
+driver rejection. Version 0.1.7 has not been run on the head unit.

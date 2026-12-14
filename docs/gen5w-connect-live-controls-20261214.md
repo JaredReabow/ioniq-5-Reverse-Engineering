@@ -17,3 +17,7 @@ A retained stock AppHomeScreen binary shows `AppClimateModel::ClimateAskCANMMCAN
 ## Charging controls, 2026-12-14
 
 Connect 0.76.37 does not have live charging Start, Stop or target SoC commands. Its matching action names are implemented only by a simulation adapter, and its stock battery-status adapter is read-only. Charge-flap Open/Close is a separate working function. Retained captures do not establish a charging request payload and state readback, so these rows remain visibly unavailable rather than returning a simulated success.
+
+## Defrost control distinction, 2026-12-14
+
+The stock front defrost button uses a climate-mode state, while `E_SETTING_DEFROST` in retained code refers to scheduled climate. The available rear `setDefoggingLogicOnOff` name describes auto-defog settings, not a proven rear heater command. No retained stock press capture establishes complete front or rear assert/release bytes. Connect keeps these rows unavailable pending a synchronized stock-button D-Bus/CAN capture and physical indicator readback.

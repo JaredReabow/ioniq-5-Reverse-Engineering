@@ -122,3 +122,8 @@ connected-service, voice and GIS names each returned no IPv4 address from
 `getent` (exit 2), while `example.com` resolved and the public route selected
 WiFi. That is a current DNS boundary for those configured names, not proof
 that a different server would accept the unit's identity or requests.
+
+At that check, oFono and MOFManager processes were active, but the route
+snapshot showed no mobile IPv4 interface or route. WiFi carried the public
+default route; the dedicated wired recovery subnet remained separate. This
+does not establish SIM registration or an authenticated OEM session.

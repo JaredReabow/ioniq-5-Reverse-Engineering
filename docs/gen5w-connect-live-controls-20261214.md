@@ -9,3 +9,7 @@ The live agent uses a local command journal and loopback control listener. Insta
 ## Steering-wheel heat clarification
 
 The visible steering-wheel heat row is a dry-run candidate in Connect 0.76.37, with no live dispatcher. The earlier remote attempt therefore sent no hardware command. Stock QML uses a press and release through its climate model, while retained CAN samples do not identify the command bytes or counter/checksum. This row remains unavailable pending a synchronized stock On/Off capture and observed indicator response.
+
+## Steering heat stock sender, 2026-12-14
+
+A retained stock AppHomeScreen binary shows `AppClimateModel::ClimateAskCANMMCANMicomReq(QByteArray)` calling `com.lge.car.micom.can.AskCANMMCANMicomReq(ay)` at `/Can` for the stock climate path. The QML steering control makes an assert/release pair through `setCANValueControl(E_SETTING_STEERING_WHEEL_HEATING, 1/0)`. The enum's string order suggests value 39 only if the enum is zero-based and gap-free; the exact press and release byte arrays remain unknown. Connect 0.76.37 has no live steering dispatcher and previously returned only a local acknowledgement for this row. Keep it unavailable until a stock `/Can` capture and physical indicator response establish the two payloads.

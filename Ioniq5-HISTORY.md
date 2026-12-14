@@ -7148,3 +7148,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-15 — AP and cellular registration evidence
+
+- Published the bounded AP driver and filtered oFono registration decisions in `docs/gen5w-ap-cellular-boundaries-20261215.md`. No device configuration was changed.

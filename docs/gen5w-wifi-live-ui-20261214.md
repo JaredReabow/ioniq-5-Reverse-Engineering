@@ -51,3 +51,21 @@ The private recovery record contains exact backup stage, page hashes,
 screenshots and local installation commands. Continue with the saved-profile
 connection only when the target hotspot is visible, then verify association,
 gateway reachability and an external request separately.
+
+## 1.0.11 audio path and live result
+
+The head unit has an AAC decoder and the stock GStreamer `media_mixer`
+speaker output. A two-second fixed prompt sent directly to that output
+exited without an audio error. Version 1.0.11 routes only four reviewed
+prompt names through the WiFi loopback controller, limits each playback to
+five seconds, and drops overlapping prompts. Audio errors leave the network
+status visible.
+
+The versioned installer completed with a rollback record and restored root
+read-only. Screenshots showed Home, Map, Home return, the app grid and the
+WiFi page. Scan populated nearby networks; a fixed prompt request returned
+success from the physical controller. Audible speech at the vehicle
+speakers has not been confirmed. The target network remained absent from
+scan, so WiFi internet remains unverified. AppNavi, Connect and both wired
+SSH listeners stayed live after the Home reload. The private recovery
+record holds the exact stage and screenshot checksums.

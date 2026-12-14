@@ -20,3 +20,11 @@ the saved binary and compare their destination with Connect's verified local
 path. The private repository records the exact input hashes and call sites
 in `docs/firmware/VOICE_COMMAND_HOOK_20261215.md`. No vehicle command or
 head-unit change was made for this audit.
+
+The subsequent offline AppVH trace found a separate charging-door branch:
+`onSendCANSignal` selector 15 reaches a state-gated helper referencing
+`getChargingDoorControl`, then constructs an internal type-`0x3d` message.
+The saved binary has no literal `38157`/`38158` instruction operand and the
+retained logs have no matching charging-door event. This narrows the stock
+path but still does not identify its physical payload or establish a call
+into Connect's local charge-port backend. No live command was sent.

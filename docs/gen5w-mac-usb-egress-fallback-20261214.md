@@ -29,3 +29,10 @@ rules before taking the Mac away or switching back to WiFi; release only the
 PF enable token and child anchor created for this transaction. The private
 repository has the full command sequence, rollback order, and receipts in
 `docs/firmware/MAC_USB_EGRESS_FALLBACK_20261214.md`.
+
+At the later 08:53 UTC revisit, Global SSH still reported online/ready and
+the head-unit supplicant remained `SCANNING`. Its saved list contained
+`Juicy Interwebs`, but none of twelve current radio results had that SSID.
+The installed WiFi page version 1.0.11 had already rendered its scan UI and
+nearby networks; this result calls for hotspot availability before another
+association test, not a speculative page rewrite.

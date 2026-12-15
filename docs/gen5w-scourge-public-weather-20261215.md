@@ -87,3 +87,13 @@ remained in that file. AppNavi stayed running, root remained read-only, and
 the boot pointer was still V4R4. The unused 0.1.1 promotion stage was made
 inert. Weather's separate forecast backend remains installed, but its Home
 tile is withdrawn pending a placement verified on every app page.
+
+The owner selected the cell immediately right of Traffic. A physical V4R4
+screenshot shows Traffic in the lower row's fifth column and its right-hand
+neighbor empty. A new 0.1.2 generation follows Traffic's slot on its actual
+page and hides Weather if that neighboring cell is occupied or crosses a row.
+Its 7 UI and 9 overlay tests and complete on-device checksum verification
+passed. The generation is mounted only as a reversible same-boot trial. Home
+and AppNavi run with root read-only; the first capture after Home reload
+showed the dashboard, so app-grid and Weather-page visual acceptance remain
+open. The boot pointer is still V4R4.

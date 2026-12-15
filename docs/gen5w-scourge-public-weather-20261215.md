@@ -286,3 +286,19 @@ check after this reboot is pending.
 ![R18 postboot Weather](images/scourge-weather/r18-postboot-weather.png)
 
 ![R18 postboot Traffic](images/scourge-weather/r18-postboot-traffic.png)
+
+## R19 attribution source package
+
+The private SCOURGE overlay builder now produces a distinct, offline R19
+generation with one small, noninteractive `By JR` credit at the bottom right
+of each of the seven custom pages: Connect, Traffic, Weather, WiFi, Tweaks,
+Battery and Reboot. Its transform reserves footer text space and avoids
+duplicating an existing Connect source credit. The generated generation is
+`20261215-r19-traffic-v4r5-weather-control-wifi-compact-connect-byjr-0.1.19`.
+All seven page files contain one credit; the package's SHA256SUMS verifies.
+The local checks passed: 3 shared credit tests, 13 Weather overlay tests and
+6 Traffic builder tests. This is source/package validation only. The physical
+head unit still runs R18, and no R19 visual or boot trial has been performed.
+The companion [Connect source PR](https://github.com/JaredReabow/gen5w-connect/pull/1)
+contains the footer credit in source 0.76.44; the installed agent remains
+0.76.37.

@@ -166,3 +166,20 @@ The owner subsequently opened Map/Navigation and returned Home on the
 physical unit; both screens worked normally. AppNavi kept its PID and the
 read-only root and wired SSH listeners remained intact. Reboot persistence
 and the R11 WiFi status glyph remain to be qualified.
+
+## Home WiFi glyph physical trial
+
+The R11 source trial added a small WiFi glyph left of the existing BlueLink
+and Bluetooth indicators. The first physical screenshot showed it gray even
+while SCOURGE's local status API reported `connected:true`; the app-grid
+visibility binding suppressed its status poll. R11 was rolled back. R12 keeps
+one five-second poller active from Home, while preserving the separate visible
+hit area. The R12 screenshot shows the glyph cyan for the connected `Juicy
+Interwebs` link and no overlap with the stock indicators.
+
+![WiFi glyph on the head-unit app grid](images/scourge-weather/r12-wifi-status-grid.png)
+
+This remains a same-boot trial: the V4R4 boot pointer is unchanged. AppNavi,
+read-only root, and both wired SSH ports survived the trial transitions.
+Opening WiFi by tapping the glyph and reboot persistence still require
+physical verification before promotion.

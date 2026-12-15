@@ -326,9 +326,9 @@ new helper SHA-256 is
 the pointer SHA-256 is
 `1cb0116de7ac80d67e463f9f023ce5884fbe4e313016f01918a38879cd76e7b2`.
 Root returned read-only, Home and AppNavi ran, both wired SSH listeners
-remained, and WiFi stayed associated with `Juicy Interwebs`. **R19 has not
-yet been reboot-qualified**, and only three of its seven credits have been
-visually checked on the physical display. Connect's installed agent still
+remained, and WiFi stayed associated with `Juicy Interwebs`. A controlled R19
+reboot and three postboot page checks were completed afterward, as recorded
+below. Connect's installed agent still
 reports 0.76.37. A named `open_connect` request from the stock app grid
 returned HTTP 202 but did not visibly open Connect; the visible page route
 needs a separate correction. The private runbook retains exact rollback
@@ -341,3 +341,57 @@ commands and package hashes.
 ![R19 Traffic credit](images/scourge-weather/r19-traffic-trial.png)
 
 ![R19 stock app grid](images/scourge-weather/r19-app-grid-trial.png)
+
+## R19 reboot and postboot page receipts
+
+One attended head-unit reboot changed kernel boot ID from
+`60f44a21-9dab-4be5-9b9a-2d6371929e78` to
+`ee78d983-cf71-4c69-b071-e5deb7a67da5`. The R19 pointer and boot helper
+retained their published hashes. The PID 1 mount namespace loaded the R19
+HomeScreen and component generation. Root remained read-only; Home and
+AppNavi ran, both wired SSH listeners survived, and WiFi rejoined
+`Juicy Interwebs`. The first compositor image showed the stock Driver 1
+profile Confirm gate, SHA-256
+`d10ff2c83057350323f3a539914ff22ce823945ffe9d8e1cfeae69985695bbf6`.
+The owner pressed Confirm. An active call dashboard then appeared; the call
+was not altered.
+
+Named Home actions from the dashboard opened Connect, Weather and Traffic.
+Each page was independently verified in a compositor screenshot after its
+HTTP 202 queue receipt. All three show the bottom-right `By JR` credit.
+Connect retained one-press control tiles and reported UI 0.76.37. Weather
+fetched a fresh Sydney city forecast; Traffic loaded 60 NSW public incidents.
+Those public feeds do not establish OEM Hyundai/AppNavi connected-service
+operation. No vehicle command was sent. The remaining four page credits and
+a fresh manual Map → Home check are pending.
+
+| Postboot page | Screenshot SHA-256 |
+| --- | --- |
+| Connect | `ab0f12fd17e8a9a133521baf4dab0b342e01bd29027cad6b826459c904aac107` |
+| Weather | `712c30c5e6828f8f863d3d8d296328c01c0dd672ad13310ed3bac406710d1118` |
+| Traffic | `cb96911ccd42927961a0841050115dbff4f994cdd0f9d7fe44bcbc1dc3b36ca5` |
+
+![R19 reboot reached the stock profile](images/scourge-weather/r19-postboot-initial.png)
+
+![R19 postboot Connect](images/scourge-weather/r19-postboot-connect.png)
+
+![R19 postboot Weather](images/scourge-weather/r19-postboot-weather.png)
+
+![R19 postboot Traffic](images/scourge-weather/r19-postboot-traffic.png)
+
+## Australian map handover after the reboot
+
+The owner's postboot Map check showed UK maps. The active navigation pointer
+still selected the installed AU AppNavi binary, but the running process used
+country code 5. The installed one-shot AU handover service had exited 64 during
+startup. Its runner and helper hashes matched their pinned installed versions.
+The prior R18 boot check only established AppNavi process existence, so the
+first boot when this country setting reverted is unknown.
+
+One invocation of the existing bounded AU handover runner later in the same
+boot completed with `LIVE_OK`, changing AppNavi from PID 5097 and country 5 to
+PID 22734 and country 12. Independent checks found 15 open Australian map
+files, root read-only, Home running, and both wired SSH listeners intact. No
+map content or navigation pointer was edited. A visible Map → Home check and
+another cold-boot qualification remain pending. The exact early preflight
+failure was not logged; startup timing is a hypothesis, not a confirmed cause.

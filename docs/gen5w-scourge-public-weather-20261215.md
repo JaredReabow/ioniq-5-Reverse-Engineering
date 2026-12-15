@@ -396,3 +396,20 @@ map content or navigation pointer was edited. The owner then confirmed the
 Australian map and Home both appeared normally. Another cold-boot
 qualification remains pending. The exact early preflight
 failure was not logged; startup timing is a hypothesis, not a confirmed cause.
+The Home screenshot after the AU recovery shows Weather immediately right of
+Traffic, no tile overlap, and the WiFi top-bar glyph (SHA-256
+`eb571e20b56d263bb556be66e7f17d5c5ff2d5f99911773127985ba632d9c68b`).
+
+![R19 Home after Australian navigation recovery](images/scourge-weather/r19-after-au-map-home.png)
+
+## Bounded Australian navigation boot retry
+
+The private AU persistence module now has a v1.4.1 runner that retries only a
+preflight exit 64 before the per-boot claim exists, at two-second intervals
+for at most 120 seconds. It does not retry a claimed or mutating handover.
+Its full local module harness passed, including four retry scenarios and
+runner-only install/rollback/reinstall. A hash-pinned updater installed only
+the runner on the physical head unit and kept its exact old preimage for
+rollback. The same-boot service rerun exited 0; AppNavi remained country 12
+with Australian map files open, Home and both SSH listeners remained, and
+root stayed read-only. A new cold boot is still required to verify persistence.

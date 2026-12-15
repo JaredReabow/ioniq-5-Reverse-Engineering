@@ -478,6 +478,11 @@ In boot `80a3f826-2d4f-45e4-8004-52727e9c43f5`, both wired ports 22 and
 2222 came up automatically. The 2222 unit reported active/success/exit 0;
 root remained read-only and WiFi rejoined `Juicy Interwebs`.
 
+Global SSH Connect independently listed the head unit online and ready on
+that final boot. A fresh remote command returned exit 0, UID 0, the same
+boot ID, and a read-only root mount. This is separate from the two wired
+port checks.
+
 AU AppNavi temporarily started at country 5 while the retry service was
 activating, then changed to one country-12 process with 18 Australian map
 files open. The retry service finished successfully. Its early `Result`

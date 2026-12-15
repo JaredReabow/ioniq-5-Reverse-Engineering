@@ -211,3 +211,12 @@ without changing the visible page. A source-level routing correction is in
 progress; HTTP acceptance is not counted as physical UI success. A tap on
 the WiFi glyph and boot persistence remain unverified. The R14 trial remains
 reversible and its boot pointer is unchanged.
+
+Two later source-only routing fixes were staged as distinct, reversible R15
+and R16 same-boot trials. Both passed offline tests and device file-hash
+checks, but neither visibly opened Connect from a named Home action. R16 did
+visibly open the fresh Weather forecast through the same bridge, narrowing
+the remaining issue to Connect's opening/visibility path. Each trial was
+rolled back to R14, and stock AppLauncher reloaded Home. AppNavi, root
+read-only state, both wired SSH listeners, and the V4R4 boot pointer remained
+intact. Neither R15 nor R16 was promoted for reboot persistence.

@@ -413,3 +413,5 @@ the runner on the physical head unit and kept its exact old preimage for
 rollback. The same-boot service rerun exited 0; AppNavi remained country 12
 with Australian map files open, Home and both SSH listeners remained, and
 root stayed read-only. A new cold boot is still required to verify persistence.
+Global SSH Connect independently listed the head unit online and completed a
+remote UID/boot-ID read with UID 0 and the same boot ID as wired SSH.

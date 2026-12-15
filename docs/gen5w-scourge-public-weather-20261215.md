@@ -49,3 +49,24 @@ call also left Map visible in a fresh compositor capture. The D-Bus return
 value is not a visual success signal. No proven remote touch or Weather-page
 method is exposed on this unit, so the tile and page still need a physical
 Home → Weather interaction for acceptance.
+
+## Physical display findings and corrected trial
+
+The owner opened the Weather page. A compositor screenshot after manual
+refresh showed the forecast loaded, but lower content was clipped and the
+city selector displayed a replacement glyph. Another screenshot of the app
+grid showed the Weather icon overlapping Radio. The lower-right cell of the
+first app-grid page was empty. The existing Weather backend subsequently
+returned a fresh HTTP 200 Sydney forecast; no specific backend defect was
+established.
+
+The pending boot promotion package for the overlapping layout was made inert;
+the V4R4 boot pointer was not changed. The prior V4R5 live mount was rolled
+back before a corrected V4R5 0.1.1 generation was installed and trial-mounted.
+The new QML places Weather in the empty page-0 cell, fits the page content in
+the 720-pixel display, uses a plain-text selector label, and retries one
+failed initial forecast request after 1.2 seconds. The new trial passed file
+hash checks; Home relaunched with AppNavi still running and root read-only.
+The immediate screen capture showed the normal dashboard. A fresh app-grid
+and Weather-page screenshot are still required before the corrected layout
+can be accepted or made persistent across a reboot.

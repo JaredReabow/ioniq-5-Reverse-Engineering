@@ -412,9 +412,102 @@ runner-only install/rollback/reinstall. A hash-pinned updater installed only
 the runner on the physical head unit and kept its exact old preimage for
 rollback. The same-boot service rerun exited 0; AppNavi remained country 12
 with Australian map files open, Home and both SSH listeners remained, and
-root stayed read-only. A new cold boot is still required to verify persistence.
+root stayed read-only. The subsequent owner-approved reboot result is below.
 Global SSH Connect independently listed the head unit online and completed a
 remote UID/boot-ID read with UID 0 and the same boot ID as wired SSH.
+
+## Australian map retry and four Home page routes
+
+The owner approved one attended reboot. R19 remained the boot generation.
+The navigation process was initially at country 5 while the AU service was
+still running, then changed to one `-cv:12` process with 18 Australian map
+files open. The service ended successfully. Checks need to wait for that
+result and inspect the process argument and open map files; an early process
+check is insufficient. The Home screenshot after the reboot is below. WiFi
+remained connected, root stayed read-only, and wired SSH port 22 remained
+available.
+
+The independent wired port 2222 service failed early, while the wall clock
+still read 1970. Restarting its existing service after boot restored the
+port without changing port 22. The service's wall-clock readiness timer is
+a plausible cause; a monotonic-time fix and test are being prepared.
+Automatic port 2222 recovery is **not yet verified**.
+
+The source-only R20 candidate adds four named, loopback-only Home actions:
+open WiFi, Tweaks, Battery, and Reboot. It accepts no raw taps or vehicle
+commands. Backend Go tests, 13 overlay tests, and nine UI tests passed, and
+the 103-file candidate verified its SHA-256 manifest on the head unit. The
+backend was updated with an exact preimage backup and 128 MiB/25% resource
+limits retained. The R20 QML was mounted as a reversible same-boot trial;
+the boot pointer stayed R19. Stock AppLauncher relaunched only Home; Australian
+AppNavi, root read-only, and both wired SSH listeners remained intact.
+
+Independent 1920 × 720 compositor screenshots prove that the WiFi, Tweaks,
+and Battery actions opened their pages, each with one `By JR` footer credit.
+The `open_reboot` request was queued but showed the dashboard or All menus,
+so that route failed physical acceptance and is being corrected before boot
+promotion. The Battery page's bottom status line is also visibly dense and
+partly clipped.
+
+![R20 postboot Home](images/scourge-weather/r20-postboot-home.png)
+
+![R20 remote WiFi page](images/scourge-weather/r20-wifi-trial.png)
+
+![R20 remote Tweaks page](images/scourge-weather/r20-tweaks-trial.png)
+
+![R20 remote Battery page](images/scourge-weather/r20-battery-trial.png)
+
+## R22 attended reboot acceptance
+
+The R20 Reboot route below failed physical acceptance. R21 removed an extra
+close hook but still failed the same-boot screenshot check. R22 removed a
+stale synchronous visibility gate while keeping Back, Home and app-switch
+cleanup. Its same-boot trial opened the stock Reboot confirmation; `back`
+closed it. A hash-pinned promotion then installed R22 as the boot generation.
+The boot pointer SHA-256 is
+`78755f8490cd93a832b0c894efbb1d1db30a307dfeca0d2eb91a411dbfdd0a72`;
+the helper SHA-256 is
+`03e0a2d1f27b1b94678c4fb22f3dc265f847bf326fa7a1d1b9e5a9198f2a8a7e`.
+The exact R19 preimages remain under the private device rollback directory.
+
+The independent port 2222 boot helper now uses monotonic uptime for its
+readiness deadline. Its 53-test module harness passed, and its updater
+changed only that helper, with an exact old preimage backup. Port 22 was
+neither changed nor restarted. The owner approved one final attended reboot.
+In boot `80a3f826-2d4f-45e4-8004-52727e9c43f5`, both wired ports 22 and
+2222 came up automatically. The 2222 unit reported active/success/exit 0;
+root remained read-only and WiFi rejoined `Juicy Interwebs`.
+
+AU AppNavi temporarily started at country 5 while the retry service was
+activating, then changed to one country-12 process with 18 Australian map
+files open. The retry service finished successfully. Its early `Result`
+field alone is insufficient for acceptance; wait for the service to stop
+activating, then check the AppNavi argument and AU files.
+
+After that reboot, compositor screenshots at 1920 × 720 confirmed Connect,
+Weather, Traffic, WiFi, Tweaks, Battery and the Reboot confirmation dialog.
+The Reboot dialog was dismissed with `back`; no second restart was sent.
+Weather's initial labelled loading state resolved to a Sydney three-day
+forecast. Traffic displayed 60 current public NSW incidents. All seven pages
+showed `By JR`. The Tweaks page showed a blue-light service error and Battery
+has a dense bottom diagnostic line, so those cosmetic/service issues remain.
+This acceptance does not establish OEM Hyundai connected-service operation
+or every Connect vehicle actuation. The installed Connect agent reports UI
+0.76.37; later source PR changes require separate installation and testing.
+
+![R22 Connect](images/scourge-weather/r22-postboot-connect.png)
+
+![R22 Weather](images/scourge-weather/r22-postboot-weather-settled.png)
+
+![R22 Traffic](images/scourge-weather/r22-postboot-traffic.png)
+
+![R22 WiFi](images/scourge-weather/r22-postboot-wifi.png)
+
+![R22 Tweaks](images/scourge-weather/r22-postboot-tweaks.png)
+
+![R22 Battery](images/scourge-weather/r22-postboot-battery.png)
+
+![R22 Reboot confirmation](images/scourge-weather/r22-postboot-reboot.png)
 
 ## OEM connected-service boundary
 

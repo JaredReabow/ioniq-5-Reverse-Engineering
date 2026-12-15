@@ -29,3 +29,7 @@ The private implementation repository has a read-only metadata probe with
 local fixture tests, an explicit 3-second limit for each resolver query, and
 an optional TCP-state sampling window. It records no payloads or credentials
 and sends no OEM application request. DNS queries themselves are disclosed.
+The probe was also streamed over wired SSH without installation for a
+one-sample physical check: the three configured names returned no IPv4
+records, a public control name resolved, root remained read-only, and no OEM
+port socket appeared in that instantaneous sample. The command exited 0.

@@ -496,6 +496,8 @@ Weather's initial labelled loading state resolved to a Sydney three-day
 forecast. Traffic displayed 60 current public NSW incidents. All seven pages
 showed `By JR`. The Tweaks page showed a blue-light service error and Battery
 has a dense bottom diagnostic line, so those cosmetic/service issues remain.
+The separate [Tweaks DST repeat-write assessment](gen5w-tweaks-dst-repeat-20261215.md)
+records the storage and persistence concern without changing the live daemon.
 This acceptance does not establish OEM Hyundai connected-service operation
 or every Connect vehicle actuation. The installed Connect agent reports UI
 0.76.37; later source PR changes require separate installation and testing.

@@ -75,3 +75,15 @@ An updated, hash-pinned boot package for the corrected generation passed its
 three local contract tests and a no-write physical `plan`. Its helper and
 pointer are staged, but neither was applied. The existing V4R4 boot pointer
 and rollback generation remain intact.
+
+## Second physical layout failure and rollback
+
+The next physical app-grid screenshot showed the corrected trial's Weather
+tile overlapping **Settings** on the second page. This rejects the 0.1.1
+placement: its static visibility test did not reproduce the real page
+behavior. The guarded live mount was immediately rolled back to V4R4 and
+Home relaunched. The V4R4 bound QML was verified by hash and no Weather tile
+remained in that file. AppNavi stayed running, root remained read-only, and
+the boot pointer was still V4R4. The unused 0.1.1 promotion stage was made
+inert. Weather's separate forecast backend remains installed, but its Home
+tile is withdrawn pending a placement verified on every app page.

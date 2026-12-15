@@ -245,3 +245,44 @@ pair and retained verified V4R4 preimages. Root returned read-only, Home and
 AppNavi remained running, and both wired SSH listeners stayed open. The apply
 did not reboot; cold-boot restoration and the WiFi glyph's physical tap target
 remain to be verified.
+
+The subsequent head-unit reboot produced a new boot ID and restored the exact
+R18 Home and component bind mounts from the published helper/pointer.
+Home and AppNavi are running, root is read-only, both wired SSH ports returned,
+WiFi rejoined Juicy Interwebs, and the public Weather service is active.
+The stock Driver 1 profile confirmation screen is currently in front of Home;
+post-boot page navigation and the WiFi glyph tap remain open until Confirm is
+pressed at the vehicle.
+
+## R18 postboot page and WiFi tap evidence
+
+The owner confirmed the stock Driver 1 profile, then physically tapped the
+cyan WiFi glyph. SCOURGE WiFi opened and showed `Juicy Interwebs` connected,
+with percentage signal and Basic/Advanced controls. Named loopback Home
+actions subsequently opened Connect, Weather and Traffic; each page was
+separately confirmed in a compositor screenshot after the queued action.
+Connect shows the compact one-row header, one-press tiles and short footer.
+Its agent still reports 0.76.37; page visibility alone does not verify all
+vehicle commands. Weather fetched a current Sydney public city forecast
+without bottom clipping. Traffic showed 57 current NSW public incidents.
+The public feeds are separate from Hyundai/AppNavi OEM services.
+
+| Postboot page | Screenshot SHA-256 |
+| --- | --- |
+| WiFi | `7cd1801bc3cd746671944bf5c037362841723c32a82a921df81131b98d1c8fe4` |
+| Connect | `13331e2444db5b9d872f4ae52d5882451b074a498df76c6f7fdabae8b2002c28` |
+| Weather | `9a33e5239436c47eaff7ddcaebe8e1695bc99e84b39b2af175b140fb1b73dca0` |
+| Traffic | `527ffc5d0956b59c14174e4d63d08620fd396f0d47c7ca60e06230b88ea6418a` |
+
+After the screenshots, Home and AppNavi remained running, root was read-only,
+WiFi remained associated, and wired SSH was still reachable. The owner had
+confirmed Map → Home earlier in the R18 work; a fresh manual Map → Home
+check after this reboot is pending.
+
+![R18 postboot WiFi](images/scourge-weather/r18-postboot-current.png)
+
+![R18 postboot Connect](images/scourge-weather/r18-postboot-connect.png)
+
+![R18 postboot Weather](images/scourge-weather/r18-postboot-weather.png)
+
+![R18 postboot Traffic](images/scourge-weather/r18-postboot-traffic.png)

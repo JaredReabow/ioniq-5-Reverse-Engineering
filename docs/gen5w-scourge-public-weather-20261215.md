@@ -415,3 +415,19 @@ with Australian map files open, Home and both SSH listeners remained, and
 root stayed read-only. A new cold boot is still required to verify persistence.
 Global SSH Connect independently listed the head unit online and completed a
 remote UID/boot-ID read with UID 0 and the same boot ID as wired SSH.
+
+## OEM connected-service boundary
+
+The R19 head unit resolves public names over `Juicy Interwebs`, but fresh
+read-only lookups return no address for its configured EU voice, MCP,
+Connected and GIS hostnames. Historical stock traces show the voice client
+selecting its EU WebSocket hostname and MOF requests failing during DNS
+lookup; they do not prove a successful OEM session or an authentication
+failure. Hyundai Australia's [Bluelink overview](https://www.hyundai.com/au/en/owning/bluelink)
+describes an embedded modem/SIM and mobile network, and its [FAQ](https://www.hyundai.com/au/en/owning/bluelink/bluelink-faqs-and-app-questions)
+specifies Optus coverage. The [Gen5W EU manual](https://ownersmanual.hyundai.com/ivi/STD_GEN5W/AVNT/EU/English/beforeusingbluelink.html)
+lists service activation and modem information for network voice search.
+Those sources do not establish that this imported EU unit is activated or
+that OEM services can use general WiFi. A short passive observation during
+one ordinary stock voice or Traffic request is the next diagnostic; the
+public SCOURGE Weather and Traffic pages remain separate services.

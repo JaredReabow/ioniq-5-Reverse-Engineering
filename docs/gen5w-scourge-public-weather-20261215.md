@@ -362,8 +362,8 @@ HTTP 202 queue receipt. All three show the bottom-right `By JR` credit.
 Connect retained one-press control tiles and reported UI 0.76.37. Weather
 fetched a fresh Sydney city forecast; Traffic loaded 60 NSW public incidents.
 Those public feeds do not establish OEM Hyundai/AppNavi connected-service
-operation. No vehicle command was sent. The remaining four page credits and
-a fresh manual Map → Home check are pending.
+operation. No vehicle command was sent. The remaining four page credits are
+pending; the manual Map → Home result is recorded below.
 
 | Postboot page | Screenshot SHA-256 |
 | --- | --- |
@@ -392,6 +392,7 @@ One invocation of the existing bounded AU handover runner later in the same
 boot completed with `LIVE_OK`, changing AppNavi from PID 5097 and country 5 to
 PID 22734 and country 12. Independent checks found 15 open Australian map
 files, root read-only, Home running, and both wired SSH listeners intact. No
-map content or navigation pointer was edited. A visible Map → Home check and
-another cold-boot qualification remain pending. The exact early preflight
+map content or navigation pointer was edited. The owner then confirmed the
+Australian map and Home both appeared normally. Another cold-boot
+qualification remains pending. The exact early preflight
 failure was not logged; startup timing is a hypothesis, not a confirmed cause.

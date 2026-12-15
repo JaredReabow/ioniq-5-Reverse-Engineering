@@ -220,3 +220,28 @@ the remaining issue to Connect's opening/visibility path. Each trial was
 rolled back to R14, and stock AppLauncher reloaded Home. AppNavi, root
 read-only state, both wired SSH listeners, and the V4R4 boot pointer remained
 intact. Neither R15 nor R16 was promoted for reboot persistence.
+
+## R18 Connect and Traffic physical acceptance
+
+R18 applies the previously documented SCOURGE foreground fix to the generated
+compact Connect page. It removes stale initial `isAtOtherApp` checks that
+silently rejected an accepted tap, while keeping the stock app-switch and
+screen-change close handlers. The offline suite passed 13 overlay/trial and
+9 UI checks. A distinct, hash-verified R18 generation passed a reversible
+same-boot mount and stock AppLauncher reload. A named command then **visibly
+opened Connect** on the head unit, with its compact header, controls and
+footer. No vehicle command was sent in this UI test.
+
+![Compact Connect page on R18](images/scourge-weather/r18-connect-live.png)
+
+A second named command visibly opened the current public NSW Traffic page,
+showing 54 incidents. It is separate from Hyundai/AppNavi OEM traffic.
+
+![Current public NSW Traffic page on R18](images/scourge-weather/r18-traffic-current.png)
+
+The R18 boot helper and pointer were generated from the exact V4R4 helper
+template and passed a no-write device plan. The guarded apply published that
+pair and retained verified V4R4 preimages. Root returned read-only, Home and
+AppNavi remained running, and both wired SSH listeners stayed open. The apply
+did not reboot; cold-boot restoration and the WiFi glyph's physical tap target
+remain to be verified.

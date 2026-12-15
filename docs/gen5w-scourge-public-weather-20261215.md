@@ -516,6 +516,13 @@ or every Connect vehicle actuation. The installed Connect agent reports UI
 
 ## OEM connected-service boundary
 
+The [15 December WiFi path check](gen5w-oem-service-wifi-path-20261215.md)
+confirmed `wlan0` as the head unit's default route with public DNS working,
+while three configured EU OEM service names returned no IPv4 addresses. A
+bounded read-only probe and synthetic test were added to the private
+implementation repository. This evidence does not support a route shim or
+claim OEM service success.
+
 The R19 head unit resolves public names over `Juicy Interwebs`, but fresh
 read-only lookups return no address for its configured EU voice, MCP,
 Connected and GIS hostnames. Historical stock traces show the voice client

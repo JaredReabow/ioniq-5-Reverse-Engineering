@@ -302,3 +302,42 @@ head unit still runs R18, and no R19 visual or boot trial has been performed.
 The companion [Connect source PR](https://github.com/JaredReabow/gen5w-connect/pull/1)
 contains the footer credit in source 0.76.44; the installed agent remains
 0.76.37.
+
+## R19 live page trial and boot publication
+
+After the offline checkpoint above, the R19 package was staged and checked
+against its full checksum list and exact file set on the head unit. A no-write
+same-boot plan passed against the running R18 boot pointer, read-only root,
+both wired SSH listeners, Home, AppNavi and available memory. A reversible
+bind-mount trial then loaded R19 with one stock AppLauncher Home reload.
+Compositor captures visibly show `By JR` at the bottom right of Connect,
+Weather and Traffic; their screenshot SHA-256 values are
+`f42ee1b4556c0b54ecc688c405a23ed8123efc1d434d8d3a642681c75ed39c7c`,
+`ff5c1e2d0471c7c57c79e7e4334ffbf9fee446f586baf5965ed03f4afbf2dd68`,
+and `58752b485da359a097c276114f10d9f70ae1fba0f93afb9d5b024b67637dceb5`.
+No vehicle-control command was sent. The stock app grid and top bar also
+appeared; that screenshot SHA-256 is
+`049bdbdc5f1946cab8d982e13bb0cdbce69cc75dab0cfdc253c657cf43683f6e`.
+
+The guarded R18-to-R19 boot publisher passed its no-write plan, then stored
+the exact R18 helper/pointer rollback pair and published the R19 pair. The
+new helper SHA-256 is
+`5658b9ff5b668f48ee7541599466f8a46dc064e42a01714164cb431f0a2ceea5`;
+the pointer SHA-256 is
+`1cb0116de7ac80d67e463f9f023ce5884fbe4e313016f01918a38879cd76e7b2`.
+Root returned read-only, Home and AppNavi ran, both wired SSH listeners
+remained, and WiFi stayed associated with `Juicy Interwebs`. **R19 has not
+yet been reboot-qualified**, and only three of its seven credits have been
+visually checked on the physical display. Connect's installed agent still
+reports 0.76.37. A named `open_connect` request from the stock app grid
+returned HTTP 202 but did not visibly open Connect; the visible page route
+needs a separate correction. The private runbook retains exact rollback
+commands and package hashes.
+
+![R19 Connect credit](images/scourge-weather/r19-connect-trial.png)
+
+![R19 Weather credit](images/scourge-weather/r19-weather-trial.png)
+
+![R19 Traffic credit](images/scourge-weather/r19-traffic-trial.png)
+
+![R19 stock app grid](images/scourge-weather/r19-app-grid-trial.png)

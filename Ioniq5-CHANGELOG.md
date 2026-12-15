@@ -16948,3 +16948,11 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## Unreleased — AP and cellular registration evidence — 2026-12-15
+
+- Clarify that AP creation is not repeatably qualified and the OEM LTE registration cause is unknown.
+
+## Unreleased — OEM and Connect evidence decisions — 2026-12-15
+
+- Distinguish working public traffic from unqualified OEM Weather/voice and retain unavailable styling for controls without proven actuation.

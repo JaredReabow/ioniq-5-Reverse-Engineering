@@ -133,3 +133,36 @@ screen that Home loads only after navigation. R8 was promptly rolled back to
 V4R4; AppNavi and both wired SSH listeners survived. The follow-up moves one
 bridge instance into the always-loaded Home root. No R8 boot promotion or
 remote vehicle-command interface occurred.
+
+## R9/R10 bridge and physical screens
+
+R9 placed the sole navigation poller in always-loaded Home, but a visibility
+binding still left its session inactive from the dashboard. That generation
+was rolled back. R10 corrected the activation binding; its loopback session
+became available, and a named command opened the stock app grid. A second
+app-grid capture after the stock Phone overlay cleared shows Weather directly
+right of Traffic, with both icons fully visible and Settings unobstructed.
+The boot pointer still selects V4R4; R10 is a reversible same-boot trial.
+
+![Traffic and Weather on the head unit](images/scourge-weather/r10-traffic-weather-placement.png)
+
+The compact Connect 0.76.43 QML was separately mounted and Home reloaded.
+After the surround-camera safety view cleared, Connect displayed its one-row
+header and footer with the redundant controls list removed. The installed
+agent still reports 0.76.37; this check only qualifies the QML layout.
+Another named command opened Weather and showed a fresh Sydney Open-Meteo
+city forecast. Its attribution footer remains crowded and is a follow-up.
+These captures do not establish Hyundai OEM Weather or other online services.
+
+![Public city forecast on the head unit](images/scourge-weather/r10-weather-current.png)
+
+AppNavi kept PID 5312 across the Home reload, the root filesystem remained
+read-only, and both wired SSH listeners stayed open. Map → Home and reboot
+persistence were still outstanding at this checkpoint. A small WiFi status
+glyph with a tap target for the existing WiFi page is implemented in the
+private R11 source branch and passed source tests, but is not installed.
+
+The owner subsequently opened Map/Navigation and returned Home on the
+physical unit; both screens worked normally. AppNavi kept its PID and the
+read-only root and wired SSH listeners remained intact. Reboot persistence
+and the R11 WiFi status glyph remain to be qualified.

@@ -183,3 +183,31 @@ This remains a same-boot trial: the V4R4 boot pointer is unchanged. AppNavi,
 read-only root, and both wired SSH ports survived the trial transitions.
 Opening WiFi by tapping the glyph and reboot persistence still require
 physical verification before promotion.
+
+## R14 combined visual trial
+
+The R14 same-boot generation combines the compact Connect page, a shorter
+Weather attribution, and the connected WiFi glyph. Its 102 listed members
+passed hash verification on the unit. After rolling back the preceding
+single-file and directory trials to the pinned V4R4 baseline, the read-only
+R14 plan and reversible bind-mount both passed. The boot pointer still names
+V4R4. Root stayed read-only, AppNavi retained PID 5312, and wired SSH ports
+22 and 2222 remained open through the Home reload.
+
+The physical dashboard shows the cyan WiFi glyph. A named Home action opened
+Weather; its fresh Sydney city forecast, three cards and source attribution
+are visible without bottom clipping. The owner confirmed Map → Home works.
+The forecast uses a public city service, not Hyundai's OEM connected service
+or live vehicle location.
+
+![R14 WiFi glyph on the physical dashboard](images/scourge-weather/r14-wifi-dashboard.png)
+
+![R14 compact Weather forecast](images/scourge-weather/r14-weather-compact.png)
+
+The stock phone contacts prompt interrupted the first Connect capture.
+After it cleared, the named `open_app_grid` action displayed the full stock
+app grid, but `open_connect` and `show_traffic_page` returned queue receipts
+without changing the visible page. A source-level routing correction is in
+progress; HTTP acceptance is not counted as physical UI success. A tap on
+the WiFi glyph and boot persistence remain unverified. The R14 trial remains
+reversible and its boot pointer is unchanged.

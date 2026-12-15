@@ -70,3 +70,8 @@ hash checks; Home relaunched with AppNavi still running and root read-only.
 The immediate screen capture showed the normal dashboard. A fresh app-grid
 and Weather-page screenshot are still required before the corrected layout
 can be accepted or made persistent across a reboot.
+
+An updated, hash-pinned boot package for the corrected generation passed its
+three local contract tests and a no-write physical `plan`. Its helper and
+pointer are staged, but neither was applied. The existing V4R4 boot pointer
+and rollback generation remain intact.

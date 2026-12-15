@@ -97,3 +97,26 @@ passed. The generation is mounted only as a reversible same-boot trial. Home
 and AppNavi run with root read-only; the first capture after Home reload
 showed the dashboard, so app-grid and Weather-page visual acceptance remain
 open. The boot pointer is still V4R4.
+
+## 0.1.2 visual gate and Connect layout checkpoint
+
+The 0.1.2 Weather trial was **rolled back** because its only fresh compositor
+frame showed the dashboard. That frame cannot establish that Weather is beside
+Traffic or that Settings is unobstructed. The head unit again uses V4R4 Home;
+the distinct 0.1.2 generation remains staged, with the V4R4 boot pointer
+unchanged. AppNavi, read-only root, and both wired SSH ports survived the
+rollback. This correction supersedes the preceding statement that 0.1.2 is
+still trial-mounted.
+
+A separate Connect 0.76.43 compact-page trial uses a same-boot single-file QML
+bind over the pinned V4R4 Connect page. Its first read-only plan exposed a
+BusyBox `awk` crash on `/proc/1/mounts`; no mount occurred. After replacing
+that mount-file read, the bind verified, but `awk` aborted again while updating
+the receipt. Candidate/target device and inode, both QML and boot-pointer
+hashes, AppHomeScreen/AppNavi, read-only root, and both SSH listeners were
+checked before repairing the receipt to `active`. The corrected 1.0.3 trial
+script removes `awk` from its production paths. Home relaunched normally;
+AppNavi kept its PID. The screenshot after reload shows the dashboard, not
+Connect, so the compact layout is **mounted but not visually accepted**. The
+installed Connect agent remains 0.76.37. Details and exact recovery steps
+are in the private engineering record; no vehicle command path changed.

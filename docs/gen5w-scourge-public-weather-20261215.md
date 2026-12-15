@@ -120,3 +120,16 @@ AppNavi kept its PID. The screenshot after reload shows the dashboard, not
 Connect, so the compact layout is **mounted but not visually accepted**. The
 installed Connect agent remains 0.76.37. Details and exact recovery steps
 are in the private engineering record; no vehicle command path changed.
+
+## Local Home navigation trial
+
+A loopback-only Weather backend 0.1.2 now runs under the existing systemd
+memory and CPU limits. Its previous 0.1.1 executable has an exact-hash backup
+and the loaded binary and `/health` response were verified after replacement.
+The first R8 QML navigation trial mounted a distinct Home generation without
+changing the V4R4 boot pointer, but the named-command session remained
+inactive from the dashboard (HTTP 503). The bridge had been placed in a grid
+screen that Home loads only after navigation. R8 was promptly rolled back to
+V4R4; AppNavi and both wired SSH listeners survived. The follow-up moves one
+bridge instance into the always-loaded Home root. No R8 boot promotion or
+remote vehicle-command interface occurred.

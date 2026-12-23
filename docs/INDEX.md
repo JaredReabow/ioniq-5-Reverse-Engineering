@@ -12,6 +12,7 @@ matter** unless you know what you are looking for.
 | **`MEASUREMENT-DISCIPLINE.md`** | Eight rules distilled from nine corrections this project made, each with the concrete case. Read before trusting any number here. |
 | **`../tools/check_all.sh`** | Runs every consistency check: register numbering, the append-only history invariant, and 1,300+ document cross-references. Each has already caught something a careful read missed. |
 | **`VM-RUNBOOK.md`** | How to boot the projection, drive it live, inject touch, and the false readings that have already misled this project. |
+| `au-first-launch-case-study.md` | The one-unit Australian first-launch result: UK-to-AU handover cause, SPI watchdog short boot, repeatable guard, two-boot evidence and recovery boundary. |
 
 ## The VM: how faithful it is, and how it got there
 

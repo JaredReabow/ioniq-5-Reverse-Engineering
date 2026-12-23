@@ -7148,3 +7148,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-23 — Australian first-launch case study
+
+- Documented the owner-unit sequence from stock UK first AppNavi launch and later AU handover, through an SPI-watchdog-consumed one-use claim, to a repeatable accepted country-12 launch on two controlled reboots. Preserved the limits of the evidence: the second screenshot showed the profile confirmation, not Map pixels. The documentation adds no OEM material or personal data and made no vehicle change.

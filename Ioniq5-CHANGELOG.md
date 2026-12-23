@@ -3,6 +3,18 @@
 All entries describe the IONIQ 5 research programme. The root `CHANGELOG.md`
 belongs to the parallel Kona programme and is not modified by IONIQ work.
 
+## 5.68.0 - document the repeatable Australian AppNavi first launch
+
+- Record the stock `-cv:5` launch and later `-cv:12` handover that caused a
+  brief UK map, plus the observed SPI-watchdog short boot that consumed an
+  earlier one-use claim.
+- Document the SPI-aware, exact-hash launcher guard, its accepted-state
+  persistence, private trial namespace, stock fallback and two controlled
+  owner-unit reboots. Keep the result scoped to country-12 process startup;
+  the repeated boot's profile screen prevented a direct Map-pixel check.
+- Add the case study to the documentation index. No vehicle or firmware
+  state was changed by this documentation update.
+
 ## 5.67.0 - the register is re-derived, and the /tmp trigger family gets a migration specification
 
 ### V-077 is a duplicate of V-042 - confirmed by search, not assumed

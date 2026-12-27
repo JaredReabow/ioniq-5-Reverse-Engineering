@@ -7152,3 +7152,7 @@ The following entries describe a parallel research branch and its own version nu
 ## 2026-12-23 — Australian first-launch case study
 
 - Documented the owner-unit sequence from stock UK first AppNavi launch and later AU handover, through an SPI-watchdog-consumed one-use claim, to a repeatable accepted country-12 launch on two controlled reboots. Preserved the limits of the evidence: the second screenshot showed the profile confirmation, not Map pixels. The documentation adds no OEM material or personal data and made no vehicle change.
+
+## 2026-12-24 — Australian Map after physical Reset
+
+- Added a sanitized follow-up to the first-launch case study: one visible Australian Map check after the physical Reset, retained Home and wired recovery, and separate systemd timing observations. The Reset was not a verified vehicle-off cold boot. No private screenshots or identifying routes were published.

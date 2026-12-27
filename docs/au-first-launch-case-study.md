@@ -104,3 +104,26 @@ The exact firmware and artifact hashes are kept in the owner's private
 release runbook; copying them to another unit would bypass the identity
 gate. No OEM binaries, personal identifiers, credentials or screenshots
 are included here.
+
+## Later owner-unit observations (2026-12-24)
+
+The operator disabled thirteen optional owner-installed UI, Wi-Fi and
+wireless-projection boot links using an exact-target journal. The Australian
+first-launch guard, later AU handover, stock vehicle services and two wired
+recovery listeners remained enabled. A controlled software reboot and a
+separate physical head-unit Reset both reached one country-12 AppNavi with
+Australian map files open, Home running, both wired listeners reachable and
+the root filesystem read-only. The optional wireless projection worker did
+not restart. The operator opened Map after Reset; a screen capture showed
+Australian map labels, and Home returned afterward. This extends the earlier
+country-12 process observation to visible Map on that unit, without
+establishing a full vehicle-off cold boot.
+
+The systemd startup milestone was 15.577 seconds before the optional-service
+profile and 12.337/12.368 seconds on the two later restarts. Those figures
+measure systemd startup, not display-ready or navigation-ready time, and the
+restarters were not proven power-off cold starts. The separate display clock
+was one hour ahead while UTC matched an external clock; the owner corrected
+the UI with its Manual time setting. No timezone/DST cause or reboot
+persistence was established for that clock setting. The exact link names,
+rollback journal, screenshots and timestamps remain in the private runbook.

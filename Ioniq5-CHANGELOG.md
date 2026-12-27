@@ -16960,3 +16960,7 @@ The following entries describe a parallel research branch and its own version nu
 
 - Rewrote the public repository branch histories to replace the identified vehicle identifiers, address-shaped strings and personal home path, without changing firmware or vehicle state. Earlier commit IDs changed.
 - The public serial excerpts remain explicitly marked as redacted, with original and redacted hashes recorded in `evidence/PUBLIC-REDACTIONS.md`. A private recovery bundle was retained locally. Forks, old clones, pull-request refs and GitHub caches may still contain the original data.
+
+## 2026-12-24 — Australian Map Reset observation
+
+- Updated the public first-launch case study with bounded visible Map, Home, recovery and startup-milestone observations from the owner unit. The source of the one-hour UI clock offset and full power-off cold-boot timing remain unverified.
